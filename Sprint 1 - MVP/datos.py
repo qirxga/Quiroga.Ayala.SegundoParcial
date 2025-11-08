@@ -1,0 +1,1 @@
+array_programacion = ["bucle", "clase", "token", "debug", "input", "stack"]
