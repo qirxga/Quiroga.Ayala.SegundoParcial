@@ -61,14 +61,24 @@ def iniciar_sesion() -> bool:
 
 #region game
 def seleccionar_palabra(lista: list) -> str:
-    """Selecciona una palabra aleatoria de la lista proporcionada."""
-    limite = 0
+    """Selecciona una categoría y luego una palabra dentro de ella."""
+    cantidad_categorias = 0
     i = 0
     while i < len(lista):
+        cantidad_categorias += 1
+        i += 1
+
+    indice_categoria = random.randint(0, cantidad_categorias - 1)
+    categoria = lista[indice_categoria]
+
+    limite = 0
+    i = 0
+    while i < len(categoria):
         limite += 1
         i += 1
+
     numero = random.randint(0, limite-1)
-    palabra = lista[numero]
+    palabra = categoria[numero]
 
     return palabra
 
@@ -100,6 +110,7 @@ def evaluar_palabra(secreta: str, intento: str) -> str:
 def jugar_ronda(palabra_secreta: str) -> bool:
     """Juega una ronda del juego, solicitando al jugador que ingrese una palabra y evaluándola."""
     intento = input("Ingresa una palabra: ")
+    intento = intento.capitalize()
 
     valido = True
     if len(intento) != len(palabra_secreta):
@@ -130,7 +141,7 @@ def jugar_nivel(nivel: int) -> bool:
     reiniciar = 0
     completado = False
 
-    palabra = seleccionar_palabra(array_programacion)
+    palabra = seleccionar_palabra(lista_categorias)
 
     ronda = 0
     while ronda < 3:
