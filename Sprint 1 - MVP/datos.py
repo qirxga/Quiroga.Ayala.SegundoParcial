@@ -1,5 +1,5 @@
-array_programacion = ["Bucle", "Clase", "Token", "Debug", "Input", "Stack"]
-array_animales = ["Perro", "Burro", "Zorro", "Tapir", "Lince", "Panda"]
-array_colores = ["Verde", "Negro", "Ambar", "Cobre", "Menta", "Beige"]
+array_programacion = ["BUCLE", "CLASE", "TOKEN", "DEBUG", "INPUT", "STACK"]
+array_animales = ["PERRO", "BURRO", "ZORRO", "TAPIR", "LINCE", "PANDA"]
+array_colores = ["VERDE", "NEGRO", "AMBAR", "COBRE", "MENTA", "BEIGE"]
 
 lista_categorias = [array_programacion, array_animales, array_colores]

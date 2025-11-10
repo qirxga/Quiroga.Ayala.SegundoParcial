@@ -110,7 +110,7 @@ def evaluar_palabra(secreta: str, intento: str) -> str:
 def jugar_ronda(palabra_secreta: str) -> bool:
     """Juega una ronda del juego, solicitando al jugador que ingrese una palabra y evaluándola."""
     intento = input("Ingresa una palabra: ")
-    intento = intento.capitalize()
+    intento = intento.upper()
 
     valido = True
     if len(intento) != len(palabra_secreta):
