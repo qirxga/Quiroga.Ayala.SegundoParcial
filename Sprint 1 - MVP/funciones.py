@@ -155,19 +155,35 @@ def jugar_nivel(nivel: int) -> bool:
     return completado
 
 
+def mostrar_resultado(finalizo: bool, puntaje: int) -> None:
+    """Muestra mensaje final según si el jugador ganó o perdió."""
+    if finalizo:
+        print("Felicitaciones, completaste el juego. Puntaje final:", puntaje)
+    else:
+        print("Juego terminado. Puntaje final:", puntaje)
+
+
 def iniciar_juego_completo() -> None:
-    """Inicia el juego completo, manejando niveles y sesión de usuario."""
+    """Inicia el juego completo, manejando niveles, sesión y puntaje."""
     login = iniciar_sesion()
+
+    puntaje = 0
+    finalizo = False
 
     if login != False:
         nivel = 1
         while nivel <= 5:
             paso = jugar_nivel(nivel)
             if paso:
+                puntaje += 100
                 nivel += 1
             else:
-                nivel = 6
-        if nivel == 6:
-            print("Juego terminado.")
+                break
+
+        if nivel > 5:
+            finalizo = True
+
+        mostrar_resultado(finalizo, puntaje)
+
 
 #endregion
