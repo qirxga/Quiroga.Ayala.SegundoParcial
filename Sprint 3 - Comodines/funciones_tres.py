@@ -92,7 +92,10 @@ def revelar_letra(palabra: str, intento_actual: str) -> None:
 
     i = 0
     while i < len(palabra):
-        if palabra[i] != intento_actual[i]:
+        if i < len(intento_actual):
+            if palabra[i] != intento_actual[i]:
+                letras_faltantes.append(i)
+        else:
             letras_faltantes.append(i)
         i += 1
 
