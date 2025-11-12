@@ -1,0 +1,50 @@
+[
+    {
+        "nombre": "marcos",
+        "contrasena": "clave55",
+        "estadisticas": {
+            "partidas_jugadas": 3,
+            "mejor_puntaje": 200
+        }
+    },
+    {
+        "nombre": "julio",
+        "contrasena": "clave22",
+        "estadisticas": {
+            "partidas_jugadas": 5,
+            "mejor_puntaje": 2000
+        }
+    },
+    {
+        "nombre": "german",
+        "contrasena": "german111",
+        "estadisticas": {
+            "partidas_jugadas": 5,
+            "mejor_puntaje": 2000
+        }
+    },
+    {
+        "nombre": "catriel",
+        "contrasena": "cato3",
+        "estadisticas": {
+            "partidas_jugadas": 4,
+            "mejor_puntaje": 100
+        }
+    },
+    {
+        "nombre": "alan",
+        "contrasena": "alan2201",
+        "estadisticas": {
+            "partidas_jugadas": 5,
+            "mejor_puntaje": 2000
+        }
+    },
+    {
+        "nombre": "sol",
+        "contrasena": "bini22",
+        "estadisticas": {
+            "partidas_jugadas": 5,
+            "mejor_puntaje": 2000
+        }
+    }
+]

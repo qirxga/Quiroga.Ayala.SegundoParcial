@@ -1,6 +1,7 @@
 import random
 from datos import *
 
+
 #region utils
 def comparar_cadenas(primer_str: str, segundo_str: str) -> bool:
     """Compara dos cadenas de caracteres y devuelve True si son iguales, False en caso contrario."""
@@ -24,7 +25,7 @@ usuarios = []
 contraseñas = []
 
 
-def buscar_usuario(nombre: str) -> int:
+def buscar_usuario(nombre: str, usuarios : list) -> int:
     """Busca un usuario en la lista de usuarios. Devuelve el índice si lo encuentra, -1 en caso contrario."""
     indice_encontrado = -1
     i = 0
@@ -33,6 +34,8 @@ def buscar_usuario(nombre: str) -> int:
             indice_encontrado = i
             i = len(usuarios)
         i += 1
+    
+
     
     return indice_encontrado
 
@@ -164,6 +167,7 @@ def jugar_nivel(nivel: int) -> bool:
         completado = True
     
     return completado
+
 
 
 def mostrar_resultado(finalizo: bool, puntaje: int) -> None:
