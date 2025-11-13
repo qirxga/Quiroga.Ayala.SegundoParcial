@@ -54,7 +54,7 @@ def validar_largo_palabra(cadena : str, tope : int, cantidad_exacta : bool, solo
 
     return cadena_validada
 
-def verificar_elemento_en_array(elemento, array) :
+def esta_elemento_en_array(elemento, array) :
     verificado = False
 
     for i in array:

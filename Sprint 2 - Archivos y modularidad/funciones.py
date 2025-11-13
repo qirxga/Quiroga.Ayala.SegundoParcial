@@ -1,6 +1,6 @@
 import random
 from datos import *
-from archivos_csv import *
+from archivos_json import *
 from utlidadades import *
 
 
@@ -42,9 +42,11 @@ def buscar_usuario(nombre: str, nombres_usuarios : list) -> int:
 
 def iniciar_sesion() -> dict:
     """Inicia sesión de usuario. Devuelve el nombre de usuario si es exitoso, 'ERROR' en caso contrario."""
-    data_usuarios = get_datos_usuarios()
+
+    data_usuarios = get_datos_usuarios() 
     nombres_usuarios = get_array_dato_sobre_usuario(data_usuarios, "nombre")
     contraseñas_usuarios = get_array_dato_sobre_usuario(data_usuarios, "contrasena")
+
 
     nombre = validar_largo_palabra(input("Ingresa tu usuario: "), tope=8, cantidad_exacta=False, solo_letras=False)
     clave = validar_largo_palabra(input("Ingresa tu contrasenia: "), tope=8, cantidad_exacta=False, solo_letras=False)
@@ -64,11 +66,7 @@ def iniciar_sesion() -> dict:
     else:
         respuesta = validar_largo_palabra(input("El usuario ingresado no existe. Deseas crear uno? (s/n): "),tope=1,cantidad_exacta=True, solo_letras=True)
         if respuesta == "s":
-            agregar_usuario(nombre, clave)
-            
-            ultimo_usuario = len(get_datos_usuarios())
-
-            usuario = data_usuarios[ultimo_usuario]
+            usuario = agregar_usuario(nombre, clave) 
             print("Se ha registrado su usuario correctamente.")
         
 
@@ -199,7 +197,7 @@ def iniciar_juego_completo() -> None:
     print(mensaje_inicio)
     usuario = iniciar_sesion()
 
-    puntaje = 0
+    puntaje = 0 
     finalizo = False
 
     if usuario != {}:

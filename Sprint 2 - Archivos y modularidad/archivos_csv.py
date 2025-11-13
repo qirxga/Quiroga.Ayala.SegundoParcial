@@ -1,60 +1,60 @@
-import json
 
-PATH = "usuarios.json"
+import re
+from random import *
+from utlidadades import *
 
-def get_datos_usuarios() -> list:
-    with open(PATH, "r") as archivo_usuarios:
-        datos = json.load(archivo_usuarios)
-        return datos
+path = "palabras.csv"
 
-def get_array_dato_sobre_usuario(datos_usuarios : list, busqueda : str) -> list:
-    lista_usuarios = []
-    for usuario in datos_usuarios:
-        lista_usuarios += [usuario[busqueda]]
+def get_palabras_juego(path : str) -> list:
+    listas_personas = []
 
-    return lista_usuarios
+    with open(path, "r") as archivo:
+        cabecera = archivo.readline()
+        for linea in archivo:   
+            diccionario = {}
+            lista = re.split( ",|\n", linea)
+            diccionario["palabra"] = lista[0]
+            diccionario["categoria"] = lista[1]
+            diccionario["nivel"] = int(lista[2])
+            listas_personas.append(diccionario)
 
-
-#def get_array_contrase
-
-def guardar_datos_usuarios(datos : list):
-    with open(PATH, "w") as archivo_usuarios:
-        json.dump(datos, archivo_usuarios, indent=4 )
-
-#data = get_datos_usuarios()
-def iniciar_estadisticas()-> dict:
-    estadisticas_iniciadas = {}
-    estadisticas_iniciadas["partidas_jugadas"] = 0
-    estadisticas_iniciadas["mejor_puntaje"] = 0
-    return estadisticas_iniciadas
-
-def agregar_usuario(nombre : str, contrasenia : str):
-    datos_usuarios = get_datos_usuarios()
-    diccionario_nuevo_user = {}
-    diccionario_nuevo_user["nombre"] = nombre
-    diccionario_nuevo_user["contrasena"] = contrasenia
-    diccionario_nuevo_user["estadisticas"] = iniciar_estadisticas()
-    datos_usuarios.append(diccionario_nuevo_user)
-    guardar_datos_usuarios(datos_usuarios)
-        
-
-def guardar_datos_partida(usuario_ingresado : dict, puntaje: int):
-    usuarios_previos = get_datos_usuarios()
-    for usuario in usuarios_previos:
-        if usuario_ingresado == usuario:
-            stats = usuario["estadisticas"]
-            stats["partidas_jugadas"] += 1
-            if puntaje > stats["mejor_puntaje"]:
-                stats["mejor_puntaje"] = puntaje
-            break
-    guardar_datos_usuarios(usuarios_previos)
+    return listas_personas
 
 
+""" def get_palabras_por_nivel():
+    lista_diccionario_palabras = parser_csv(path)
+    i = 0
+    set_diccionario = set()
+    while i < 5:
+        numero_random = randint(0,30)
+        palabra_dicccionario = lista_diccionario_palabras[numero_random]
+        palabra_tupla = (palabra_dicccionario["palabra"], palabra_dicccionario["categoria"], palabra_dicccionario["nivel"])
+
+        set_diccionario.add(palabra_tupla)
+        i += 1
+    return set_diccionario """
+
+#x = get_palabras_por_nivel()
+def seleccionar_palabras_nivel(palabras_usadas : list) -> list:
+
+    lista_palabras = get_palabras_juego(path)
+    palabras_seleccionadas = []
+    categorias_usadas = set()
+
+    
+    while len(palabras_seleccionadas) < 3:
+        numero_random = randint(0, len(lista_palabras) - 1)
+        palabra = lista_palabras[numero_random]
+
+        if not esta_elemento_en_array(palabra["palabra"], palabras_usadas) and not esta_elemento_en_array(palabra["categoria"], categorias_usadas):
+            palabras_seleccionadas.append(palabra)
+            categorias_usadas.add(palabra["categoria"])
 
 
+    return palabras_seleccionadas
+#print(x)
 
+usadas = ["LIMON", "UVAS", "PERAS"]
 
-
-#def registrar_usuarios()
-
-
+x = seleccionar_palabras_nivel(usadas)
+print(x)

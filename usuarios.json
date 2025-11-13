@@ -35,8 +35,8 @@
         "nombre": "alan",
         "contrasena": "alan2201",
         "estadisticas": {
-            "partidas_jugadas": 5,
-            "mejor_puntaje": 2000
+            "partidas_jugadas": 7,
+            "mejor_puntaje": 5000
         }
     },
     {
@@ -45,6 +45,22 @@
         "estadisticas": {
             "partidas_jugadas": 5,
             "mejor_puntaje": 2000
+        }
+    },
+    {
+        "nombre": "pedro",
+        "contrasena": "porro",
+        "estadisticas": {
+            "partidas_jugadas": 0,
+            "mejor_puntaje": 0
+        }
+    },
+    {
+        "nombre": "efume",
+        "contrasena": "efameno",
+        "estadisticas": {
+            "partidas_jugadas": 1,
+            "mejor_puntaje": 0
         }
     }
 ]
