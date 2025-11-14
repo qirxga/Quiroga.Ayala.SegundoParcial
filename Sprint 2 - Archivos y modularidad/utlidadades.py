@@ -74,3 +74,14 @@ def es_cadena_alfabetica(palabra: str):
             break
 
     return es_alfabetico
+
+def burbujeo_diccionarios(lista : list):
+    
+    for i in range(0, len(lista)): #9 diccionarios, range del 0 al 9
+        for j in range(i+1, len(lista)):#9 diccionarios, range del i+1 al 9
+            if lista[i]["nivel"] > lista[j]["nivel"]: 
+                aux = lista[i]
+                lista[i] = lista[j]
+                lista[j] = aux
+
+    

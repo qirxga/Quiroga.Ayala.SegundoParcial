@@ -35,26 +35,41 @@ def get_palabras_juego(path : str) -> list:
     return set_diccionario """
 
 #x = get_palabras_por_nivel()
-def seleccionar_palabras_nivel(palabras_usadas : list) -> list:
 
-    lista_palabras = get_palabras_juego(path)
-    palabras_seleccionadas = []
-    categorias_usadas = set()
+def seleccionar_palabras_nivel() -> list:
 
-    
-    while len(palabras_seleccionadas) < 3:
-        numero_random = randint(0, len(lista_palabras) - 1)
-        palabra = lista_palabras[numero_random]
+    lista_palabras = get_palabras_juego(path) #Recibe lista de diccionarios con todas las palabras
 
-        if not esta_elemento_en_array(palabra["palabra"], palabras_usadas) and not esta_elemento_en_array(palabra["categoria"], categorias_usadas):
-            palabras_seleccionadas.append(palabra)
-            categorias_usadas.add(palabra["categoria"])
+    palabras_seleccionadas = [] #Lista de diccionarios de palabras elegidas, tienen que haber 9 diccionarios dentro
+    categorias_usadas = set() #Categorias elegidas
+    indices_repetidos = set()
+    contador_niveles_usados = {
+        1: 0,
+        2: 0,
+        3: 0
+    }
+
+    while len(palabras_seleccionadas) < 9:
+
+        indice_random = randint(0, len(lista_palabras) - 1) 
+        es_diccionario_repetido = esta_elemento_en_array(indice_random, indices_repetidos)
+        
+        diccionario_palabra = lista_palabras[indice_random]
+        categoria = diccionario_palabra["categoria"]
+        nivel = diccionario_palabra["nivel"]
+
+        if not esta_elemento_en_array(categoria, categorias_usadas) and not es_diccionario_repetido and contador_niveles_usados[nivel] < 3:
+            contador_niveles_usados[nivel] += 1
+            palabras_seleccionadas.append(diccionario_palabra)
+            categorias_usadas.add(diccionario_palabra["categoria"])
+            indices_repetidos.add(indice_random)
 
 
+            
     return palabras_seleccionadas
-#print(x)
 
-usadas = ["LIMON", "UVAS", "PERAS"]
 
-x = seleccionar_palabras_nivel(usadas)
-print(x)
+""" x = seleccionar_palabras_nivel()
+burbujeo_diccionarios(x)
+for i in x:
+    print(i)  """
