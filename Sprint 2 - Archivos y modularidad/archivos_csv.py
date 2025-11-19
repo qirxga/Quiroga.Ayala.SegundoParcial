@@ -64,12 +64,14 @@ def seleccionar_palabras_nivel() -> list:
             categorias_usadas.add(diccionario_palabra["categoria"])
             indices_repetidos.add(indice_random)
 
-
+    burbujeo_diccionarios(palabras_seleccionadas)
             
     return palabras_seleccionadas
 
 
-""" x = seleccionar_palabras_nivel()
-burbujeo_diccionarios(x)
-for i in x:
-    print(i)  """
+
+
+#x = seleccionar_palabras_nivel()
+#burbujeo_diccionarios(x)
+#for i in x:
+#    print(i) 

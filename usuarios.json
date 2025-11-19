@@ -3,8 +3,8 @@
         "nombre": "marcos",
         "contrasena": "clave55",
         "estadisticas": {
-            "partidas_jugadas": 4,
-            "mejor_puntaje": 200
+            "partidas_jugadas": 5,
+            "mejor_puntaje": 300
         }
     },
     {

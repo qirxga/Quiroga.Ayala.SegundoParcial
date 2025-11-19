@@ -1,27 +1,35 @@
 from archivos_json import *
 #from datos import *
 from funciones import *
-palabra = seleccionar_palabra(lista_categorias)
 
-def iniciar_juego_completo(palabra_secreta : str) -> None:
 
+def iniciar_juego_completo() -> None:
     """Inicia el juego completo, manejando niveles, sesión y puntaje."""
-    mensaje_inicio = get_mensaje_inicio_juego()
-    print(mensaje_inicio)
+    #Datos
+    lista_palabras_juego = seleccionar_palabras_nivel()
+    data_usuarios = get_datos_usuarios()
 
-    usuario = iniciar_sesion()
-    #primera_palabra = seleccionar_palabra(lista_categorias)
+    print(get_mensaje_inicio_juego())
 
+    #Login
+    usuario = iniciar_sesion(data_usuarios)
+    #Juego
     puntaje = 0 
+    indice = 0
     finalizo = False
+
     if usuario != {}:
+
         nivel = 1
-        while nivel <= 5:
-            paso = jugar_nivel(nivel, palabra_secreta)
-            if paso:
+        while nivel <= 3:
+
+            nivel_completo = jugar_nivel(nivel, seleccionar_palabra(lista_palabras_juego, indice), lista_palabras_juego, indice) #Nivel en el que se esta y primera palabra del array de palabras de la partida
+            
+            
+            if nivel_completo:
                 puntaje += 100
                 nivel += 1
-
+                indice += 3
             else:
                 break
 
@@ -31,4 +39,4 @@ def iniciar_juego_completo(palabra_secreta : str) -> None:
         mostrar_resultado(finalizo, puntaje)
         guardar_datos_partida(usuario, puntaje)
 
-iniciar_juego_completo(palabra)
+iniciar_juego_completo()

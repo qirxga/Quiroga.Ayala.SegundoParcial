@@ -1,3 +1,5 @@
+from archivos_json import *
+
 def capitalizar_palabra(palabra : str) -> str:
     primera_letra = palabra[0]
     palabra_capitalizada = ""
@@ -84,4 +86,76 @@ def burbujeo_diccionarios(lista : list):
                 lista[i] = lista[j]
                 lista[j] = aux
 
+def ver_si_esta_letra_en_palabra(actual :str, secreta :str):
+    presente = False
+    for letra in secreta:
+        if actual == letra:
+            presente = True
+
     
+    return presente
+
+
+def cambiar_letra_por_identificador(letra_actual : str, letra_secreta : str, presente : bool):
+    caracter = ""
+    if letra_actual == letra_secreta:
+        caracter = "🟩"
+    else:
+            if presente:
+                caracter += "🟨"
+            else:
+                caracter += "🟥"
+                
+    return caracter
+
+
+def comparar_cadenas(primer_str: str, segundo_str: str) -> bool:
+    """Compara dos cadenas de caracteres y devuelve True si son iguales, False en caso contrario."""
+    resultado = True
+    if len(primer_str) != len(segundo_str):
+        resultado = False
+    else:
+        i = 0
+        while i < len(primer_str):
+            if primer_str[i] != segundo_str[i]:
+                resultado = False
+                i = len(primer_str)
+            i += 1
+    
+    return resultado
+
+def buscar_usuario(nombre: str, data_usuarios : list) -> int:
+    """Busca un usuario en la lista de usuarios. Devuelve el índice si lo encuentra, -1 en caso contrario."""
+
+    nombres_usuarios = get_array_dato_sobre_usuario(data_usuarios, "nombre")
+
+    indice_encontrado = -1
+    i = 0
+    while i < len(nombres_usuarios):
+        if comparar_cadenas(nombres_usuarios[i], nombre):
+            indice_encontrado = i
+            i = len(nombres_usuarios)
+        i += 1 
+    
+    return indice_encontrado
+
+
+
+def solicitar_datos_login() -> tuple:
+    """Pide el nombre y clave del usuario, los valida y retorna
+
+    Returns:
+        tuple: tupla con el nombre y la clave ingresada por el usuario
+    """
+    nombre_ingresado = input("Ingresa tu usuario: ") #el usuario ingresa su nombre
+    clave_ingresada =  input("Ingresa tu clave: ") #el usuario ingresa su clave
+
+    nombre = validar_largo_palabra(nombre_ingresado, tope=8, cantidad_exacta=False, solo_letras=False) #se valida el nombre del user
+    clave = validar_largo_palabra(clave_ingresada, tope=8, cantidad_exacta=False, solo_letras=False)
+
+    tupla_datos = (nombre, clave)
+
+    return tupla_datos
+
+
+
