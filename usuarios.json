@@ -1,0 +1,128 @@
+[
+    {
+        "nombre": "marcos",
+        "contrasena": "clave55",
+        "estadisticas": {
+            "partidas_jugadas": 5,
+            "mejor_puntaje": 400,
+            "partidas_ganadas": 0,
+            "partidas_perdidas": 0,
+            "porcentaje_victorias": 0.0,
+            "mejor_tiempo": 0.0
+        },
+        "partida": {
+            "comodin_letra": false,
+            "comodin_categoria": true,
+            "comodin_vidas": true,
+            "ultima_palabra_erronea": ""
+        }
+    },
+    {
+        "nombre": "julio",
+        "contrasena": "clave22",
+        "estadisticas": {
+            "partidas_jugadas": 2,
+            "mejor_puntaje": 100,
+            "partidas_ganadas": 0,
+            "partidas_perdidas": 0,
+            "porcentaje_victorias": 0.0,
+            "mejor_tiempo": 0.0
+        },
+        "partida": {
+            "comodin_letra": true,
+            "comodin_categoria": true,
+            "comodin_vidas": true,
+            "ultima_palabra_erronea": ""
+        }
+    },
+    {
+        "nombre": "german",
+        "contrasena": "german111",
+        "estadisticas": {
+            "partidas_jugadas": 0,
+            "mejor_puntaje": 0,
+            "partidas_ganadas": 0,
+            "partidas_perdidas": 0,
+            "porcentaje_victorias": 0.0,
+            "mejor_tiempo": 0.0
+        },
+        "partida": {
+            "comodin_letra": true,
+            "comodin_categoria": true,
+            "comodin_vidas": true,
+            "ultima_palabra_erronea": ""
+        }
+    },
+    {
+        "nombre": "catriel",
+        "contrasena": "cato3",
+        "estadisticas": {
+            "partidas_jugadas": 0,
+            "mejor_puntaje": 0,
+            "partidas_ganadas": 0,
+            "partidas_perdidas": 0,
+            "porcentaje_victorias": 0.0,
+            "mejor_tiempo": 0.0
+        },
+        "partida": {
+            "comodin_letra": true,
+            "comodin_categoria": true,
+            "comodin_vidas": true,
+            "ultima_palabra_erronea": ""
+        }
+    },
+    {
+        "nombre": "alan",
+        "contrasena": "alan2201",
+        "estadisticas": {
+            "partidas_jugadas": 0,
+            "mejor_puntaje": 0,
+            "partidas_ganadas": 0,
+            "partidas_perdidas": 0,
+            "porcentaje_victorias": 0.0,
+            "mejor_tiempo": 0.0
+        },
+        "partida": {
+            "comodin_letra": true,
+            "comodin_categoria": true,
+            "comodin_vidas": true,
+            "ultima_palabra_erronea": ""
+        }
+    },
+    {
+        "nombre": "sol",
+        "contrasena": "bini22",
+        "estadisticas": {
+            "partidas_jugadas": 0,
+            "mejor_puntaje": 0,
+            "partidas_ganadas": 0,
+            "partidas_perdidas": 0,
+            "porcentaje_victorias": 0.0,
+            "mejor_tiempo": 0.0
+        },
+        "partida": {
+            "comodin_letra": true,
+            "comodin_categoria": true,
+            "comodin_vidas": true,
+            "ultima_palabra_erronea": ""
+        }
+    },
+    {
+        "nombre": "lula",
+        "contrasena": "2025",
+        "estadisticas": {
+            "partidas_jugadas": 0,
+            "mejor_puntaje": 0,
+            "partidas_ganadas": 0,
+            "partidas_perdidas": 0,
+            "porcentaje_victorias": 0.0,
+            "mejor_tiempo": 0.0
+        },
+        "partida": {
+            "comodin_letra": true,
+            "comodin_categoria": true,
+            "comodin_vidas": true,
+            "ultima_palabra_erronea": ""
+        }
+    }
+]

@@ -1,5 +1,4 @@
 from archivos_json import *
-#from datos import *
 from funciones import *
 
 
