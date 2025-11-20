@@ -158,4 +158,24 @@ def solicitar_datos_login() -> tuple:
     return tupla_datos
 
 
+def validar_datos_usuario(indice : int, data_usuarios : list, contrasenia_usuario : str, nombre_ingresado : str, clave_ingresada : str ):
+    usuario = {}
+
+    if indice != -1: #si se encontro el usuario
+
+        if comparar_cadenas(contrasenia_usuario, clave_ingresada): #si la clave coincide
+            usuario = data_usuarios[indice] #se guarda el user para retonarlo
+
+        else: #sino
+            while clave_ingresada != contrasenia_usuario: #mientras la clave_ingresada esta mal pero el user bien
+                clave_ingresada = validar_largo_palabra(input("Ingresaste mal tu contrasenia, intenta nuevamente: "), tope=8, cantidad_exacta=False, solo_letras=False) #vuelve a pedir la clave_ingresada
+            usuario = data_usuarios[indice]# una vez es la clave_ingresada correcta se guarda
+
+    else: #si el user no existe
+        respuesta = validar_largo_palabra(input("El usuario ingresado no existe. Deseas crear uno? (s/n): "),tope=1,cantidad_exacta=True, solo_letras=True) # pregunta si crear un nuevo user o no
+        if respuesta == "s": #si quiere crearlo
+            usuario = agregar_usuario(nombre_ingresado, clave_ingresada) #guarda el user en la db y lo guarda en la variable para retornarlo
+            print("Se ha registrado su usuario correctamente.") #mensaje de confirmacion
+        
+    return usuario
 

@@ -9,29 +9,10 @@ from archivos_csv import *
 def iniciar_sesion(data_usuarios : list) -> dict:
     """Inicia sesión de usuario. Devuelve el nombre de usuario si es exitoso, 'ERROR' en caso contrario."""
 
-    contraseñas_usuarios = get_array_dato_sobre_usuario(data_usuarios, "contrasena") #convierte data usuarios en un array con las passwords de los users
-    nombre, clave = solicitar_datos_login()
-
-
-    indice = buscar_usuario(nombre, data_usuarios) #busca el usuario por su nombre en la lista de nombres
-    usuario = {} #inicia el diccionario de usuario
-
-    nombre_usuario = data_usuarios[indice]["nombre"]
+    nombre_ingresado, clave_ingresada = solicitar_datos_login() #Datos ingresados por el usuario validados
+    indice = buscar_usuario(nombre_ingresado, data_usuarios) #busca el usuario por su nombre en la lista de nombres
     contrasenia_usuario = data_usuarios[indice]["contrasena"]
-
-    if indice != -1: #si se encontro el usuario
-        if comparar_cadenas(contraseñas_usuarios[indice], clave): #si la clave coincide
-            usuario = data_usuarios[indice] #se guarda el user para retonarlo
-        else: #sino
-            while contraseñas_usuarios[indice] != clave: #mientras la clave esta mal pero el user bien
-                clave = validar_largo_palabra(input("Ingresaste mal tu contrasenia, intenta nuevamente: "), tope=8, cantidad_exacta=False, solo_letras=False) #vuelve a pedir la clave
-            usuario = data_usuarios[indice]# una vez es la clave correcta se guarda
-    else: #si el user no existe
-        respuesta = validar_largo_palabra(input("El usuario ingresado no existe. Deseas crear uno? (s/n): "),tope=1,cantidad_exacta=True, solo_letras=True) # pregunta si crear un nuevo user o no
-        if respuesta == "s": #si quiere crearlo
-            usuario = agregar_usuario(nombre, clave) #guarda el user en la db y lo guarda en la variable para retornarlo
-            print("Se ha registrado su usuario correctamente.") #mensaje de confirmacion
-        
+    usuario =  validar_datos_usuario(indice,  data_usuarios, contrasenia_usuario, nombre_ingresado, clave_ingresada)#inicia el diccionario de usuario
     
     return usuario #retorna diccionario de usuario
 
@@ -65,9 +46,8 @@ def jugar_ronda(palabra_secreta: str) -> bool:
     """Juega una ronda del juego, solicitando al jugador que ingrese una palabra y evaluándola."""
     largo_palabra = len(palabra_secreta)
     ingreso_usuario = input("Ingresa una palabra: ")
-    intento = validar_largo_palabra(ingreso_usuario, tope=largo_palabra, cantidad_exacta=True, solo_letras=True)
-    intento = intento.lower()
-
+    intento = validar_largo_palabra(ingreso_usuario, tope=largo_palabra, cantidad_exacta=True, solo_letras=True).lower()
+    
     resultado = evaluar_palabra(palabra_secreta, intento)
 
     print(resultado)
