@@ -62,11 +62,7 @@ def iniciar_sesion() -> bool:
 #region comodines
 def mostrar_menu_comodin() -> None:
     """Muestra el menú de comodines disponible."""
-    print("=== COMODINES DISPONIBLES ===")
-    print("1 - Revelar una letra")
-    print("2 - Revelar categoría")
-    print("3 - Recuperar vidas")
-    print("==============================")
+    print("=== COMODINES DISPONIBLES === \n1 - Revelar una letra \n2 - Revelar categoría \n3 - Recuperar vidas \n==============================")
 
 
 def pedir_opcion_comodin() -> int:
@@ -230,11 +226,14 @@ def jugar_ronda(palabra_secreta: str, lista_categorias: list) -> str:
     return resultado_final
 
 
+
 def jugar_nivel(nivel: int, comodin_disponible: bool) -> bool:
     """Juega un nivel completo del juego, manejando rondas, vidas y comodines."""
     vidas = 3
     reiniciar = 0
     completado = False
+
+    # Elegir la primera palabra del nivel
     palabra = seleccionar_palabra(LISTA_CATEGORIAS)
     ronda = 0
 
@@ -250,16 +249,20 @@ def jugar_nivel(nivel: int, comodin_disponible: bool) -> bool:
                 comodin_disponible = False
             else:
                 print("⚠️ Ya usaste el comodín en esta partida.")
+            # Volver a pedir la misma ronda (no cambiamos la palabra)
             continue
 
         elif comparar_cadenas(resultado_ronda, "GANO"):
+            # Cambiar la palabra PARA LA SIGUIENTE RONDA
+            palabra = seleccionar_palabra(LISTA_CATEGORIAS)
             ronda += 1
+
         else:
             vidas -= 1
             if vidas == 0:
                 reiniciar += 1
                 vidas = 3
-                ronda = 0
+                ronda = 0  # reinicia nivel
 
         if reiniciar == 3:
             ronda = 3
