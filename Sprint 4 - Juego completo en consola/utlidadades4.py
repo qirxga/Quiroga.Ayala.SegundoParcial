@@ -1,4 +1,4 @@
-from archivos_json3 import *
+from archivos_json4 import *
 
 
 def capitalizar_palabra(palabra : str) -> str:
