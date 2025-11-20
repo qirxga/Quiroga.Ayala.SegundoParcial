@@ -75,8 +75,8 @@
         "nombre": "alan",
         "contrasena": "alan2201",
         "estadisticas": {
-            "partidas_jugadas": 0,
-            "mejor_puntaje": 0,
+            "partidas_jugadas": 2,
+            "mejor_puntaje": 300,
             "partidas_ganadas": 0,
             "partidas_perdidas": 0,
             "porcentaje_victorias": 0.0,

@@ -2,6 +2,7 @@ from random import randint
 from archivos_json4 import *
 from utlidadades4 import *
 from archivos_csv4 import *
+from time import time
 
 
 #region login
@@ -172,6 +173,7 @@ def jugar_nivel(nivel: int, primera_palabra : str, lista_palabras : list, indice
     reiniciar = 0
     completado = False
     ronda = 0
+    tiempo_al_iniciar = time()
 
     while ronda < 3:
         print("Nivel:", nivel, " | Ronda:", ronda + 1, " | Vidas:", vidas)
@@ -200,7 +202,12 @@ def jugar_nivel(nivel: int, primera_palabra : str, lista_palabras : list, indice
         completado = True
         indice += 2
     
-    return completado
+    tiempo_final = time()
+    tiempo_partida = tiempo_final - tiempo_al_iniciar
+
+    conjunto_nivel = (completado, tiempo_partida)
+
+    return conjunto_nivel
 
 
 

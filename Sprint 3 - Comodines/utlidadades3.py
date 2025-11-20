@@ -200,7 +200,7 @@ def verificar_comodin(nombre_comodin, usuario):
                 
     return esta_disponible
 
-
+#region gitanos
 ultimo_intento = {
     "ultima_palabra_intentada": ""
 }
@@ -213,3 +213,4 @@ def guardar_ultimo_intento(intento: str):
 def get_ultimo_intento():
     """Devuelve la ultima palabra intentada por el usuario"""
     return ultimo_intento["ultima_palabra_intentada"]
+#endregion

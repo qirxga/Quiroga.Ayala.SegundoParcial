@@ -16,26 +16,27 @@ def iniciar_juego_completo() -> None:
     #Juego
     puntaje = 0 
     indice = 0
-    finalizo = False
+    finalizo_juego = False
+    tiempo_total = 0
+
     if usuario != {}:
 
         nivel = 1
         while nivel <= 3:
 
-            nivel_completo = jugar_nivel(nivel, seleccionar_palabra(lista_palabras_juego, indice), lista_palabras_juego, indice, usuario) #Nivel en el que se esta y primera palabra del array de palabras de la partida
+            nivel_completo, tiempo_nivel = jugar_nivel(nivel, seleccionar_palabra(lista_palabras_juego, indice), lista_palabras_juego, indice, usuario) #Nivel en el que se esta y primera palabra del array de palabras de la partida
             
+            tiempo_total += tiempo_nivel
             
             if nivel_completo:
                 puntaje += 100
                 nivel += 1
                 indice += 3
             else:
+                finalizo_juego = True
                 break
 
-        if nivel > 5:
-                finalizo = True
-
-        mostrar_resultado(finalizo, puntaje)
-        guardar_datos_partida(usuario, puntaje)
+        mostrar_resultado(finalizo_juego, puntaje)
+        guardar_datos_partida(usuario, puntaje, finalizo_juego, tiempo_total)
 
 iniciar_juego_completo()

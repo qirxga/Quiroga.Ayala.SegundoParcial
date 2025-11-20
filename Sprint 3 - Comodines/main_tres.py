@@ -32,10 +32,8 @@ def iniciar_juego_completo(mensaje_comodines: str) -> None:
                 nivel += 1
                 indice += 3
             else:
-                break
-
-        if nivel > 5:
                 finalizo = True
+                break
 
         mostrar_resultado(finalizo, puntaje)
         guardar_datos_partida(usuario, puntaje)
