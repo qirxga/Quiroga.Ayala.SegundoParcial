@@ -6,6 +6,14 @@ from utlidadades3 import *
 path = "palabras.csv"
 
 def get_palabras_juego(path : str) -> list:
+    """Lee el archivo dado mediante el parametro, convierte cada palabra en un diccionario con la informacion de cada palabra y lo mete en un array para retornarlo
+
+    Args:
+        path (str): path del archivo que se quiere obtener las palabras, debe tener tres columnas, siendo palabra la primera, categoria la segunda y nivel la tercera
+
+    Returns:
+        list: devuelve una lista de diccionarios con todas las posibles palabras del juego
+    """
     listas_personas = []
 
     with open(path, "r") as archivo:
@@ -21,22 +29,12 @@ def get_palabras_juego(path : str) -> list:
     return listas_personas
 
 
-""" def get_palabras_por_nivel():
-    lista_diccionario_palabras = parser_csv(path)
-    i = 0
-    set_diccionario = set()
-    while i < 5:
-        numero_random = randint(0,30)
-        palabra_dicccionario = lista_diccionario_palabras[numero_random]
-        palabra_tupla = (palabra_dicccionario["palabra"], palabra_dicccionario["categoria"], palabra_dicccionario["nivel"])
-
-        set_diccionario.add(palabra_tupla)
-        i += 1
-    return set_diccionario """
-
-#x = get_palabras_por_nivel()
-
 def seleccionar_palabras_nivel() -> list:
+    """Elige 3 diccionarios de palabras aleatorias por cada uno de los 3 niveles que hay, los mete en un array y lo retorna
+
+    Returns:
+        list: Devuelve una lista de 9 diccionarios, 3 diccionarios por cada uno de los 3 niveles
+    """
 
     lista_palabras = get_palabras_juego(path) #Recibe lista de diccionarios con todas las palabras
 

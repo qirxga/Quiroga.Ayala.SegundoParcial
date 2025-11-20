@@ -3,11 +3,27 @@ import json
 PATH = "usuarios.json"
 
 def get_datos_usuarios() -> list:
+    """Lee el archivo json dado y lo guarda en una variable para retornarlo
+
+    Returns:
+        list: Devuelve una lista con un diccionario por cada usuario que haya 
+    """
     with open(PATH, "r") as archivo_usuarios:
         datos = json.load(archivo_usuarios)
         return datos
 
+
+
 def get_array_dato_sobre_usuario(datos_usuarios : list, busqueda : str) -> list:
+    """Busca en todos los datos de usuario dados la busqueda dada y lo devuelve la informacion de esa busqueda por cada usuario en formato array
+
+    Args:
+        datos_usuarios (list): array del que se buscaran los datos
+        busqueda (str): Dato en particular que se desea saber de cada usuario
+
+    Returns:
+        list: lista unicamente con el dato de cada usuario
+    """
     lista_usuarios = []
     for usuario in datos_usuarios:
         lista_usuarios += [usuario[busqueda]]
@@ -15,14 +31,25 @@ def get_array_dato_sobre_usuario(datos_usuarios : list, busqueda : str) -> list:
     return lista_usuarios
 
 
+
 #def get_array_contrase
 
 def guardar_datos_usuarios(datos : list):
+    """Guarda los datos dados en el json de datos
+
+    Args:
+        datos (list): datos que se desean guardar en el json
+    """
     with open(PATH, "w") as archivo_usuarios:
         json.dump(datos, archivo_usuarios, indent=4 )
 
 #data = get_datos_usuarios()
 def iniciar_estadisticas()-> dict:
+    """Crea las estadisticas iniciales de un usuario
+
+    Returns:
+        dict: Devuelve un diccionario con todas las estadisticas iniciadas en 0 
+    """
     estadisticas_iniciadas = {}
     estadisticas_iniciadas["partidas_jugadas"] = 0
     estadisticas_iniciadas["mejor_puntaje"] = 0
@@ -36,7 +63,15 @@ def iniciar_estadisticas()-> dict:
 
 
 
-def agregar_usuario(nombre : str, contrasenia : str):
+def agregar_usuario(nombre : str, contrasenia : str) -> dict:
+    """Agrega un usuario al json de usuarios agregando los datos iniciados aparte de los dados
+
+    Args:
+        nombre (str): nombre del usuario a agregar
+        contrasenia (str): contrasenia del usuario a agregar
+    Returns:
+        dict: diccionario del usuario recien creado
+    """
     datos_usuarios = get_datos_usuarios()
     diccionario_nuevo_user = {}
     diccionario_nuevo_user["nombre"] = nombre
@@ -50,6 +85,12 @@ def agregar_usuario(nombre : str, contrasenia : str):
     return diccionario_nuevo_user
         
 def registrar_uso_comodin(usuario : dict, comodin_usado : str):
+    """Registra el uso de un comodin en la seccion partida de los usuarios del json
+
+    Args:
+        usuario (dict): usuario al que se quiere cambiar el estado del comodin
+        comodin_usado (str): que 
+    """
     usuarios_previos = get_datos_usuarios()
     for user in usuarios_previos:
         if usuario["nombre"] == user["nombre"]:
@@ -68,6 +109,12 @@ def iniciar_datos_partida():
 
 
 def guardar_datos_partida(usuario_ingresado : dict, puntaje: int):
+    """Guarda los datos del usuario en el json de usuarios, y registra las estadisticas en base a condiciones
+
+    Args:
+        usuario_ingresado (dict): usuario al que se quiere ingresar los datos
+        puntaje (int): puntos logrados por el usuario en su partida
+    """
     usuarios_previos = get_datos_usuarios()
 
     for usuario in usuarios_previos:
