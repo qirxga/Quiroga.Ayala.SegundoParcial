@@ -1,5 +1,6 @@
 from archivos_json4 import *
 from funciones4 import *
+from time import *
 
 
 def iniciar_juego_completo() -> None:
@@ -16,7 +17,7 @@ def iniciar_juego_completo() -> None:
     #Juego
     puntaje = 0 
     indice = 0
-    finalizo_juego = False
+    gano_partida = False
     tiempo_total = 0
 
     if usuario != {}:
@@ -33,10 +34,15 @@ def iniciar_juego_completo() -> None:
                 nivel += 1
                 indice += 3
             else:
-                finalizo_juego = True
                 break
 
-        mostrar_resultado(finalizo_juego, puntaje)
-        guardar_datos_partida(usuario, puntaje, finalizo_juego, tiempo_total)
+        if nivel > 3:
+            gano_partida = True
+
+
+        tiempo_total_str = strftime("%M:%S", gmtime(tiempo_total))
+
+        mostrar_resultado(gano_partida, puntaje)
+        guardar_datos_partida(usuario, puntaje, gano_partida, tiempo_total_str)
 
 iniciar_juego_completo()

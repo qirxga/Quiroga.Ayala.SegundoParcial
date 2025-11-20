@@ -1,4 +1,5 @@
 import json
+from time import *
 
 PATH = "usuarios.json"
 
@@ -56,7 +57,7 @@ def iniciar_estadisticas()-> dict:
     estadisticas_iniciadas["partidas_ganadas"] = 0
     estadisticas_iniciadas["partidas_perdidas"] = 0
     estadisticas_iniciadas["porcentaje_victorias"] = 0.0
-    estadisticas_iniciadas["mejor_tiempo"] = 0.0
+    estadisticas_iniciadas["ultimo_tiempo"] = ""
 
     return estadisticas_iniciadas
 
@@ -108,7 +109,7 @@ def iniciar_datos_partida():
 
 
 
-def guardar_datos_partida(usuario_ingresado : dict, puntaje: int):
+def guardar_datos_partida(usuario_ingresado : dict, puntaje: int, gano_partida: bool, tiempo_total_str: str):
     """Guarda los datos del usuario en el json de usuarios, y registra las estadisticas en base a condiciones
 
     Args:
@@ -121,20 +122,60 @@ def guardar_datos_partida(usuario_ingresado : dict, puntaje: int):
         if usuario_ingresado["nombre"] == usuario["nombre"]:
             stats = usuario["estadisticas"]
             stats["partidas_jugadas"] += 1
-            if puntaje > stats["mejor_puntaje"]:
-                stats["mejor_puntaje"] = puntaje
+            
+            if gano_partida:
+                stats["partidas_ganadas"] += 1
+            else:
+                stats["partidas_perdidas"] += 1
+            
+            stats["porcentaje_victorias"] = (stats["partidas_ganadas"] / stats["partidas_jugadas"]) * 100
+
+            stats["ultimo_tiempo"] = tiempo_total_str
+
+            stats["mejor_tiempo"] = comparar_stats_usuarios(usuario, tiempo_total_str, "mejor_tiempo")
+
+            stats["mejor_puntaje"] = comparar_stats_usuarios(usuario, puntaje, "mejor_puntaje")
+
 
             usuario["partida"] = iniciar_datos_partida()
-
-
             break
     guardar_datos_usuarios(usuarios_previos)
 
 
-
-
-
-
-
 #def registrar_usuarios()
 
+
+def formatear_tiempo_a_str(tiempo_segundos: float) -> str:
+    """Formatea un tiempo en segundos a formato 'MM:SS'."""
+    tiempo = strftime("%M:%S", gmtime(tiempo_segundos))
+
+    return tiempo
+
+def parcear_tiempo_a_segundos(tiempo_str: str) -> int:
+    """Parcea un tiempo en formato 'MM:SS' a segundos enteros."""
+    partes = tiempo_str.split(":")
+    minutos = int(partes[0])
+    segundos = int(partes[1])
+    total_segundos = minutos * 60 + segundos
+    return total_segundos
+
+def comparar_stats_usuarios(usuario: dict, valor_a_comparar: str|int, tipo_comparacion: str):
+    """Compara las estadisticas de un usuario con un valor dado, devolviendo el mejor segun el tipo de comparacion"""
+
+    estadisticas_usuario = usuario["estadisticas"]
+    resultado = None
+
+    if type(valor_a_comparar) == str:
+        tiempo_anterior_usuario_segs = parcear_tiempo_a_segundos(estadisticas_usuario[tipo_comparacion])
+        tiempo_nuevo_usuario_segs = parcear_tiempo_a_segundos(valor_a_comparar)
+        if tiempo_nuevo_usuario_segs < tiempo_anterior_usuario_segs or estadisticas_usuario[tipo_comparacion] == "":
+            resultado = valor_a_comparar
+        else:
+            resultado = estadisticas_usuario[tipo_comparacion]
+    else:
+        if valor_a_comparar > estadisticas_usuario[tipo_comparacion]:
+            resultado = valor_a_comparar
+        else:
+            resultado = estadisticas_usuario[tipo_comparacion]
+
+    return resultado

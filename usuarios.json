@@ -8,7 +8,7 @@
             "partidas_ganadas": 0,
             "partidas_perdidas": 0,
             "porcentaje_victorias": 0.0,
-            "mejor_tiempo": 0.0
+            "mejor_tiempo": ""
         },
         "partida": {
             "comodin_letra": false,
@@ -26,7 +26,7 @@
             "partidas_ganadas": 0,
             "partidas_perdidas": 0,
             "porcentaje_victorias": 0.0,
-            "mejor_tiempo": 0.0
+            "mejor_tiempo": ""
         },
         "partida": {
             "comodin_letra": true,
@@ -44,7 +44,7 @@
             "partidas_ganadas": 0,
             "partidas_perdidas": 0,
             "porcentaje_victorias": 0.0,
-            "mejor_tiempo": 0.0
+            "mejor_tiempo": ""
         },
         "partida": {
             "comodin_letra": true,
@@ -62,7 +62,7 @@
             "partidas_ganadas": 0,
             "partidas_perdidas": 0,
             "porcentaje_victorias": 0.0,
-            "mejor_tiempo": 0.0
+            "mejor_tiempo": ""
         },
         "partida": {
             "comodin_letra": true,
@@ -80,7 +80,7 @@
             "partidas_ganadas": 0,
             "partidas_perdidas": 0,
             "porcentaje_victorias": 0.0,
-            "mejor_tiempo": 0.0
+            "mejor_tiempo": ""
         },
         "partida": {
             "comodin_letra": true,
@@ -98,7 +98,8 @@
             "partidas_ganadas": 0,
             "partidas_perdidas": 0,
             "porcentaje_victorias": 0.0,
-            "mejor_tiempo": 0.0
+            "mejor_tiempo": "10:30",
+            "ultimo_tiempo": ""
         },
         "partida": {
             "comodin_letra": true,
@@ -116,7 +117,7 @@
             "partidas_ganadas": 0,
             "partidas_perdidas": 0,
             "porcentaje_victorias": 0.0,
-            "mejor_tiempo": 0.0
+            "mejor_tiempo": ""
         },
         "partida": {
             "comodin_letra": true,

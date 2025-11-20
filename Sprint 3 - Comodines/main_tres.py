@@ -17,7 +17,7 @@ def iniciar_juego_completo(mensaje_comodines: str) -> None:
     #Juego
     puntaje = 0 
     indice = 0
-    finalizo = False
+    gano_partida = False
     if usuario != {}:
         print(mensaje_comodines)
 
@@ -32,10 +32,12 @@ def iniciar_juego_completo(mensaje_comodines: str) -> None:
                 nivel += 1
                 indice += 3
             else:
-                finalizo = True
                 break
 
-        mostrar_resultado(finalizo, puntaje)
+        if nivel > 3:
+            gano_partida = True
+
+        mostrar_resultado(gano_partida, puntaje)
         guardar_datos_partida(usuario, puntaje)
 
 iniciar_juego_completo("ℹ️  Recuerda que puedes usar tus comodines en cualquier momento del juego escribiendo la palabra 'comodin'.")
