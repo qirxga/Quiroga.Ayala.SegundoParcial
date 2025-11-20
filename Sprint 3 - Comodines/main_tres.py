@@ -3,7 +3,7 @@ from archivos_json3 import *
 from funciones3 import *
 
 
-def iniciar_juego_completo() -> None:
+def iniciar_juego_completo(mensaje_comodines: str) -> None:
     """Inicia el juego completo, manejando niveles, sesión y puntaje."""
     #Datos
     lista_palabras_juego = seleccionar_palabras_nivel()
@@ -19,6 +19,7 @@ def iniciar_juego_completo() -> None:
     indice = 0
     finalizo = False
     if usuario != {}:
+        print(mensaje_comodines)
 
         nivel = 1
         while nivel <= 3:
@@ -39,4 +40,4 @@ def iniciar_juego_completo() -> None:
         mostrar_resultado(finalizo, puntaje)
         guardar_datos_partida(usuario, puntaje)
 
-iniciar_juego_completo()
+iniciar_juego_completo("ℹ️  Recuerda que puedes usar tus comodines en cualquier momento del juego escribiendo la palabra 'comodin'.")
