@@ -1,6 +1,6 @@
-from archivos_json3 import *
+from archivos_json4 import *
 #from datos import *
-from funciones3 import *
+from funciones4 import *
 
 
 def iniciar_juego_completo() -> None:

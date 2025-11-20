@@ -1,7 +1,7 @@
 
 import re
 from random import *
-from utlidadades3 import *
+from utlidadades4 import *
 
 path = "palabras.csv"
 
