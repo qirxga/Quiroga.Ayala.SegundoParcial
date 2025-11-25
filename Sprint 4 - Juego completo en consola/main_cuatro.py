@@ -6,7 +6,9 @@ from time import *
 def iniciar_juego_completo(mensaje_comodines: str) -> None:
     """Inicia el juego completo, manejando niveles, sesión y puntaje."""
     #Datos
-    lista_palabras_juego = seleccionar_palabras_nivel()
+    path_palabras = "palabras.csv"
+    path_usuarios = "usuarios.json"
+    lista_palabras_juego = seleccionar_palabras_nivel(path_palabras)
     data_usuarios = get_datos_usuarios()
 
     print(get_mensaje_inicio_juego())
