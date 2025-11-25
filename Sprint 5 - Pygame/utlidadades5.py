@@ -1,6 +1,9 @@
 from archivos_json5 import *
 from time import *
 
+
+
+
 def capitalizar_palabra(palabra : str) -> str:
     """Capitaliza la primera letra de la palabra ingresada"""
     primera_letra = palabra[0]

@@ -1,0 +1,24 @@
+import pygame
+import sys
+
+
+def setear_dimensiones_ventana(ancho : int, alto : int):
+    ventana = pygame.display.set_mode((ancho, alto))
+    return ventana
+
+def setear_caption(caption : str):
+    pygame.display.set_caption(caption)
+
+def get_color_ventana():
+    COLOR_VENTANA = (205,205,205)
+    
+    return COLOR_VENTANA
+
+def get_fuente_base():
+    fuente = pygame.font.SysFont("arial", 40)
+
+    return fuente
+
+
+
+
