@@ -119,8 +119,8 @@ def seleccionar_palabra(lista_palabras : list, indice : int ) -> str:
     """Selecciona una categoría y luego una palabra dentro de ella."""
 
     palabra = lista_palabras[indice]["palabra"] 
-    print(palabra)
-    print(len(palabra))
+    #print(palabra)
+    #print(len(palabra))
 
     return palabra
 
