@@ -67,7 +67,7 @@ while running:
     dibujar_texto(ventana, "Inicia sesion para continuar", CENTRO_X, POSICION_TITULO_Y + 75, get_fuente_base(), "black")
     dibujar_texto(ventana, "Usuario:", CENTRO_X - 300, POSICION_TITULO_Y + 200, get_fuente_base(), "black")
     dibujar_texto(ventana, "Contrasenia: ", CENTRO_X - 300, POSICION_TITULO_Y + 275, get_fuente_base(), "black")
-    dibujar(boton_iniciar_sesion)
+    dibujar_boton(boton_iniciar_sesion)
 
 
 

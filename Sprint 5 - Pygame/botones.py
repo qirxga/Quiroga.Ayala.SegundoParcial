@@ -36,7 +36,7 @@ def crear_boton(ventana : pygame.surface, dimensiones : tuple, posiciones : tupl
 
     return boton
 
-def dibujar(boton : dict):
+def dibujar_boton(boton : dict):
     ventana = boton["ventana"]
     ventana.blit(boton["superficie"], boton["rectangulo"])
     pygame.draw.rect(ventana, "black", boton["rectangulo"], 3)
