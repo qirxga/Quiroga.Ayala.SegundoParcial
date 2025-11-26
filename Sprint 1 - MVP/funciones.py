@@ -144,7 +144,7 @@ def jugar_nivel(nivel: int) -> bool:
     reiniciar = 0
     completado = False
 
-    palabra = seleccionar_palabra(lista_categorias)
+    palabra = seleccionar_palabra(LISTA_CATEGORIAS)
 
     ronda = 0
     while ronda < 3:

@@ -86,7 +86,7 @@ def recuperar_vidas() -> int:
 
 
 ##Va en jugar nivel##
-def activar_comodin(vidas: int, indice : int, palabra_secreta : str, lista_palabras : list, usuario : dict) -> int :
+def activar_comodin(vidas: int, indice : int, palabra_secreta : str, lista_palabras : list, usuario : dict) -> int:
     """Activa el sistema de comodines y devuelve las vidas actualizadas."""
     mostrar_menu_comodin()
     opcion = pedir_opcion_comodin()
@@ -94,16 +94,12 @@ def activar_comodin(vidas: int, indice : int, palabra_secreta : str, lista_palab
     diccionario_palabra = lista_palabras[indice]
 
     if opcion == 1 and verificar_comodin("comodin_letra", usuario):
-
         revelar_letra(palabra_secreta) 
         registrar_uso_comodin(usuario, "comodin_letra")
-
     elif opcion == 2 and verificar_comodin("comodin_categoria", usuario):
-
         revelar_categoria(diccionario_palabra) #Listo
         registrar_uso_comodin(usuario, "comodin_categoria")
     elif opcion == 3 and verificar_comodin("comodin_vidas", usuario):
-
         vidas = recuperar_vidas()#Listo
         registrar_uso_comodin(usuario, "comodin_vidas")
     else:
@@ -119,8 +115,8 @@ def seleccionar_palabra(lista_palabras : list, indice : int ) -> str:
     """Selecciona una categoría y luego una palabra dentro de ella."""
 
     palabra = lista_palabras[indice]["palabra"] 
-    #print(palabra)
-    #print(len(palabra))
+    print(palabra)
+    print(len(palabra))
 
     return palabra
 

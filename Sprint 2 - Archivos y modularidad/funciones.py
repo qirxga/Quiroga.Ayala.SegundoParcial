@@ -1,5 +1,4 @@
 from random import randint
-from datos import *
 from archivos_json import *
 from utlidadades import *
 from archivos_csv import *

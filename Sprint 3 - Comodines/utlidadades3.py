@@ -2,6 +2,7 @@ from archivos_json3 import *
 
 
 def capitalizar_palabra(palabra : str) -> str:
+    """Capitaliza la primera letra de la palabra ingresada"""
     primera_letra = palabra[0]
     palabra_capitalizada = ""
     if primera_letra > "a" and primera_letra < "z":
@@ -34,10 +35,12 @@ def pasar_a_miniscula(cadena : str) -> str:
     return cadena_minuscula
 
 def get_mensaje_inicio_juego() -> str:
+    """Devuelve el mensaje de bienvenida del juego"""
     mensaje = "-------------------- Bienvenido a Wordle! --------------------"
     return mensaje
 
 def validar_largo_palabra(cadena : str, tope : int, cantidad_exacta : bool, solo_letras : bool) -> str:
+    """Valida que la cadena ingresada cumpla con el largo solicitado"""
 
     cadena_validada = cadena
 
@@ -59,6 +62,7 @@ def validar_largo_palabra(cadena : str, tope : int, cantidad_exacta : bool, solo
     return cadena_validada
 
 def esta_elemento_en_array(elemento, array) :
+    """Verifica si un elemento se encuentra en un array"""
     verificado = False
 
     for i in array:
@@ -69,6 +73,7 @@ def esta_elemento_en_array(elemento, array) :
     return verificado
 
 def es_cadena_alfabetica(palabra: str):
+    """Verifica si la palabra ingresada es alfabetica (solo letras)"""
     es_alfabetico = True
     palabra_minuscula = pasar_a_miniscula(palabra)
     
@@ -80,7 +85,7 @@ def es_cadena_alfabetica(palabra: str):
     return es_alfabetico
 
 def burbujeo_diccionarios(lista : list):
-    
+    """Ordena una lista de diccionarios por el valor asociado a la clave 'nivel' utilizando el algoritmo de burbujeo."""
     for i in range(0, len(lista)): #9 diccionarios, range del 0 al 9
         for j in range(i+1, len(lista)):#9 diccionarios, range del i+1 al 9
             if lista[i]["nivel"] > lista[j]["nivel"]: 
@@ -89,6 +94,7 @@ def burbujeo_diccionarios(lista : list):
                 lista[j] = aux
 
 def ver_si_esta_letra_en_palabra(actual :str, secreta :str):
+    """Verifica si una letra se encuentra en la palabra secreta"""
     presente = False
     for letra in secreta:
         if actual == letra:
@@ -99,6 +105,7 @@ def ver_si_esta_letra_en_palabra(actual :str, secreta :str):
 
 
 def cambiar_letra_por_identificador(letra_actual : str, letra_secreta : str, presente : bool):
+    """Cambia una letra por un identificador (emoji) segun su estado en el juego"""
     caracter = ""
     if letra_actual == letra_secreta:
         caracter = "🟩"
@@ -161,6 +168,7 @@ def solicitar_datos_login() -> tuple:
 
 
 def validar_datos_usuario(indice : int, data_usuarios : list, contrasenia_usuario : str, nombre_ingresado : str, clave_ingresada : str ):
+    """Valida los datos ingresados por el usuario para iniciar sesion o crear uno nuevo"""
     usuario = {}
 
     if indice != -1: #si se encontro el usuario
@@ -182,6 +190,7 @@ def validar_datos_usuario(indice : int, data_usuarios : list, contrasenia_usuari
     return usuario
 
 def verificar_comodin(nombre_comodin, usuario):
+    """Verifica si un comodin esta disponible para el usuario ingresado"""
     usuarios = get_datos_usuarios()
     esta_disponible = False
     for user in usuarios:
@@ -191,14 +200,17 @@ def verificar_comodin(nombre_comodin, usuario):
                 
     return esta_disponible
 
-
+#region gitanos
 ultimo_intento = {
     "ultima_palabra_intentada": ""
 }
 
 def guardar_ultimo_intento(intento: str):
+    """Guarda la ultima palabra intentada por el usuario"""
     ultimo_intento["ultima_palabra_intentada"] = intento
     
 
 def get_ultimo_intento():
+    """Devuelve la ultima palabra intentada por el usuario"""
     return ultimo_intento["ultima_palabra_intentada"]
+#endregion

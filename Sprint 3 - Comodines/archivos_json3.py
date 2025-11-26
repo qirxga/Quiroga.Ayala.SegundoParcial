@@ -138,4 +138,3 @@ def guardar_datos_partida(usuario_ingresado : dict, puntaje: int):
 
 #def registrar_usuarios()
 
-
