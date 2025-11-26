@@ -1,0 +1,66 @@
+import pygame
+
+def dibujar_texto(surface : pygame.Surface, texto, posicion_x, posicion_y, font, color):
+    superficie = font.render(str(texto), True, color)
+    
+    rectangulo = superficie.get_rect(center=(posicion_x,posicion_y))
+
+    surface.blit(superficie, rectangulo)
+
+
+def crear_input(posicion_x, posicion_y, ancho_input, alto_input, fuente, max_len=20,
+                color_borde_inactivo="lightskyblue3",
+                color_borde_activo="red2",
+                color_texto="black",
+                color_fondo="white") -> dict:
+    """
+    Crea y devuelve un diccionario con toda la info del input.
+    """
+
+    rect = pygame.Rect(posicion_x, posicion_y, ancho_input, alto_input)
+
+    input_box = {}
+
+    input_box["rect"] = rect
+    input_box["texto"] = ""
+    input_box["activo"] = False
+    input_box["fuente"] = fuente
+    input_box["max_len"] = max_len
+    input_box["color_borde_inactivo"] = pygame.Color(color_borde_inactivo)
+    input_box["color_borde_activo"] = pygame.Color(color_borde_activo)
+    input_box["color_texto"] = pygame.Color(color_texto)
+    input_box["color_fondo"] = pygame.Color(color_fondo)
+
+
+    return input_box
+
+def procesar_tecla_input(input: dict, evento, cadena_menos_ultimo_caracter) -> None:
+    """
+    Modifica el texto de la caja en base a la tecla presionada,
+    solo si la caja está activa.
+    """
+    if input["activo"]:
+        if evento.key == pygame.K_BACKSPACE:
+            input["texto"] = cadena_menos_ultimo_caracter(input["texto"])
+        else:
+            if len(input["texto"]) < input["max_len"]:
+                input["texto"] += evento.unicode
+
+
+def dibujar_input(surface: pygame.Surface, input: dict) -> None:
+    rect = input["rect"]
+
+    pygame.draw.rect(surface, input["color_fondo"], rect)
+
+    color_borde = input["color_borde_inactivo"] 
+    if input["activo"]:
+        color_borde = input["color_borde_activo"]
+    
+    #else input["color_borde_inactivo"]
+
+    pygame.draw.rect(surface, color_borde, rect, 2)
+
+    texto_mostrar = input["texto"]
+
+    superficie_texto = input["fuente"].render(texto_mostrar, True, input["color_texto"])
+    surface.blit(superficie_texto, (rect.x + 5, rect.y + 5))

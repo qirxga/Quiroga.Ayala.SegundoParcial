@@ -1,49 +1,79 @@
-from archivos_json5 import *
+#region imports
+
+import pygame
+from configuraciones import *
+from utilidades_pygame import *
+from utlidadades5 import *
 from funciones5 import *
-from time import *
+from archivos_csv5 import *
+from archivos_json5 import *
+from botones import *
+
+#endregion
+
+#region juego
+pygame.init()
 
 
-def iniciar_juego_completo(mensaje_comodines: str) -> None:
-    """Inicia el juego completo, manejando niveles, sesión y puntaje."""
-    #Datos
-    lista_palabras_juego = seleccionar_palabras_nivel()
-    data_usuarios = get_datos_usuarios()
-
-    print(get_mensaje_inicio_juego())
+setear_caption("Wordle")
 
 
-    #Login
-    usuario = iniciar_sesion(data_usuarios)
-    #Juego
-    puntaje = 0 
-    indice = 0
-    gano_partida = False
-    tiempo_total = 0
+ANCHO = 1400
+ALTO = 1000
 
-    if usuario != {}:
-        print(mensaje_comodines)
+CENTRO_X = ANCHO // 2 
+POSICION_TITULO_Y = 100
 
-        nivel = 1
-        while nivel <= 3:
+ventana = setear_dimensiones_ventana(1400, 1000)
+fuente_base = get_fuente_base()
 
-            nivel_completo, tiempo_nivel = jugar_nivel(nivel, seleccionar_palabra(lista_palabras_juego, indice), lista_palabras_juego, indice, usuario) #Nivel en el que se esta y primera palabra del array de palabras de la partida
-            
-            tiempo_total += tiempo_nivel
-            
-            if nivel_completo:
-                puntaje += 100
-                nivel += 1
-                indice += 3
-            else:
-                break
+input_usuario = crear_input(550, POSICION_TITULO_Y + 180, 400, 50, fuente_base, max_len=8)
+input_password = crear_input(550, POSICION_TITULO_Y + 250, 400, 50, fuente_base, max_len=8)
+inputs = [input_usuario, input_password]
 
-        if nivel > 3:
-            gano_partida = True
+setear_caption("Wordle")
+
+running = True
+boton_iniciar_sesion = crear_boton(ventana, (200, 60), (CENTRO_X,600), get_fuente_base(),"iniciar sesion", centrado=True)
+
+while running:
+    for event in pygame.event.get():
+
+        if event.type == pygame.QUIT:
+            running = False
+
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            alguno_activo = False
+            for input_caja in inputs:
+                if input_caja["rect"].collidepoint(event.pos):
+                    input_caja["activo"] = True
+                    alguno_activo = True
+                else:
+                    input_caja["activo"] = False
+            if not alguno_activo:
+                for caja in inputs:
+                    caja["activo"] = False
+
+        if event.type == pygame.KEYDOWN:
+            for input_caja in inputs:
+                procesar_tecla_input(input_caja, event, cadena_menos_ultimo_caracter)
+
+    # Pintar fondo
+    ventana.fill(get_color_ventana())
+    
+    dibujar_input(ventana, input_usuario)
+    dibujar_input(ventana, input_password)
+    dibujar_texto(ventana, "WORDLE", CENTRO_X, POSICION_TITULO_Y, get_fuente_base(), "black")
+    dibujar_texto(ventana, "Inicia sesion para continuar", CENTRO_X, POSICION_TITULO_Y + 75, get_fuente_base(), "black")
+    dibujar_texto(ventana, "Usuario:", CENTRO_X - 300, POSICION_TITULO_Y + 200, get_fuente_base(), "black")
+    dibujar_texto(ventana, "Contrasenia: ", CENTRO_X - 300, POSICION_TITULO_Y + 275, get_fuente_base(), "black")
+    dibujar(boton_iniciar_sesion)
 
 
-        tiempo_total_str = strftime("%M:%S", gmtime(tiempo_total))
 
-        mostrar_resultado(gano_partida, puntaje)
-        guardar_datos_partida(usuario, puntaje, gano_partida, tiempo_total_str)
+    pygame.display.flip()
 
-iniciar_juego_completo("ℹ️  Recuerda que puedes usar tus comodines en cualquier momento del juego escribiendo la palabra 'comodin'.")
+pygame.quit()
+#endregion
+
+
