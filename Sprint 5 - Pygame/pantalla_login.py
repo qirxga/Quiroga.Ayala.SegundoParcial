@@ -11,9 +11,7 @@ from botones import *
 
 #endregion
 
-def crear_elementos_login(ventana, ancho):
-    fuente_base = get_fuente_base()
-
+def crear_elementos_login(ventana, ancho, fuente_base : pygame.font.Font):
     CENTRO_X = ancho // 2 
     POSICION_INPUT_USUARIO_Y = 275
     POSICION_INPUT_PASSWORD_Y = 350
@@ -30,7 +28,6 @@ def crear_elementos_login(ventana, ancho):
     boton_iniciar = crear_boton(ventana, TAMAÑO_BOTON_INICIAR_SESION, POSICION_BOTON_INICIAR_SESION, fuente_base, "Iniciar sesión", centrado=True)
 
     elementos_login = {
-        "fuente": fuente_base,
         "centro_x": CENTRO_X,
         "inputs": inputs,
         "boton_iniciar": boton_iniciar,
@@ -75,7 +72,7 @@ def manejar_eventos_login(event : pygame.event, estado : dict, estado_login : di
                 estado_login["mensaje_error"] = "Usuario o contraseña incorrectos."
                 estado_login["duracion_mensaje_miliseg"] = pygame.time.get_ticks() + DURACION_ERROR
             else: 
-                estado_login["usuario"] = usuario
+                estado["usuario"] = usuario
                 estado["pantalla"] = "menu"
 
     if event.type == pygame.KEYDOWN:
@@ -84,7 +81,7 @@ def manejar_eventos_login(event : pygame.event, estado : dict, estado_login : di
 
 
 
-def dibujar_pantalla_login(ventana : pygame.surface, estado_login : dict):
+def dibujar_pantalla_login(ventana : pygame.surface, estado_login : dict, fuente : pygame.font.Font) -> None:
     ventana.fill(get_color_ventana())
 
     POSICION_TITULO_Y = 100
@@ -98,7 +95,6 @@ def dibujar_pantalla_login(ventana : pygame.surface, estado_login : dict):
     elementos_login = estado_login["elementos_login"]
 
 
-    fuente = get_fuente_base()
     centro_x = elementos_login["centro_x"]
     inputs = elementos_login["inputs"]
     boton_iniciar = elementos_login["boton_iniciar"]
