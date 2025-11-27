@@ -1,4 +1,29 @@
 import pygame
+from archivos_json5 import agregar_usuario
+
+def validar_datos_login(nombre_ingresado: str, clave_ingresada: str, data_usuarios: list):
+    """Valida los datos ingresados por el usuario para iniciar sesion o crear uno nuevo"""
+    usuario_valido = None
+
+    for usuario in data_usuarios:
+        if usuario["nombre"] == nombre_ingresado:
+            usuario_valido = usuario
+            break
+
+    if usuario_valido == None:
+        usuario_valido = agregar_usuario(nombre_ingresado, clave_ingresada)
+    
+
+    if usuario_valido["contrasena"] != clave_ingresada:
+        usuario_valido = {}
+
+
+
+
+    return usuario_valido #si no encontrro el usuario devuelve un diccionario vacio, si encontre devuelve el dict del usuario
+
+
+
 
 def dibujar_texto(surface : pygame.Surface, texto, posicion_x, posicion_y, font, color):
     superficie = font.render(str(texto), True, color)

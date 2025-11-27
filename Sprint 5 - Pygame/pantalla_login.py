@@ -11,11 +11,11 @@ from botones import *
 
 #endregion
 
-def crear_pantalla_login(ventana, ancho):
+def crear_elementos_login(ventana, ancho):
     fuente_base = get_fuente_base()
 
     CENTRO_X = ancho // 2 
-    POSICION_INPUT_USUARIO_Y = 200
+    POSICION_INPUT_USUARIO_Y = 275
     POSICION_INPUT_PASSWORD_Y = 350
     POSICION_INPUTS_X = 550
     TAMAÑO_INPUT_ANCHO = 400
@@ -33,63 +33,59 @@ def crear_pantalla_login(ventana, ancho):
         "fuente": fuente_base,
         "centro_x": CENTRO_X,
         "inputs": inputs,
-        "input_usuario": input_usuario,
-        "input_password": input_password,
         "boton_iniciar": boton_iniciar,
     }
+
     return elementos_login
 
 
-def validar_datos_login(nombre_ingresado: str, clave_ingresada: str, data_usuarios: list):
-    """Valida los datos ingresados por el usuario para iniciar sesion o crear uno nuevo"""
-    usuario_valido = {}
-
-    for usuario in data_usuarios:
-        if usuario["nombre"] == nombre_ingresado and usuario["contrasena"] == clave_ingresada:
-            usuario_valido = usuario
-        elif usuario["nombre"] != nombre_ingresado and usuario["contrasena"] != clave_ingresada:
-            usuario_valido = agregar_usuario(nombre_ingresado, clave_ingresada)
-
-    return usuario_valido
 
 
-def manejar_eventos_login(event, elementos_login, datos_usuarios):
-    """
-    Devuelve:
-    - None si se queda en login
-    - "juego" si debe pasar a la pantalla de juego
-    """
+
+def manejar_eventos_login(event : pygame.event, estado : dict, estado_login : dict):
+
+    elementos_login = estado_login["elementos_login"]
+
     inputs = elementos_login["inputs"]
     boton_iniciar_seision = elementos_login["boton_iniciar"]
 
-    pantalla_actual = None
-    diccionario_usuario = {}
+    DURACION_ERROR = 5000
 
     if event.type == pygame.MOUSEBUTTONDOWN:
+
         alguno_activo = False
+
         for input_caja in inputs:
             if input_caja["rect"].collidepoint(event.pos):
                 input_caja["activo"] = True
                 alguno_activo = True
             else:
                 input_caja["activo"] = False
+                
         if not alguno_activo:
             for caja in inputs:
                 caja["activo"] = False
 
-        if boton_iniciar_seision["rectangulo"].collidepoint(event.pos):
-            usuario = elementos_login["input_usuario"]["texto"]
-            password = elementos_login["input_password"]["texto"]
-            diccionario_usuario = validar_datos_login(usuario, password, datos_usuarios)
-    
+        if boton_iniciar_seision["rectangulo"].collidepoint(event.pos) and event.button == 1:
+
+            nombre = inputs[0]["texto"]
+            password = inputs[1]["texto"]
+            usuario = validar_datos_login(nombre, password, estado_login["datos_usuarios"])
+
+            if usuario == {}: 
+                estado_login["mensaje_error"] = "Usuario o contraseña incorrectos."
+                estado_login["duracion_mensaje_miliseg"] = pygame.time.get_ticks() + DURACION_ERROR
+            else: 
+                estado_login["usuario"] = usuario
+                estado["pantalla"] = "menu"
+
     if event.type == pygame.KEYDOWN:
         for input_caja in inputs:
             procesar_tecla_input(input_caja, event, cadena_menos_ultimo_caracter)
 
-    return pantalla_actual
 
 
-def dibujar_pantalla_login(ventana, datos_login):
+def dibujar_pantalla_login(ventana : pygame.surface, estado_login : dict):
     ventana.fill(get_color_ventana())
 
     POSICION_TITULO_Y = 100
@@ -97,13 +93,16 @@ def dibujar_pantalla_login(ventana, datos_login):
     POSICION_LABEL_USUARIO_Y = 300
     POSICION_LABEL_PASSWORD_Y = 375
     POSICION_LABELS_X = 400
+    POSICION_MENSAJE_ERROR_Y = 500
+
+
+    elementos_login = estado_login["elementos_login"]
+
 
     fuente = get_fuente_base()
-    centro_x = datos_login["centro_x"]
-
-    input_usuario = datos_login["input_usuario"]
-    input_password = datos_login["input_password"]
-    boton_iniciar = datos_login["boton_iniciar"]
+    centro_x = elementos_login["centro_x"]
+    inputs = elementos_login["inputs"]
+    boton_iniciar = elementos_login["boton_iniciar"]
 
 
     dibujar_texto(ventana, "WORDLE", centro_x, POSICION_TITULO_Y, fuente, "black")
@@ -111,70 +110,47 @@ def dibujar_pantalla_login(ventana, datos_login):
     dibujar_texto(ventana, "Usuario:", POSICION_LABELS_X, POSICION_LABEL_USUARIO_Y, fuente, "black")
     dibujar_texto(ventana, "Contraseña:", POSICION_LABELS_X, POSICION_LABEL_PASSWORD_Y, fuente, "black")
 
-    dibujar_input(ventana, input_usuario)
-    dibujar_input(ventana, input_password)
+    for input in inputs:
+        dibujar_input(ventana, input)
+
+    tiempo_ahora = pygame.time.get_ticks()
+    if estado_login["mensaje_error"] != "" and tiempo_ahora < estado_login["duracion_mensaje_miliseg"]:
+        dibujar_texto(ventana, estado_login["mensaje_error"], centro_x, POSICION_MENSAJE_ERROR_Y, fuente, "red")
+    elif tiempo_ahora >= estado_login["duracion_mensaje_miliseg"]:
+        estado_login["mensaje_error"] = ""
 
     dibujar_boton(boton_iniciar)
 
 
-def iniciar_pantalla_login(ventana: pygame.surface,):
-
-    ANCHO = ventana.get_width()
-    ALTO = ventana.get_height()
-
-    CENTRO_X = ANCHO // 2 
-    POSICION_TITULO_Y = 100
-    POSICION_INPUT_USUARIO_Y = 200
-    POSICION_INPUT_PASSWORD_Y = 350
-    POSICION_INPUTS_X = 550
-    TAMAÑO_INPUT_ANCHO = 400
-    TAMAÑO_INPUT_ALTO = 50
-    TAMAÑO_BOTON_INICIAR_SESION = (200, 60)
-    POSICION_BOTON_INICIAR_SESION = (CENTRO_X, 600)
-
-    fuente_base = get_fuente_base()
-
-    input_usuario = crear_input(POSICION_INPUTS_X, POSICION_INPUT_USUARIO_Y, TAMAÑO_INPUT_ANCHO, TAMAÑO_INPUT_ALTO, fuente_base, max_len=8)
-    input_password = crear_input(POSICION_INPUTS_X, POSICION_INPUT_PASSWORD_Y, TAMAÑO_INPUT_ANCHO, TAMAÑO_INPUT_ALTO, fuente_base, max_len=8)
-    inputs = [input_usuario, input_password]
-
-    running = True
-    boton_iniciar_sesion = crear_boton(ventana, TAMAÑO_BOTON_INICIAR_SESION, POSICION_BOTON_INICIAR_SESION, fuente_base, "iniciar sesion", centrado=True)
-
-    while running:
-        for event in pygame.event.get():
-
-            if event.type == pygame.QUIT:
-                running = False
-
-            if event.type == pygame.MOUSEBUTTONDOWN:
-                alguno_activo = False
-                for input_caja in inputs:
-                    if input_caja["rect"].collidepoint(event.pos):
-                        input_caja["activo"] = True
-                        alguno_activo = True
-                    else:
-                        input_caja["activo"] = False
-                if not alguno_activo:
-                    for caja in inputs:
-                        caja["activo"] = False
-
-            if event.type == pygame.KEYDOWN:
-                for input_caja in inputs:
-                    procesar_tecla_input(input_caja, event, cadena_menos_ultimo_caracter)
-
-        # Pintar fondo
-        ventana.fill(get_color_ventana())
-        
-        dibujar_input(ventana, input_usuario)
-        dibujar_input(ventana, input_password)
-        dibujar_texto(ventana, "WORDLE", CENTRO_X, POSICION_TITULO_Y, get_fuente_base(), "black")
-        dibujar_texto(ventana, "Inicia sesion para continuar", CENTRO_X, POSICION_TITULO_Y + 75, get_fuente_base(), "black")
-        dibujar_texto(ventana, "Usuario:", CENTRO_X - 300, POSICION_TITULO_Y + 200, get_fuente_base(), "black")
-        dibujar_texto(ventana, "Contrasenia: ", CENTRO_X - 300, POSICION_TITULO_Y + 275, get_fuente_base(), "black")
-        dibujar_boton(boton_iniciar_sesion)
 
 
 
-        pygame.display.flip()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
