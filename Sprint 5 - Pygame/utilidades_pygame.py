@@ -22,15 +22,19 @@ def validar_datos_login(nombre_ingresado: str, clave_ingresada: str, data_usuari
 
     return usuario_valido #si no encontrro el usuario devuelve un diccionario vacio, si encontre devuelve el dict del usuario
 
+def get_path_image_volver() -> str:
+    """Devuelve el path de la imagen del boton volver"""
+    PATH_IMAGE_BOTON_VOLVER = "flecha_volver.png"
 
+    return PATH_IMAGE_BOTON_VOLVER
+    
 
 
 def dibujar_texto(surface : pygame.Surface, texto, posicion_x, posicion_y, font, color):
     superficie = font.render(str(texto), True, color)
-    
     rectangulo = superficie.get_rect(center=(posicion_x,posicion_y))
-
     surface.blit(superficie, rectangulo)
+    
 
 
 def crear_input(posicion_x, posicion_y, ancho_input, alto_input, fuente, max_len=20,

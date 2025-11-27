@@ -72,5 +72,4 @@ def manejar_eventos_menu(event : pygame.event, estado : dict, estado_menu : dict
             print("Iniciar juego")
         elif boton_ver_estadisticas["rectangulo"].collidepoint(event.pos):
             estado["pantalla"] = "estadisticas"
-            print("Ver estadísticas")
 

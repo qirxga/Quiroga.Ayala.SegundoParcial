@@ -18,7 +18,10 @@ def get_fuente_base():
     fuente = pygame.font.SysFont("arial", 40)
 
     return fuente
+def get_fuente_titulo():
+    fuente = pygame.font.SysFont("arial", 54, bold=True)
 
+    return fuente
 
 
 

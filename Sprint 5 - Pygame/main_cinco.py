@@ -12,6 +12,7 @@ from pantalla_login import *
 from estado_juego import *
 from pantalla_menu import *
 #endregion
+from pantalla_estadisticas import *
 
 #region juego
 pygame.init()
@@ -30,7 +31,7 @@ estado = get_estado_juego(ventana, ANCHO, fuente_base)
 
 estado_login = estado["estado_login"]
 estado_menu = estado["estado_menu"]
-
+estado_estadisticas = estado["estado_estadisticas"]
 
 
 setear_caption("Wordle")
@@ -50,12 +51,19 @@ while running:
             manejar_eventos_login(event, estado, estado_login)
         elif estado["pantalla"] == "menu":
             manejar_eventos_menu(event, estado, estado_menu)
+        elif estado["pantalla"] == "estadisticas":
+            manejar_eventos_estadisticas(event, estado, estado_estadisticas)
+            
 
     
     if estado["pantalla"] == "login":
         dibujar_pantalla_login(ventana, estado_login, fuente_base)
     elif estado["pantalla"] == "menu":
         dibujar_pantalla_menu(ventana, estado, fuente_base, estado_menu)
+    elif estado["pantalla"] == "estadisticas":
+        dibujar_pantalla_estadisticas(ventana, estado, fuente_base, estado_estadisticas)
+
+        
         
 
 
