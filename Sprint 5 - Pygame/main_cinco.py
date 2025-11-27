@@ -10,6 +10,7 @@ from archivos_json5 import *
 from botones import *
 from pantalla_login import *
 from estado_juego import *
+from pantalla_menu import *
 #endregion
 
 #region juego
@@ -25,9 +26,10 @@ ALTO = 1000
 ventana = setear_dimensiones_ventana(1400, 1000)
 fuente_base = get_fuente_base()
 
-estado = get_estado_juego(ventana, ANCHO)
+estado = get_estado_juego(ventana, ANCHO, fuente_base)
 
 estado_login = estado["estado_login"]
+estado_menu = estado["estado_menu"]
 
 
 
@@ -46,13 +48,14 @@ while running:
             alguno_activo = False
         if estado["pantalla"] == "login":
             manejar_eventos_login(event, estado, estado_login)
+        elif estado["pantalla"] == "menu":
+            manejar_eventos_menu(event, estado, estado_menu)
 
     
     if estado["pantalla"] == "login":
-        dibujar_pantalla_login(ventana, estado_login)
-
+        dibujar_pantalla_login(ventana, estado_login, fuente_base)
     elif estado["pantalla"] == "menu":
-        ventana.fill(pygame.color.Color("lightblue"))
+        dibujar_pantalla_menu(ventana, estado, fuente_base, estado_menu)
         
 
 
