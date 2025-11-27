@@ -2,6 +2,11 @@ from archivos_json5 import *
 from time import *
 
 
+def cadena_menos_ultimo_caracter(cadena):
+    cadena_final = "" 
+    for i in range(len(cadena) - 1):
+        cadena_final += cadena[i]
+    return cadena_final
 
 
 def capitalizar_palabra(palabra : str) -> str:
