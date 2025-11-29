@@ -58,6 +58,7 @@ def iniciar_estadisticas()-> dict:
     estadisticas_iniciadas["partidas_perdidas"] = 0
     estadisticas_iniciadas["porcentaje_victorias"] = 0.0
     estadisticas_iniciadas["ultimo_tiempo"] = ""
+    estadisticas_iniciadas["mejor_tiempo"] = ""
 
     return estadisticas_iniciadas
 
