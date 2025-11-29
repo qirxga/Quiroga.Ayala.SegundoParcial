@@ -29,9 +29,9 @@ ventana = setear_dimensiones_ventana(1400, 1000)
 
 
 fuente_base = get_fuente_base()
+fuente_base_bold = get_fuente_base_bold()
 fuente_chica = get_fuente_overlay()
 get_fuente_titulo = get_fuente_titulo()
-
 
 
 estado = get_estado_juego(ventana, ANCHO, fuente_base)
@@ -73,9 +73,7 @@ while running:
     elif estado["pantalla"] == "estadisticas":
         dibujar_pantalla_estadisticas(ventana, estado, fuente_base, estado_estadisticas)
     elif estado["pantalla"] == "juego":
-        crear_componentes_overlay(ventana, ANCHO, fuente_chica, estado, estado_juego)
-        
-        
+        crear_componentes_overlay(ventana, ANCHO, fuente_chica, fuente_base_bold, estado, estado_juego)
 
 
     pygame.display.flip()
