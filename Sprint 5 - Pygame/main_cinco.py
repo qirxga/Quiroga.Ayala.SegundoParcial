@@ -13,6 +13,7 @@ from estado_juego import *
 from pantalla_menu import *
 #endregion
 from pantalla_estadisticas import *
+from pantalla_juego import *
 
 #region juego
 pygame.init()
@@ -25,13 +26,20 @@ ANCHO = 1400
 ALTO = 1000
 
 ventana = setear_dimensiones_ventana(1400, 1000)
+
+
 fuente_base = get_fuente_base()
+fuente_chica = get_fuente_overlay()
+get_fuente_titulo = get_fuente_titulo()
+
+
 
 estado = get_estado_juego(ventana, ANCHO, fuente_base)
 
 estado_login = estado["estado_login"]
 estado_menu = estado["estado_menu"]
 estado_estadisticas = estado["estado_estadisticas"]
+estado_juego = estado["estado_juego"]
 
 
 setear_caption("Wordle")
@@ -53,6 +61,8 @@ while running:
             manejar_eventos_menu(event, estado, estado_menu)
         elif estado["pantalla"] == "estadisticas":
             manejar_eventos_estadisticas(event, estado, estado_estadisticas)
+        elif estado["pantalla"] == "juego":
+            manejar_eventos_juego(event, estado, estado_juego)
             
 
     
@@ -62,7 +72,8 @@ while running:
         dibujar_pantalla_menu(ventana, estado, fuente_base, estado_menu)
     elif estado["pantalla"] == "estadisticas":
         dibujar_pantalla_estadisticas(ventana, estado, fuente_base, estado_estadisticas)
-
+    elif estado["pantalla"] == "juego":
+        crear_componentes_overlay(ventana, ANCHO, fuente_chica, estado, estado_juego)
         
         
 

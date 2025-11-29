@@ -28,19 +28,6 @@ def crear_elementos_menu(ventana : pygame.surface, ancho : int, fuente_base) -> 
     return elementos_menu
 
 
-def pantalla_menu(ventana : pygame.surface, estado : dict) -> None:
-    nombre = estado["usuario"]["nombre"]
-    ANCHO = ventana.get_width()
-    ALTO = ventana.get_height()
-
-    fuente_base = get_fuente_base()
-    mensaje_bienvenida = f"¡Bienvenido, {estado['usuario']['nombre']}!"
-    texto_bienvenida = fuente_base.render(mensaje_bienvenida, True, pygame.color.Color("black"))
-    rect_bienvenida = texto_bienvenida.get_rect(center=(ANCHO // 2, 100))
-
-    ventana.fill(pygame.color.Color("lightblue"))
-    ventana.blit(texto_bienvenida, rect_bienvenida)
-
 
 def dibujar_pantalla_menu(ventana : pygame.surface, estado : dict, fuente_base, estado_menu) -> None:
     ventana.fill(get_color_ventana())
@@ -69,7 +56,6 @@ def manejar_eventos_menu(event : pygame.event, estado : dict, estado_menu : dict
     if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
         if boton_iniciar_juego["rectangulo"].collidepoint(event.pos):
             estado["pantalla"] = "juego"
-            print("Iniciar juego")
         elif boton_ver_estadisticas["rectangulo"].collidepoint(event.pos):
             estado["pantalla"] = "estadisticas"
 

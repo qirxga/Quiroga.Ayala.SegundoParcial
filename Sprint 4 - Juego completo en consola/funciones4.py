@@ -19,30 +19,6 @@ def iniciar_sesion(data_usuarios : list) -> dict:
 #endregion
 
 
-def validar_user(data_usuarios : list):
-    for user in data_usuarios:
-        if user["nombre"] == "nombre" and user["contrasena"] == "clave":
-            es_user_valido = True
-    
-
-
-
-
-    return es_user_valido
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #region comodines
 def mostrar_menu_comodin() -> None:
     """Muestra el menú de comodines disponible."""

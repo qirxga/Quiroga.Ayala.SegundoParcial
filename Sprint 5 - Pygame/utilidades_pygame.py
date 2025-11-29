@@ -41,7 +41,8 @@ def crear_input(posicion_x, posicion_y, ancho_input, alto_input, fuente, max_len
                 color_borde_inactivo="lightskyblue3",
                 color_borde_activo="red2",
                 color_texto="black",
-                color_fondo="white") -> dict:
+                color_fondo="white"
+                ) -> dict:
     """
     Crea y devuelve un diccionario con toda la info del input.
     """
@@ -61,6 +62,7 @@ def crear_input(posicion_x, posicion_y, ancho_input, alto_input, fuente, max_len
     input_box["color_fondo"] = pygame.Color(color_fondo)
 
 
+
     return input_box
 
 def procesar_tecla_input(input: dict, evento, cadena_menos_ultimo_caracter) -> None:
@@ -76,7 +78,7 @@ def procesar_tecla_input(input: dict, evento, cadena_menos_ultimo_caracter) -> N
                 input["texto"] += evento.unicode
 
 
-def dibujar_input(surface: pygame.Surface, input: dict) -> None:
+def dibujar_input(surface: pygame.Surface, input: dict, es_input_juego : bool = False) -> None:
     rect = input["rect"]
 
     pygame.draw.rect(surface, input["color_fondo"], rect)
@@ -86,10 +88,12 @@ def dibujar_input(surface: pygame.Surface, input: dict) -> None:
         color_borde = input["color_borde_activo"]
     
     #else input["color_borde_inactivo"]
-
     pygame.draw.rect(surface, color_borde, rect, 2)
 
     texto_mostrar = input["texto"]
 
     superficie_texto = input["fuente"].render(texto_mostrar, True, input["color_texto"])
-    surface.blit(superficie_texto, (rect.x + 5, rect.y + 5))
+    if es_input_juego:
+        surface.blit(superficie_texto, (rect.x * 1.8, rect.y + 15))
+    else:
+        surface.blit(superficie_texto, (rect.x + 5, rect.y + 5))
