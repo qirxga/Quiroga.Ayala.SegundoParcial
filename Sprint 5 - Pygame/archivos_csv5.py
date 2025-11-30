@@ -2,7 +2,6 @@ import re
 from random import *
 from utlidadades5 import *
 
-path = "palabras.csv"
 
 def get_palabras_juego(path : str) -> list:
     """Lee el archivo dado mediante el parametro, convierte cada palabra en un diccionario con la informacion de cada palabra y lo mete en un array para retornarlo
@@ -28,7 +27,7 @@ def get_palabras_juego(path : str) -> list:
     return listas_personas
 
 
-def seleccionar_palabras_nivel() -> list:
+def seleccionar_palabras_nivel(path : str) -> list:
     """Elige 3 diccionarios de palabras aleatorias por cada uno de los 3 niveles que hay, los mete en un array y lo retorna
 
     Returns:
