@@ -1,5 +1,4 @@
 #region imports
-
 import pygame
 from configuraciones import *
 from utilidades_pygame import *

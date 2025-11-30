@@ -8,8 +8,7 @@ from archivos_json5 import *
 from botones import *
 from estado_juego import *
 
-ventana = pygame.display.set_mode((300, 200))
-x =ventana.get_rect()
+
 
 def crear_boton_volver(ventana : pygame.Surface) -> dict:
     tamaño_boton_volver = (100, 50)

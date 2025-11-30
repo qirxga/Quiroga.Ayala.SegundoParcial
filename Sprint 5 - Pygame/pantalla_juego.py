@@ -47,6 +47,7 @@ def crear_elementos_juego(ventana : pygame.surface, centro : int, fuente_base) -
     return elementos_juego
 
 
+
 def manejar_eventos_juego(event : pygame.event, estado : dict, estado_juego : dict):
     elementos_juego = estado_juego["elementos_juego"]
     input_palabra = elementos_juego["input_palabra"]
