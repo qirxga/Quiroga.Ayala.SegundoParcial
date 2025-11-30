@@ -31,6 +31,7 @@ def get_path_image_volver() -> str:
 
 
 def dibujar_texto(surface : pygame.Surface, texto, posicion_x, posicion_y, font, color):
+    "Dibuja un texto centrado en la posicion (posicion_x, posicion_y)"
     superficie = font.render(str(texto), True, color)
     rectangulo = superficie.get_rect(center=(posicion_x,posicion_y))
     surface.blit(superficie, rectangulo)
@@ -97,3 +98,14 @@ def dibujar_input(surface: pygame.Surface, input: dict, es_input_juego : bool = 
         surface.blit(superficie_texto, (rect.x * 1.8, rect.y + 15))
     else:
         surface.blit(superficie_texto, (rect.x + 5, rect.y + 5))
+
+
+def crear_mensaje_error(ventana: pygame.surface, estado_variable: dict, centro_x: int, posicion_y: int, fuente_base: pygame.font.Font):
+    tiempo_actual = pygame.time.get_ticks()
+    duracion_mensaje_milisegundos = estado_variable["duracion_mensaje_miliseg"] + 2000
+    mensaje_error = estado_variable["mensaje_error"]
+
+    if mensaje_error != "" and tiempo_actual < duracion_mensaje_milisegundos:
+        dibujar_texto(ventana, mensaje_error, centro_x, posicion_y, fuente_base, "red")
+    elif tiempo_actual >= duracion_mensaje_milisegundos:
+        estado_variable["mensaje_error"] = ""

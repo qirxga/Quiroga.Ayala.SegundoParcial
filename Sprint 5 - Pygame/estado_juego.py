@@ -21,7 +21,7 @@ def get_estado_juego(ventana : pygame.surface, ancho : int, fuente_base, path) -
         "datos_usuarios": get_datos_usuarios(),
         "elementos_login": crear_elementos_login(ventana, ancho, fuente_base),
         "mensaje_error": "",
-        "duracion_mensaje_miliseg": 2000,
+        "duracion_mensaje_miliseg": 0,
     },
     "estado_menu":{
         "elementos_menu": crear_elementos_menu(ventana, ancho, fuente_base),
@@ -30,7 +30,7 @@ def get_estado_juego(ventana : pygame.surface, ancho : int, fuente_base, path) -
         "boton_volver": crear_boton_volver(ventana)
     },
     "estado_juego": {
-        "elementos_juego": crear_elementos_juego(ventana, ancho // 2, fuente_base),
+        "elementos_juego": crear_elementos_juego(ancho // 2, fuente_base),
         "nivel_actual": 1,
         "ronda_actual": 1,
         "vidas_restantes": 9,
@@ -42,6 +42,8 @@ def get_estado_juego(ventana : pygame.surface, ancho : int, fuente_base, path) -
         "resultado_y_inicial": 200,
         "aumento_en_posicion_y_resultado": 60,
         "max_filas_resultado": 8,
+        "mensaje_error": "",
+        "duracion_mensaje_miliseg": 0,
     }
     }
     return estado

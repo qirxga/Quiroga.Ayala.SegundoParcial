@@ -1,15 +1,7 @@
-#region imports
-
-import pygame
 from configuraciones import *
 from utilidades_pygame import *
-from utlidadades5 import *
 from funciones5 import *
-from archivos_csv5 import *
-from archivos_json5 import *
 from botones import *
-
-#endregion
 
 def crear_elementos_login(ventana, ancho, fuente_base : pygame.font.Font):
     CENTRO_X = ancho // 2 
@@ -46,7 +38,7 @@ def manejar_eventos_login(event : pygame.event, estado : dict, estado_login : di
     inputs = elementos_login["inputs"]
     boton_iniciar_seision = elementos_login["boton_iniciar"]
 
-    DURACION_ERROR = 5000
+    #DURACION_ERROR = 5000
 
     if event.type == pygame.MOUSEBUTTONDOWN:
 
@@ -70,7 +62,7 @@ def manejar_eventos_login(event : pygame.event, estado : dict, estado_login : di
 
             if usuario == {}: 
                 estado_login["mensaje_error"] = "Usuario o contraseña incorrectos."
-                estado_login["duracion_mensaje_miliseg"] = pygame.time.get_ticks() + DURACION_ERROR
+                estado_login["duracion_mensaje_miliseg"] = pygame.time.get_ticks()
             else: 
                 estado["usuario"] = usuario
                 estado["pantalla"] = "menu"
@@ -108,18 +100,19 @@ def dibujar_pantalla_login(ventana : pygame.surface, estado_login : dict, fuente
     for input in inputs:
         dibujar_input(ventana, input)
 
-    manejar_tiempo(ventana, estado_login, centro_x, POSICION_MENSAJE_ERROR_Y, fuente)
+    #manejar_tiempo(ventana, estado_login, centro_x, POSICION_MENSAJE_ERROR_Y, fuente)
+    crear_mensaje_error(ventana, estado_login, centro_x, POSICION_MENSAJE_ERROR_Y, fuente)
 
     dibujar_boton(boton_iniciar)
 
 
 
-def manejar_tiempo(ventana : pygame.surface, estado_login : dict, centro_x, posicion_y, fuente):
-    tiempo_ahora = pygame.time.get_ticks()
-    if estado_login["mensaje_error"] != "" and tiempo_ahora < estado_login["duracion_mensaje_miliseg"]:
-        dibujar_texto(ventana, estado_login["mensaje_error"], centro_x, posicion_y, fuente, "red")
-    elif tiempo_ahora >= estado_login["duracion_mensaje_miliseg"]:
-        estado_login["mensaje_error"] = ""
+#def manejar_tiempo(ventana : pygame.surface, estado_login : dict, centro_x, posicion_y, fuente):
+#    tiempo_ahora = pygame.time.get_ticks()
+#    if estado_login["mensaje_error"] != "" and tiempo_ahora < estado_login["duracion_mensaje_miliseg"]:
+#        dibujar_texto(ventana, estado_login["mensaje_error"], centro_x, posicion_y, fuente, "red")
+#    elif tiempo_ahora >= estado_login["duracion_mensaje_miliseg"]:
+#        estado_login["mensaje_error"] = ""
 
 
 

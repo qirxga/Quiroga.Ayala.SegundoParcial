@@ -2,17 +2,12 @@ import pygame
 from utilidades_pygame import *
 from utlidadades5 import *
 
-def crear_elementos_juego(ventana : pygame.surface, ancho : int, fuente_base) -> dict:
-
-    elementos_juego = {   }
-
-    return elementos_juego
-
 def componente_elemento_overlay(ventana : pygame.surface, posicion_x : int, posicion_y :int , fuente_base , titulo_elemento: str, valor : int) :
+    ""
     titulo_elemento +=" : "+ str(valor)
     dibujar_texto(ventana, titulo_elemento, posicion_x, posicion_y, fuente_base, "black")
 
-def crear_componentes_overlay(ventana : pygame.surface, ancho, fuente, fuente_bold, estado, estado_juego):
+def crear_componentes_overlay(ventana : pygame.surface, ancho, fuente, estado, estado_juego):
     textos_componentes = ["Nivel", "Ronda", "Vidas", "Puntaje"]
     valores_componentes = [estado_juego["nivel_actual"], estado_juego["ronda_actual"], estado_juego["vidas_restantes"], estado["puntaje"]]
 
@@ -25,7 +20,7 @@ def crear_componentes_overlay(ventana : pygame.surface, ancho, fuente, fuente_bo
         i += 1
 
 
-def crear_elementos_juego(ventana : pygame.surface, centro : int, fuente_base) -> dict:
+def crear_elementos_juego(centro : int, fuente_base) -> dict:
     
     ancho_input = 700
     alto_input = 75
@@ -38,7 +33,6 @@ def crear_elementos_juego(ventana : pygame.surface, centro : int, fuente_base) -
     }
 
     return elementos_juego
-
 
 
 def manejar_eventos_juego(event : pygame.event, estado : dict, estado_juego : dict):
@@ -54,10 +48,16 @@ def manejar_eventos_juego(event : pygame.event, estado : dict, estado_juego : di
 
     if event.type == pygame.KEYDOWN:
 
+        if event.key != pygame.K_RETURN:
+            procesar_tecla_input(input_palabra, event, cadena_menos_ultimo_caracter)
+
         if input_palabra["activo"] and event.key == pygame.K_RETURN:
             intento = input_palabra["texto"]
 
             if len(intento) == len(palabra_secreta):
+                estado_juego["intentos_realizados"] += 1
+                if estado_juego["intentos_realizados"] >= estado_juego["max_filas_resultado"]:
+                    resetear_tablero(estado_juego)
                 colores = evaluar_palabra_colores(intento, palabra_secreta)
                 diccionario_resultado = {
                     "palabra": intento,
@@ -65,7 +65,6 @@ def manejar_eventos_juego(event : pygame.event, estado : dict, estado_juego : di
                     }
                 
                 estado_juego["resultados"].append(diccionario_resultado)
-                estado_juego["intentos_realizados"] += 1
                 input_palabra["texto"] = ""
 
                 if intento.lower() == palabra_secreta:
@@ -78,12 +77,10 @@ def manejar_eventos_juego(event : pygame.event, estado : dict, estado_juego : di
                     avanzar_a_siguiente_palabra(estado_juego)
                 else:
                     estado_juego["vidas_restantes"] -= 1
-                    if estado_juego["intentos_realizados"] >= estado_juego["max_filas_resultado"]:
-                        resetear_tablero(estado_juego)
             else:
-                print("La palabra ingresada no tiene la longitud correcta.")
-                #falta mensaje de error en pantalla
-        procesar_tecla_input(input_palabra, event, cadena_menos_ultimo_caracter)
+                mensaje_error = "La palabra debe tener " + str(len(palabra_secreta)) + " letras."
+                estado_juego["mensaje_error"] = mensaje_error
+                estado_juego["duracion_mensaje_miliseg"] = pygame.time.get_ticks()
 
 
 def crear_identificador_letra(color, posicion_x, posicion_y, ventana):
@@ -163,6 +160,7 @@ def dibujar_resultado(ventana : pygame.surface, palabra : str, palabra_secreta :
     for cuadrado in lista_cuadrados:
         dibujar_identificador_letra(cuadrado)
 
+
 def avanzar_a_siguiente_palabra(estado_juego : dict) -> None:
     palabras = estado_juego["palabras"]
     indice = estado_juego["indice_palabra"] + 1
@@ -220,6 +218,7 @@ def dibujar_pantalla_juego(ventana : pygame.Surface, estado : dict, fuente_base 
     posicion_flecha_X = 625
     desplazamiento_en_x_entre_cuadrados = 65
     posicion_inicial_cuadrados_x = 700
+    posicion_y_mensaje_error = 850
 
     for i in range(len(resultados)):
 
@@ -241,4 +240,6 @@ def dibujar_pantalla_juego(ventana : pygame.Surface, estado : dict, fuente_base 
 
     dibujar_input(ventana, input_palabra, True)
 
-    crear_componentes_overlay(ventana, ancho_ventana, fuente_base, fuente_bold, estado, estado_juego)
+    crear_mensaje_error(ventana, estado_juego, ancho_ventana // 2, posicion_y_mensaje_error, fuente_base)
+
+    crear_componentes_overlay(ventana, ancho_ventana, fuente_base, estado, estado_juego)
