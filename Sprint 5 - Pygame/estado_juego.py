@@ -5,8 +5,14 @@ from pantalla_login import *
 from pantalla_menu import *
 from pantalla_estadisticas import *
 from pantalla_juego import *
+from archivos_csv5 import *
 
-def get_estado_juego(ventana : pygame.surface, ancho : int, fuente_base) -> dict:
+def get_estado_juego(ventana : pygame.surface, ancho : int, fuente_base, path) -> dict:
+    palabras = seleccionar_palabras_nivel(path)
+    indice_palabra = 0
+    palabra_secreta = palabras[indice_palabra]["palabra"]
+    #longitud_palabra = len(palabra_secreta)
+
     estado = {
     "pantalla": "login",
     "usuario": None,
@@ -27,10 +33,15 @@ def get_estado_juego(ventana : pygame.surface, ancho : int, fuente_base) -> dict
         "elementos_juego": crear_elementos_juego(ventana, ancho // 2, fuente_base),
         "nivel_actual": 1,
         "ronda_actual": 1,
-        "vidas_restantes": 9
-
+        "vidas_restantes": 9,
+        "palabras": palabras,
+        "indice_palabra": indice_palabra,
+        "palabra_secreta": palabra_secreta,
+        "resultados": [],
+        "intentos_realizados": 0,
+        "resultado_y_inicial": 200,
+        "aumento_en_posicion_y_resultado": 60,
+        "max_filas_resultado": 8,
     }
-
     }
-
     return estado

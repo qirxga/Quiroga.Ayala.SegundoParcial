@@ -10,9 +10,9 @@ from botones import *
 from pantalla_login import *
 from estado_juego import *
 from pantalla_menu import *
-#endregion
 from pantalla_estadisticas import *
 from pantalla_juego import *
+#endregion
 
 #region juego
 pygame.init()
@@ -31,9 +31,10 @@ fuente_base = get_fuente_base()
 fuente_base_bold = get_fuente_base_bold()
 fuente_chica = get_fuente_overlay()
 get_fuente_titulo = get_fuente_titulo()
+path_palabras = "palabras.csv"
 
 
-estado = get_estado_juego(ventana, ANCHO, fuente_base)
+estado = get_estado_juego(ventana, ANCHO, fuente_base, path_palabras)
 
 estado_login = estado["estado_login"]
 estado_menu = estado["estado_menu"]
@@ -44,7 +45,7 @@ estado_juego = estado["estado_juego"]
 setear_caption("Wordle")
 
 running = True
-
+#Al jugar, si justo hubo cambio de pantalla, no se ve el intento anterior en la nueva pantalla
 
 while running:
     for event in pygame.event.get():
@@ -72,7 +73,7 @@ while running:
     elif estado["pantalla"] == "estadisticas":
         dibujar_pantalla_estadisticas(ventana, estado, fuente_base, estado_estadisticas)
     elif estado["pantalla"] == "juego":
-        crear_componentes_overlay(ventana, ANCHO, fuente_chica, fuente_base_bold, estado, estado_juego)
+        dibujar_pantalla_juego(ventana, estado, fuente_chica, fuente_base_bold, estado_juego)
 
 
     pygame.display.flip()

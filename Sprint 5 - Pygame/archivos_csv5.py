@@ -3,7 +3,6 @@ from random import *
 from utlidadades5 import *
 
 
-
 def get_palabras_juego(path : str) -> list:
     """Lee el archivo dado mediante el parametro, convierte cada palabra en un diccionario con la informacion de cada palabra y lo mete en un array para retornarlo
 
