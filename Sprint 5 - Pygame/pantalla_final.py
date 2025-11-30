@@ -9,6 +9,7 @@ def dibujar_pantalla_final(ventana : pygame.surface, ancho_ventana : int, alto_v
     puntaje = estado["puntaje"]
     gano = estado["gano_partida"]
     mensaje_puntaje = f"Tu puntaje final es: {puntaje}"
+    boton_volver_texto = get_boton_volver_texto(ventana, fuente_base, 700, 550)
     posicion_puntaje_y = centro_y - 50
     posicion_mensaje_final_y = centro_y - 100
 
@@ -21,3 +22,15 @@ def dibujar_pantalla_final(ventana : pygame.surface, ancho_ventana : int, alto_v
 
     dibujar_texto(ventana, mensaje_final, centro_x, posicion_mensaje_final_y, fuente_base, color_mensaje)
     dibujar_texto(ventana, mensaje_puntaje, centro_x, posicion_puntaje_y, fuente_chica, "black")
+    dibujar_boton(boton_volver_texto)
+
+
+def manejar_eventos_pantalla_final(event : pygame.event, estado : dict, ventana: pygame.Surface, fuente_base: pygame.font.Font, path, usuario, puntaje, gano) -> None:
+    boton_volver_texto = get_boton_volver_texto(ventana, fuente_base, 700, 550)
+    estado_juego = estado["estado_juego"]
+
+    if event.type == pygame.MOUSEBUTTONDOWN:
+        if boton_volver_texto["rectangulo"].collidepoint(event.pos):
+            estado["pantalla"] = "menu"
+            resetear_estado_juego(estado_juego, estado, path)
+            guardar_datos_partida(usuario, puntaje, gano)

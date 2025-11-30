@@ -31,7 +31,7 @@ def crear_elementos_login(ventana, ancho, fuente_base : pygame.font.Font):
 
 
 
-def manejar_eventos_login(event : pygame.event, estado : dict, estado_login : dict):
+def manejar_eventos_login(event : pygame.event, estado : dict, estado_login : dict) -> dict:
 
     elementos_login = estado_login["elementos_login"]
 
@@ -70,6 +70,8 @@ def manejar_eventos_login(event : pygame.event, estado : dict, estado_login : di
     if event.type == pygame.KEYDOWN:
         for input_caja in inputs:
             procesar_tecla_input(input_caja, event, cadena_menos_ultimo_caracter)
+    
+    return usuario
 
 
 

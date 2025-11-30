@@ -9,18 +9,6 @@ from botones import *
 from estado_juego import *
 
 
-
-def crear_boton_volver(ventana : pygame.Surface) -> dict:
-    tamaño_boton_volver = (100, 50)
-    posicion_boton_volver = (100, 100)
-    path_imagen = get_path_image_volver()
-    boton_volver = crear_boton(ventana, tamaño_boton_volver, posicion_boton_volver, path_image=path_imagen, centrado=True)
-
-    return boton_volver
-
-
-
-
 def dibujar_componente_rectangulo_estadisticas(
     surface : pygame.Surface,
     texto: str,
@@ -59,14 +47,12 @@ def dibujar_componente_rectangulo_estadisticas(
 
 
 
-def manejar_eventos_estadisticas(event : pygame.event, estado : dict, estado_estadisticas : dict) : 
-    boton_volver = estado_estadisticas["boton_volver"]
+def manejar_eventos_estadisticas(event : pygame.event, estado : dict, ventana : pygame.Surface) -> None: 
+    boton_volver = get_boton_volver_flecha(ventana)
 
     if event.type == pygame.MOUSEBUTTONDOWN:
         if boton_volver["rectangulo"].collidepoint(event.pos):
             estado["pantalla"] = "menu"
-
-
 
 
 
@@ -90,14 +76,14 @@ def dibujar_componentes_rectangulos_estadisticas(estadisticas: dict, ventana : p
 
 
 
-def dibujar_pantalla_estadisticas(ventana : pygame.Surface, estado : dict, fuente_base : pygame.font.Font, estado_estadisticas : dict = None) -> None:
+def dibujar_pantalla_estadisticas(ventana : pygame.Surface, estado : dict, fuente_base : pygame.font.Font) -> None:
     ventana.fill("white")
     usuario = estado["usuario"]
     nombre = usuario["nombre"]
     estadisticas = usuario["estadisticas"]
     ancho_ventana = ventana.get_width()
     centro_x = ancho_ventana // 2
-    boton_volver = estado_estadisticas["boton_volver"]
+    boton_volver = get_boton_volver_flecha(ventana)
 
     dibujar_boton(boton_volver)
     dibujar_texto(ventana, f"Estadísticas de {nombre}", centro_x, 100, get_fuente_titulo(), "black")

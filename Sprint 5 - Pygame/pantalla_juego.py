@@ -35,16 +35,20 @@ def crear_elementos_juego(centro : int, fuente_base) -> dict:
     return elementos_juego
 
 
-def manejar_eventos_juego(event : pygame.event, estado : dict, estado_juego : dict):
+def manejar_eventos_juego(event : pygame.event, estado : dict, estado_juego : dict, ventana : pygame.surface) -> None:
     elementos_juego = estado_juego["elementos_juego"]
     input_palabra = elementos_juego["input_palabra"]
     palabra_secreta = estado_juego["palabra_secreta"]
+    boton_volver = get_boton_volver_flecha(ventana)
 
     if event.type == pygame.MOUSEBUTTONDOWN:
         if input_palabra["rect"].collidepoint(event.pos):
             input_palabra["activo"] = True
         else:
             input_palabra["activo"] = False
+
+        if boton_volver["rectangulo"].collidepoint(event.pos):
+            estado["pantalla"] = "menu"
 
     if event.type == pygame.KEYDOWN:
 
@@ -176,6 +180,8 @@ def dibujar_pantalla_juego(ventana : pygame.Surface, estado : dict, fuente_base 
     ancho_ventana = ventana.get_width()
     input_palabra = estado_juego["elementos_juego"]["input_palabra"]
     resultados = estado_juego["resultados"]
+    boton_volver = get_boton_volver_flecha(ventana)
+
     posicion_inicial_y = 250
     espacio_entre_resultados_y = 60
     posicion_texto_x = 500
@@ -207,3 +213,5 @@ def dibujar_pantalla_juego(ventana : pygame.Surface, estado : dict, fuente_base 
     crear_mensaje_error(ventana, estado_juego, ancho_ventana // 2, posicion_y_mensaje_error, fuente_base)
 
     crear_componentes_overlay(ventana, ancho_ventana, fuente_base, estado, estado_juego)
+    
+    dibujar_boton(boton_volver)

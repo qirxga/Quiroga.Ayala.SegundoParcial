@@ -39,7 +39,6 @@ estado = get_estado_juego(ventana, ANCHO, fuente_base, path_palabras)
 
 estado_login = estado["estado_login"]
 estado_menu = estado["estado_menu"]
-estado_estadisticas = estado["estado_estadisticas"]
 estado_juego = estado["estado_juego"]
 
 setear_caption("Wordle")
@@ -56,14 +55,15 @@ while running:
         if event.type == pygame.MOUSEBUTTONDOWN:
             alguno_activo = False
         if estado["pantalla"] == "login":
-            manejar_eventos_login(event, estado, estado_login)
+            usuario = manejar_eventos_login(event, estado, estado_login)
         elif estado["pantalla"] == "menu":
             manejar_eventos_menu(event, estado, estado_menu)
         elif estado["pantalla"] == "estadisticas":
-            manejar_eventos_estadisticas(event, estado, estado_estadisticas)
+            manejar_eventos_estadisticas(event, estado, ventana)
         elif estado["pantalla"] == "juego":
-            manejar_eventos_juego(event, estado, estado_juego)
-            
+            manejar_eventos_juego(event, estado, estado_juego, ventana)
+        elif estado["pantalla"] == "pantalla_final":
+            manejar_eventos_pantalla_final(event, estado, ventana, fuente_base, path_palabras, usuario, estado["puntaje"], estado["gano_partida"])
 
     
     if estado["pantalla"] == "login":
@@ -71,7 +71,7 @@ while running:
     elif estado["pantalla"] == "menu":
         dibujar_pantalla_menu(ventana, estado, fuente_base, estado_menu)
     elif estado["pantalla"] == "estadisticas":
-        dibujar_pantalla_estadisticas(ventana, estado, fuente_base, estado_estadisticas)
+        dibujar_pantalla_estadisticas(ventana, estado, fuente_base)
     elif estado["pantalla"] == "juego":
         dibujar_pantalla_juego(ventana, estado, fuente_chica, fuente_base_bold, estado_juego)
         print(estado_juego["palabra_secreta"])

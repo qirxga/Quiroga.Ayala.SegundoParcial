@@ -1,6 +1,8 @@
 import pygame
 from archivos_json5 import agregar_usuario
+from archivos_csv5 import *
 from utlidadades5 import *
+from botones import *
 
 def validar_datos_login(nombre_ingresado: str, clave_ingresada: str, data_usuarios: list):
     """Valida los datos ingresados por el usuario para iniciar sesion o crear uno nuevo"""
@@ -129,15 +131,18 @@ def resetear_tablero(estado_juego : dict) -> None:
     estado_juego["resultados"] = []
 
 
-def resetear_estado_juego(estado_juego : dict) -> None:
+def resetear_estado_juego(estado_juego : dict, estado : dict, path) -> None:
     estado_juego["nivel_actual"] = 1
     estado_juego["ronda_actual"] = 1
     estado_juego["vidas_restantes"] = 9
     estado_juego["indice_palabra"] = 0
-    palabras = estado_juego["palabras"]
-    estado_juego["palabra_secreta"] = palabras[0]["palabra"]
+    #palabras = estado_juego["palabras"]
+    estado_juego["palabras"] = seleccionar_palabras_nivel(path)
+    estado_juego["palabra_secreta"] = estado_juego["palabras"][0]["palabra"]
     estado_juego["resultados"] = []
     estado_juego["intentos_realizados"] = 0
+    estado["puntaje"] = 0
+    estado["gano_partida"] = None
 
 
 def evaluar_palabra_colores(palabra : str, palabra_secreta : str) -> list:
@@ -156,3 +161,20 @@ def evaluar_palabra_colores(palabra : str, palabra_secreta : str) -> list:
             lista_colores.append("red")
 
     return lista_colores
+
+
+def get_boton_volver_flecha(ventana : pygame.Surface) -> dict:
+    tamaño_boton_volver = (100, 50)
+    posicion_boton_volver = (100, 100)
+    path_imagen = get_path_image_volver()
+    boton_volver = crear_boton(ventana, tamaño_boton_volver, posicion_boton_volver, path_image=path_imagen, centrado=True)
+
+    return boton_volver
+
+
+def get_boton_volver_texto(ventana : pygame.Surface, fuente : pygame.font.Font, posicion_x : int, posicion_y : int) -> dict:
+    tamaño_boton_volver = (350, 50)
+    posicion_boton_volver = (posicion_x, posicion_y)
+    boton_volver = crear_boton(ventana, tamaño_boton_volver, posicion_boton_volver, texto="Volver al menu", fuente=fuente, centrado=True)
+
+    return boton_volver

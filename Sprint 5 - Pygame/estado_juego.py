@@ -27,9 +27,6 @@ def get_estado_juego(ventana : pygame.surface, ancho : int, fuente_base, path) -
     "estado_menu":{
         "elementos_menu": crear_elementos_menu(ventana, ancho, fuente_base),
     },
-    "estado_estadisticas":{
-        "boton_volver": crear_boton_volver(ventana)
-    },
     "estado_juego": {
         "elementos_juego": crear_elementos_juego(ancho // 2, fuente_base),
         "nivel_actual": 1,
