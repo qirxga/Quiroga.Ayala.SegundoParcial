@@ -167,12 +167,18 @@ def comparar_stats_usuarios(usuario: dict, valor_a_comparar: str|int, tipo_compa
     resultado = None
 
     if type(valor_a_comparar) == str:
-        tiempo_anterior_usuario_segs = parcear_tiempo_a_segundos(estadisticas_usuario[tipo_comparacion])
-        tiempo_nuevo_usuario_segs = parcear_tiempo_a_segundos(valor_a_comparar)
-        if tiempo_nuevo_usuario_segs < tiempo_anterior_usuario_segs or estadisticas_usuario[tipo_comparacion] == "":
-            resultado = valor_a_comparar
+        
+        if estadisticas_usuario[tipo_comparacion] != "":
+            tiempo_anterior_usuario_segs = parcear_tiempo_a_segundos(estadisticas_usuario[tipo_comparacion])
+            tiempo_nuevo_usuario_segs = parcear_tiempo_a_segundos(valor_a_comparar)
+
+            if tiempo_nuevo_usuario_segs < tiempo_anterior_usuario_segs:
+                resultado = valor_a_comparar
         else:
-            resultado = estadisticas_usuario[tipo_comparacion]
+            resultado = valor_a_comparar
+
+
+
     else:
         if valor_a_comparar > estadisticas_usuario[tipo_comparacion]:
             resultado = valor_a_comparar

@@ -33,6 +33,7 @@ def crear_elementos_login(ventana, ancho, fuente_base : pygame.font.Font):
 
 def manejar_eventos_login(event : pygame.event, estado : dict, estado_login : dict) -> dict:
 
+    usuario = None
     elementos_login = estado_login["elementos_login"]
 
     inputs = elementos_login["inputs"]

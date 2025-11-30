@@ -76,12 +76,13 @@
         "nombre": "alan",
         "contrasena": "alan2201",
         "estadisticas": {
-            "partidas_jugadas": 2,
+            "partidas_jugadas": 3,
             "mejor_puntaje": 300,
             "partidas_ganadas": 0,
-            "partidas_perdidas": 0,
+            "partidas_perdidas": 1,
             "porcentaje_victorias": 0.0,
-            "mejor_tiempo": ""
+            "mejor_tiempo": "47:10",
+            "ultimo_tiempo": "47:10"
         },
         "partida": {
             "comodin_letra": true,

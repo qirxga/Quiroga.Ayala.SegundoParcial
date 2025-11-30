@@ -18,6 +18,7 @@ def get_estado_juego(ventana : pygame.surface, ancho : int, fuente_base, path) -
     "usuario": None,
     "puntaje": 0,
     "gano_partida": None,
+    
     "estado_login":{
         "datos_usuarios": get_datos_usuarios(),
         "elementos_login": crear_elementos_login(ventana, ancho, fuente_base),
@@ -42,6 +43,8 @@ def get_estado_juego(ventana : pygame.surface, ancho : int, fuente_base, path) -
         "max_filas_resultado": 8,
         "mensaje_error": "",
         "duracion_mensaje_miliseg": 0,
+        "tiempo_inicio_partida": 0.0,
+        "tiempos_partidas": []
     }
     }
     return estado

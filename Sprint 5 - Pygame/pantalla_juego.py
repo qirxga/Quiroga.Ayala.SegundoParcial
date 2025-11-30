@@ -1,6 +1,7 @@
 import pygame
 from utilidades_pygame import *
 from utlidadades5 import *
+from archivos_json5 import *
 
 def componente_elemento_overlay(ventana : pygame.surface, posicion_x : int, posicion_y :int , fuente_base , titulo_elemento: str, valor : int) :
     ""
@@ -40,6 +41,7 @@ def manejar_eventos_juego(event : pygame.event, estado : dict, estado_juego : di
     input_palabra = elementos_juego["input_palabra"]
     palabra_secreta = estado_juego["palabra_secreta"]
     boton_volver = get_boton_volver_flecha(ventana)
+    tiempo_total_str = ""
 
     if event.type == pygame.MOUSEBUTTONDOWN:
         if input_palabra["rect"].collidepoint(event.pos):
@@ -86,15 +88,27 @@ def manejar_eventos_juego(event : pygame.event, estado : dict, estado_juego : di
                 if estado_juego["vidas_restantes"] == 0:
                     estado["gano_partida"] = False
                     estado["pantalla"] = "pantalla_final"
+                    tiempo_fin = pygame.time.get_ticks() // 10000
+                    duracion = tiempo_fin - estado_juego["tiempo_inicio_partida"]
+
+                    tiempo_total_str = formatear_tiempo_a_str(duracion)
+                    estado_juego["tiempos_partidas"].append(tiempo_total_str)
 
                 elif estado_juego["nivel_actual"] > 3:
                     estado["gano_partida"] = True
                     estado["pantalla"] = "pantalla_final"
+                    tiempo_fin = pygame.time.get_ticks() // 10000
+                    duracion = tiempo_fin - estado_juego["tiempo_inicio_partida"]
+
+                    tiempo_total_str = formatear_tiempo_a_str(duracion)
+                    estado_juego["tiempos_partidas"].append(tiempo_total_str)
 
             else:
                 mensaje_error = "La palabra debe tener " + str(len(palabra_secreta)) + " letras."
                 estado_juego["mensaje_error"] = mensaje_error
                 estado_juego["duracion_mensaje_miliseg"] = pygame.time.get_ticks()
+    
+    return tiempo_total_str
 
 
 def crear_identificador_letra(color, posicion_x, posicion_y, ventana):
