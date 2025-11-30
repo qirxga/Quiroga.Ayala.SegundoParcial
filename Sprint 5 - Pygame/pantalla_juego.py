@@ -74,9 +74,19 @@ def manejar_eventos_juego(event : pygame.event, estado : dict, estado_juego : di
                         estado_juego["ronda_actual"] = 1
 
                     estado["puntaje"] += 50
-                    avanzar_a_siguiente_palabra(estado_juego)
+                    if estado_juego["nivel_actual"] < 4:
+                        avanzar_a_siguiente_palabra(estado_juego)
                 else:
                     estado_juego["vidas_restantes"] -= 1
+            
+                if estado_juego["vidas_restantes"] == 0:
+                    estado["gano_partida"] = False
+                    estado["pantalla"] = "pantalla_final"
+
+                elif estado_juego["nivel_actual"] > 3:
+                    estado["gano_partida"] = True
+                    estado["pantalla"] = "pantalla_final"
+
             else:
                 mensaje_error = "La palabra debe tener " + str(len(palabra_secreta)) + " letras."
                 estado_juego["mensaje_error"] = mensaje_error
@@ -159,52 +169,6 @@ def dibujar_resultado(ventana : pygame.surface, palabra : str, palabra_secreta :
 
     for cuadrado in lista_cuadrados:
         dibujar_identificador_letra(cuadrado)
-
-
-def avanzar_a_siguiente_palabra(estado_juego : dict) -> None:
-    palabras = estado_juego["palabras"]
-    indice = estado_juego["indice_palabra"] + 1
-
-    estado_juego["indice_palabra"] = indice
-    nueva_secreta = palabras[indice]["palabra"]
-    estado_juego["palabra_secreta"] = nueva_secreta
-    input_palabra = estado_juego["elementos_juego"]["input_palabra"]
-    input_palabra["texto"] = ""
-
-
-def resetear_tablero(estado_juego : dict) -> None:
-    estado_juego["elementos_juego"]["input_palabra"]["texto"] = ""
-    estado_juego["intentos_realizados"] = 0
-    estado_juego["resultados"] = []
-
-
-def resetear_estado_juego(estado_juego : dict) -> None:
-    estado_juego["nivel_actual"] = 1
-    estado_juego["ronda_actual"] = 1
-    estado_juego["vidas_restantes"] = 9
-    estado_juego["indice_palabra"] = 0
-    palabras = estado_juego["palabras"]
-    estado_juego["palabra_secreta"] = palabras[0]["palabra"]
-    estado_juego["resultados"] = []
-    estado_juego["intentos_realizados"] = 0
-
-
-def evaluar_palabra_colores(palabra : str, palabra_secreta : str) -> list:
-    lista_colores = []
-
-    for i in range(len(palabra)):
-        letra_actual = palabra[i]
-        letra_secreta = palabra_secreta[i]
-        presente = ver_si_esta_letra_en_palabra(letra_actual, palabra_secreta)
-
-        if letra_actual == letra_secreta:
-            lista_colores.append("green")
-        elif presente:
-            lista_colores.append("yellow")
-        else:
-            lista_colores.append("red")
-
-    return lista_colores
 
 
 def dibujar_pantalla_juego(ventana : pygame.Surface, estado : dict, fuente_base : pygame.font.Font, fuente_bold : pygame.font.Font, estado_juego : dict = None) -> None:

@@ -1,5 +1,6 @@
 import pygame
 from archivos_json5 import agregar_usuario
+from utlidadades5 import *
 
 def validar_datos_login(nombre_ingresado: str, clave_ingresada: str, data_usuarios: list):
     """Valida los datos ingresados por el usuario para iniciar sesion o crear uno nuevo"""
@@ -109,3 +110,49 @@ def crear_mensaje_error(ventana: pygame.surface, estado_variable: dict, centro_x
         dibujar_texto(ventana, mensaje_error, centro_x, posicion_y, fuente_base, "red")
     elif tiempo_actual >= duracion_mensaje_milisegundos:
         estado_variable["mensaje_error"] = ""
+
+
+def avanzar_a_siguiente_palabra(estado_juego : dict) -> None:
+    palabras = estado_juego["palabras"]
+    indice = estado_juego["indice_palabra"] + 1
+
+    estado_juego["indice_palabra"] = indice
+    nueva_secreta = palabras[indice]["palabra"]
+    estado_juego["palabra_secreta"] = nueva_secreta
+    input_palabra = estado_juego["elementos_juego"]["input_palabra"]
+    input_palabra["texto"] = ""
+
+
+def resetear_tablero(estado_juego : dict) -> None:
+    estado_juego["elementos_juego"]["input_palabra"]["texto"] = ""
+    estado_juego["intentos_realizados"] = 0
+    estado_juego["resultados"] = []
+
+
+def resetear_estado_juego(estado_juego : dict) -> None:
+    estado_juego["nivel_actual"] = 1
+    estado_juego["ronda_actual"] = 1
+    estado_juego["vidas_restantes"] = 9
+    estado_juego["indice_palabra"] = 0
+    palabras = estado_juego["palabras"]
+    estado_juego["palabra_secreta"] = palabras[0]["palabra"]
+    estado_juego["resultados"] = []
+    estado_juego["intentos_realizados"] = 0
+
+
+def evaluar_palabra_colores(palabra : str, palabra_secreta : str) -> list:
+    lista_colores = []
+
+    for i in range(len(palabra)):
+        letra_actual = palabra[i]
+        letra_secreta = palabra_secreta[i]
+        presente = ver_si_esta_letra_en_palabra(letra_actual, palabra_secreta)
+
+        if letra_actual == letra_secreta:
+            lista_colores.append("green")
+        elif presente:
+            lista_colores.append("yellow")
+        else:
+            lista_colores.append("red")
+
+    return lista_colores

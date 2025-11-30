@@ -1,0 +1,23 @@
+import pygame
+from utilidades_pygame import *
+from utlidadades5 import *
+
+def dibujar_pantalla_final(ventana : pygame.surface, ancho_ventana : int, alto_ventana : int, fuente_base : pygame.font.Font, estado : dict, estado_juego : dict, fuente_chica : pygame.font.Font) :
+    centro_x = ancho_ventana // 2
+    centro_y = alto_ventana // 2
+    ventana.fill(pygame.Color("white"))
+    puntaje = estado["puntaje"]
+    gano = estado["gano_partida"]
+    mensaje_puntaje = f"Tu puntaje final es: {puntaje}"
+    posicion_puntaje_y = centro_y - 50
+    posicion_mensaje_final_y = centro_y - 100
+
+    if gano:
+        mensaje_final = "¡Felicidades! ¡Has ganado la partida!"
+        color_mensaje = "green"
+    else:
+        mensaje_final = "Lo siento, has perdido la partida."
+        color_mensaje = "red"
+
+    dibujar_texto(ventana, mensaje_final, centro_x, posicion_mensaje_final_y, fuente_base, color_mensaje)
+    dibujar_texto(ventana, mensaje_puntaje, centro_x, posicion_puntaje_y, fuente_chica, "black")

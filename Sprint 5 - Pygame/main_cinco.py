@@ -12,6 +12,7 @@ from estado_juego import *
 from pantalla_menu import *
 from pantalla_estadisticas import *
 from pantalla_juego import *
+from pantalla_final import *
 #endregion
 
 #region juego
@@ -30,7 +31,7 @@ ventana = setear_dimensiones_ventana(1400, 1000)
 fuente_base = get_fuente_base()
 fuente_base_bold = get_fuente_base_bold()
 fuente_chica = get_fuente_overlay()
-get_fuente_titulo = get_fuente_titulo()
+fuente_titulo = get_fuente_titulo()
 path_palabras = "palabras.csv"
 
 
@@ -40,7 +41,6 @@ estado_login = estado["estado_login"]
 estado_menu = estado["estado_menu"]
 estado_estadisticas = estado["estado_estadisticas"]
 estado_juego = estado["estado_juego"]
-
 
 setear_caption("Wordle")
 
@@ -74,6 +74,9 @@ while running:
         dibujar_pantalla_estadisticas(ventana, estado, fuente_base, estado_estadisticas)
     elif estado["pantalla"] == "juego":
         dibujar_pantalla_juego(ventana, estado, fuente_chica, fuente_base_bold, estado_juego)
+        print(estado_juego["palabra_secreta"])
+    elif estado["pantalla"] == "pantalla_final":
+        dibujar_pantalla_final(ventana, ANCHO, ALTO, fuente_base, estado, estado_juego, fuente_chica)
 
 
     pygame.display.flip()
