@@ -31,15 +31,13 @@ def crear_elementos_login(ventana, ancho, fuente_base : pygame.font.Font):
 
 
 
-def manejar_eventos_login(event : pygame.event, estado : dict, estado_login : dict) -> dict:
+def manejar_eventos_login(event : pygame.event, estado : dict, estado_login : dict):
 
-    usuario = None
+    #usuario = None
     elementos_login = estado_login["elementos_login"]
 
     inputs = elementos_login["inputs"]
     boton_iniciar_seision = elementos_login["boton_iniciar"]
-
-    #DURACION_ERROR = 5000
 
     if event.type == pygame.MOUSEBUTTONDOWN:
 
@@ -72,7 +70,7 @@ def manejar_eventos_login(event : pygame.event, estado : dict, estado_login : di
         for input_caja in inputs:
             procesar_tecla_input(input_caja, event, cadena_menos_ultimo_caracter)
     
-    return usuario
+    #return usuario
 
 
 

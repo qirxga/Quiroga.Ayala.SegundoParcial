@@ -60,10 +60,10 @@ while running:
         if event.type == pygame.MOUSEBUTTONDOWN:
             alguno_activo = False
         if estado["pantalla"] == "login":
-            usuario = manejar_eventos_login(event, estado, estado_login)
-            print(usuario)
+            manejar_eventos_login(event, estado, estado_login)
+            print(estado["usuario"])
         elif estado["pantalla"] == "menu":
-            print(usuario)
+            print(estado["usuario"])
             manejar_eventos_menu(event, estado, estado_menu)
         elif estado["pantalla"] == "estadisticas":
             manejar_eventos_estadisticas(event, estado, ventana)
@@ -72,7 +72,8 @@ while running:
             print(tiempo_total_str)
         elif estado["pantalla"] == "pantalla_final":
             print(tiempo_total_str)
-            manejar_eventos_pantalla_final(event, estado, ventana, fuente_base, path_palabras, usuario, estado["puntaje"], estado["gano_partida"], tiempo_total_str)
+            print(estado["usuario"])
+            manejar_eventos_pantalla_final(event, estado, ventana, fuente_base, path_palabras, tiempo_total_str)
 
     
     if estado["pantalla"] == "login":

@@ -56,7 +56,7 @@ def manejar_eventos_menu(event : pygame.event, estado : dict, estado_menu : dict
     if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
         if boton_iniciar_juego["rectangulo"].collidepoint(event.pos):
             estado["pantalla"] = "juego"
-            estado["estado_juego"]["tiempo_inicio_partida"] = pygame.time.get_ticks()
+            estado["estado_juego"]["tiempo_inicio_partida"] = pygame.time.get_ticks() // 1000
             
         elif boton_ver_estadisticas["rectangulo"].collidepoint(event.pos):
             estado["pantalla"] = "estadisticas"

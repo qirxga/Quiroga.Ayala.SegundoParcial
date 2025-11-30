@@ -118,6 +118,7 @@ def guardar_datos_partida(usuario_ingresado : dict, puntaje: int, gano_partida: 
         puntaje (int): puntos logrados por el usuario en su partida
     """
     usuarios_previos = get_datos_usuarios()
+    usuario_actualizado = None
 
     for usuario in usuarios_previos:
         if usuario_ingresado["nombre"] == usuario["nombre"]:
@@ -139,8 +140,12 @@ def guardar_datos_partida(usuario_ingresado : dict, puntaje: int, gano_partida: 
 
 
             usuario["partida"] = iniciar_datos_partida()
+            usuario_actualizado = usuario
             break
+
     guardar_datos_usuarios(usuarios_previos)
+
+    return usuario_actualizado
 
 
 #def registrar_usuarios()
@@ -164,7 +169,8 @@ def comparar_stats_usuarios(usuario: dict, valor_a_comparar: str|int, tipo_compa
     """Compara las estadisticas de un usuario con un valor dado, devolviendo el mejor segun el tipo de comparacion"""
 
     estadisticas_usuario = usuario["estadisticas"]
-    resultado = None
+    valor_actual = estadisticas_usuario[tipo_comparacion]
+    resultado = valor_actual
 
     if type(valor_a_comparar) == str:
         
@@ -180,6 +186,7 @@ def comparar_stats_usuarios(usuario: dict, valor_a_comparar: str|int, tipo_compa
 
 
     else:
+
         if valor_a_comparar > estadisticas_usuario[tipo_comparacion]:
             resultado = valor_a_comparar
         else:

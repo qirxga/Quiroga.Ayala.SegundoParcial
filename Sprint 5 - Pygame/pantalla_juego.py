@@ -88,7 +88,7 @@ def manejar_eventos_juego(event : pygame.event, estado : dict, estado_juego : di
                 if estado_juego["vidas_restantes"] == 0:
                     estado["gano_partida"] = False
                     estado["pantalla"] = "pantalla_final"
-                    tiempo_fin = pygame.time.get_ticks() // 10000
+                    tiempo_fin = pygame.time.get_ticks() // 1000
                     duracion = tiempo_fin - estado_juego["tiempo_inicio_partida"]
 
                     tiempo_total_str = formatear_tiempo_a_str(duracion)
@@ -97,7 +97,7 @@ def manejar_eventos_juego(event : pygame.event, estado : dict, estado_juego : di
                 elif estado_juego["nivel_actual"] > 3:
                     estado["gano_partida"] = True
                     estado["pantalla"] = "pantalla_final"
-                    tiempo_fin = pygame.time.get_ticks() // 10000
+                    tiempo_fin = pygame.time.get_ticks() // 1000
                     duracion = tiempo_fin - estado_juego["tiempo_inicio_partida"]
 
                     tiempo_total_str = formatear_tiempo_a_str(duracion)

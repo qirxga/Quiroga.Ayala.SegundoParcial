@@ -25,12 +25,18 @@ def dibujar_pantalla_final(ventana : pygame.surface, ancho_ventana : int, alto_v
     dibujar_boton(boton_volver_texto)
 
 
-def manejar_eventos_pantalla_final(event : pygame.event, estado : dict, ventana: pygame.Surface, fuente_base: pygame.font.Font, path, usuario, puntaje, gano, tiempo_total_str) -> None:
+def manejar_eventos_pantalla_final(event : pygame.event, estado : dict, ventana: pygame.Surface, fuente_base: pygame.font.Font, path, tiempo_total_str) -> None:
     boton_volver_texto = get_boton_volver_texto(ventana, fuente_base, 700, 550)
     estado_juego = estado["estado_juego"]
+    usuario = estado["usuario"]
+    puntaje = estado["puntaje"]
+    gano = estado["gano_partida"]
+
 
     if event.type == pygame.MOUSEBUTTONDOWN:
         if boton_volver_texto["rectangulo"].collidepoint(event.pos):
-            estado["pantalla"] = "menu"
+            usuario_actualizado = guardar_datos_partida(usuario, puntaje, gano, tiempo_total_str)
+            estado["usuario"] = usuario_actualizado
+
             resetear_estado_juego(estado_juego, estado, path)
-            guardar_datos_partida(usuario, puntaje, gano, tiempo_total_str)
+            estado["pantalla"] = "menu"

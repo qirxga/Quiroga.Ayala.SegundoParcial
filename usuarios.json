@@ -3,13 +3,13 @@
         "nombre": "marcos",
         "contrasena": "clave55",
         "estadisticas": {
-            "partidas_jugadas": 8,
+            "partidas_jugadas": 16,
             "mejor_puntaje": 400,
             "partidas_ganadas": 0,
-            "partidas_perdidas": 3,
-            "porcentaje_victorias": 35.2,
-            "mejor_tiempo": "00:12",
-            "ultimo_tiempo": "00:12"
+            "partidas_perdidas": 11,
+            "porcentaje_victorias": 0.0,
+            "mejor_tiempo": "00:14",
+            "ultimo_tiempo": "00:14"
         },
         "partida": {
             "comodin_letra": true,
@@ -27,7 +27,8 @@
             "partidas_ganadas": 0,
             "partidas_perdidas": 0,
             "porcentaje_victorias": 0.0,
-            "mejor_tiempo": ""
+            "mejor_tiempo": "",
+            "ultimo_tiempo": "00:14"
         },
         "partida": {
             "comodin_letra": true,
@@ -45,7 +46,8 @@
             "partidas_ganadas": 0,
             "partidas_perdidas": 0,
             "porcentaje_victorias": 0.0,
-            "mejor_tiempo": ""
+            "mejor_tiempo": "",
+            "ultimo_tiempo": "00:14"
         },
         "partida": {
             "comodin_letra": true,
@@ -63,7 +65,8 @@
             "partidas_ganadas": 0,
             "partidas_perdidas": 0,
             "porcentaje_victorias": 0.0,
-            "mejor_tiempo": ""
+            "mejor_tiempo": "",
+            "ultimo_tiempo": "00:14"
         },
         "partida": {
             "comodin_letra": true,
@@ -119,7 +122,8 @@
             "partidas_ganadas": 0,
             "partidas_perdidas": 0,
             "porcentaje_victorias": 0.0,
-            "mejor_tiempo": ""
+            "mejor_tiempo": "",
+            "ultimo_tiempo": "00:14"
         },
         "partida": {
             "comodin_letra": true,
