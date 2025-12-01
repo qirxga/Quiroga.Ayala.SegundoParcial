@@ -1,7 +1,8 @@
 import pygame
 
 def crear_boton(ventana : pygame.surface, dimensiones : tuple, posiciones : tuple, fuente: tuple = None, texto : str = None,  path_image : str = None, padding_x : int = 20, padding_y : int = 10, color_fuente : str = "black", color_fondo : str = "white", centrado : bool = False) -> dict:
-    
+    """Crea un botón y devuelve un diccionario con su información."""
+
     boton = {}
     boton["ventana"] = ventana
     boton["dimesiones"] = dimensiones
@@ -40,6 +41,7 @@ def crear_boton(ventana : pygame.surface, dimensiones : tuple, posiciones : tupl
     return boton
 
 def dibujar_boton(boton : dict):
+    """Dibuja el botón en la ventana."""
     ventana = boton["ventana"]
     ventana.blit(boton["superficie"], boton["rectangulo"])
     pygame.draw.rect(ventana, "black", boton["rectangulo"], 3)

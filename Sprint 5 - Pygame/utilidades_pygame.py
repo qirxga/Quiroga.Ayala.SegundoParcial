@@ -83,6 +83,7 @@ def procesar_tecla_input(input: dict, evento, cadena_menos_ultimo_caracter) -> N
 
 
 def dibujar_input(surface: pygame.Surface, input: dict, es_input_juego : bool = False) -> None:
+    """Dibuja el input en la surface dada."""
     rect = input["rect"]
 
     pygame.draw.rect(surface, input["color_fondo"], rect)
@@ -104,6 +105,7 @@ def dibujar_input(surface: pygame.Surface, input: dict, es_input_juego : bool = 
 
 
 def crear_mensaje_error(ventana: pygame.surface, estado_variable: dict, centro_x: int, posicion_y: int, fuente_base: pygame.font.Font):
+    """Dibuja un mensaje de error en la ventana si existe y su duración no ha expirado."""
     tiempo_actual = pygame.time.get_ticks()
     duracion_mensaje_milisegundos = estado_variable["duracion_mensaje_miliseg"] + 2000
     mensaje_error = estado_variable["mensaje_error"]
@@ -115,6 +117,7 @@ def crear_mensaje_error(ventana: pygame.surface, estado_variable: dict, centro_x
 
 
 def avanzar_a_siguiente_palabra(estado_juego : dict) -> None:
+    """Avanza al siguiente palabra en la lista de palabras del juego."""
     palabras = estado_juego["palabras"]
     indice = estado_juego["indice_palabra"] + 1
 
@@ -126,12 +129,14 @@ def avanzar_a_siguiente_palabra(estado_juego : dict) -> None:
 
 
 def resetear_tablero(estado_juego : dict) -> None:
+    """Resetea el tablero de juego para una nueva ronda o nivel."""
     estado_juego["elementos_juego"]["input_palabra"]["texto"] = ""
     estado_juego["intentos_realizados"] = 0
     estado_juego["resultados"] = []
 
 
 def resetear_estado_juego(estado_juego : dict, estado : dict, path) -> None:
+    """Resetea el estado del juego para iniciar una nueva partida."""
     estado_juego["nivel_actual"] = 1
     estado_juego["ronda_actual"] = 1
     estado_juego["vidas_restantes"] = 9
@@ -146,6 +151,7 @@ def resetear_estado_juego(estado_juego : dict, estado : dict, path) -> None:
 
 
 def evaluar_palabra_colores(palabra : str, palabra_secreta : str) -> list:
+    """Devuelve una lista con los colores correspondientes a la evaluacion de la palabra ingresada."""
     lista_colores = []
 
     for i in range(len(palabra)):
@@ -164,6 +170,7 @@ def evaluar_palabra_colores(palabra : str, palabra_secreta : str) -> list:
 
 
 def get_boton_volver_flecha(ventana : pygame.Surface) -> dict:
+    """Devuelve el boton con la imagen de flecha para volver."""
     tamaño_boton_volver = (100, 50)
     posicion_boton_volver = (100, 100)
     path_imagen = get_path_image_volver()
@@ -173,6 +180,7 @@ def get_boton_volver_flecha(ventana : pygame.Surface) -> dict:
 
 
 def get_boton_volver_texto(ventana : pygame.Surface, fuente : pygame.font.Font, posicion_x : int, posicion_y : int) -> dict:
+    """Devuelve el boton con el texto para volver al menu."""
     tamaño_boton_volver = (350, 50)
     posicion_boton_volver = (posicion_x, posicion_y)
     boton_volver = crear_boton(ventana, tamaño_boton_volver, posicion_boton_volver, texto="Volver al menu", fuente=fuente, centrado=True)

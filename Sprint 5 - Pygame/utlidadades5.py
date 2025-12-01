@@ -3,6 +3,7 @@ from time import *
 
 
 def cadena_menos_ultimo_caracter(cadena):
+    """Devuelve la cadena ingresada sin su ultimo caracter"""
     cadena_final = "" 
     for i in range(len(cadena) - 1):
         cadena_final += cadena[i]

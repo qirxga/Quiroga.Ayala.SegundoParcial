@@ -30,6 +30,8 @@ def abrir_modal_comodin(estado_juego: dict, ventana: pygame.Surface):
 
 
 def cerrar_modal_comodin(estado_juego: dict):
+    """Cierra el modal de comodines y limpia los botones."""
+
     estado_juego["comodin_abierto"] = False
     estado_juego["botones_comodin"] = []
 
@@ -149,6 +151,8 @@ def manejar_seleccion_comodin(opcion: int, estado: dict, estado_juego: dict):
 
 
 def ejecutar_opciones_comodin(usuario : dict, estado_juego : dict, opcion : int) -> str:
+    """Ejecuta la opción del comodín seleccionada y devuelve un mensaje para mostrar."""
+    
     if opcion == 1:
         if verificar_comodin("comodin_letra", usuario):
             mensaje = revelar_letra_pygame(estado_juego)
