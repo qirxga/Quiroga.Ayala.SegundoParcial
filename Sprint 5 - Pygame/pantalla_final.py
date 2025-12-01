@@ -34,7 +34,7 @@ def determinar_mensaje_final_y_color(gano: bool) -> tuple:
     return tupla_resultado
 
 
-def manejar_eventos_pantalla_final(event : pygame.event, estado : dict, ventana: pygame.Surface, fuente_base: pygame.font.Font, path, tiempo_total_str) -> None:
+def manejar_eventos_pantalla_final(event : pygame.event, estado : dict, ventana: pygame.Surface, fuente_base: pygame.font.Font, path_palabras, tiempo_total_str, path_usuarios) -> None:
     boton_volver_texto = get_boton_volver_texto(ventana, fuente_base, 700, 550)
     estado_juego = estado["estado_juego"]
     usuario = estado["usuario"]
@@ -44,8 +44,8 @@ def manejar_eventos_pantalla_final(event : pygame.event, estado : dict, ventana:
 
     if event.type == pygame.MOUSEBUTTONDOWN:
         if boton_volver_texto["rectangulo"].collidepoint(event.pos):
-            usuario_actualizado = guardar_datos_partida(usuario, puntaje, gano, tiempo_total_str)
+            usuario_actualizado = guardar_datos_partida(usuario, puntaje, gano, tiempo_total_str, path_usuarios)
             estado["usuario"] = usuario_actualizado
 
-            resetear_estado_juego(estado_juego, estado, path)
+            resetear_estado_juego(estado_juego, estado, path_palabras)
             estado["pantalla"] = "menu"

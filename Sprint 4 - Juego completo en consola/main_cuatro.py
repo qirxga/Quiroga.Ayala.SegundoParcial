@@ -9,7 +9,7 @@ def iniciar_juego_completo(mensaje_comodines: str) -> None:
     path_palabras = "palabras.csv"
     path_usuarios = "usuarios.json"
     lista_palabras_juego = seleccionar_palabras_nivel(path_palabras)
-    data_usuarios = get_datos_usuarios()
+    data_usuarios = get_datos_usuarios(path_usuarios)
 
     print(get_mensaje_inicio_juego())
 

@@ -118,7 +118,8 @@ def buscar_usuario(nombre: str, data_usuarios : list) -> int:
 
 def verificar_comodin(nombre_comodin, usuario):
     """Verifica si un comodin esta disponible para el usuario ingresado"""
-    usuarios = get_datos_usuarios()
+    path = get_path_usuarios()
+    usuarios = get_datos_usuarios(path)
     esta_disponible = False
     for user in usuarios:
         if usuario["nombre"] == user["nombre"]:

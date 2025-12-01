@@ -1,18 +1,20 @@
 import json
 from time import *
 
-PATH = "usuarios.json"
 
-def get_datos_usuarios() -> list:
+
+def get_datos_usuarios(path) -> list:
     """Lee el archivo json dado y lo guarda en una variable para retornarlo
 
     Returns:
         list: Devuelve una lista con un diccionario por cada usuario que haya 
     """
-    with open(PATH, "r") as archivo_usuarios:
+    with open(path, "r") as archivo_usuarios:
         datos = json.load(archivo_usuarios)
         return datos
-
+def get_path_usuarios() -> str:
+    path = "usuarios.json"
+    return path
 
 
 def get_array_dato_sobre_usuario(datos_usuarios : list, busqueda : str) -> list:
@@ -35,13 +37,13 @@ def get_array_dato_sobre_usuario(datos_usuarios : list, busqueda : str) -> list:
 
 #def get_array_contrase
 
-def guardar_datos_usuarios(datos : list):
+def guardar_datos_usuarios(datos : list, path):
     """Guarda los datos dados en el json de datos
 
     Args:
         datos (list): datos que se desean guardar en el json
     """
-    with open(PATH, "w") as archivo_usuarios:
+    with open(path, "w") as archivo_usuarios:
         json.dump(datos, archivo_usuarios, indent=4 )
 
 #data = get_datos_usuarios()
@@ -93,11 +95,12 @@ def registrar_uso_comodin(usuario : dict, comodin_usado : str):
         usuario (dict): usuario al que se quiere cambiar el estado del comodin
         comodin_usado (str): que 
     """
-    usuarios_previos = get_datos_usuarios()
+    path = get_path_usuarios()
+    usuarios_previos = get_datos_usuarios(path)
     for user in usuarios_previos:
         if usuario["nombre"] == user["nombre"]:
             user["partida"][comodin_usado] = False
-    guardar_datos_usuarios(usuarios_previos)
+    guardar_datos_usuarios(usuarios_previos, path)
 
 def iniciar_datos_partida():
     datos_partida_iniciados = {}
@@ -110,14 +113,14 @@ def iniciar_datos_partida():
 
 
 
-def guardar_datos_partida(usuario_ingresado : dict, puntaje: int, gano_partida: bool, tiempo_total_str: str):
+def guardar_datos_partida(usuario_ingresado : dict, puntaje: int, gano_partida: bool, tiempo_total_str: str, path):
     """Guarda los datos del usuario en el json de usuarios, y registra las estadisticas en base a condiciones
 
     Args:
         usuario_ingresado (dict): usuario al que se quiere ingresar los datos
         puntaje (int): puntos logrados por el usuario en su partida
     """
-    usuarios_previos = get_datos_usuarios()
+    usuarios_previos = get_datos_usuarios(path)
     usuario_actualizado = None
 
     for usuario in usuarios_previos:
@@ -134,16 +137,16 @@ def guardar_datos_partida(usuario_ingresado : dict, puntaje: int, gano_partida: 
 
             stats["ultimo_tiempo"] = tiempo_total_str
 
-            stats["mejor_tiempo"] = comparar_stats_usuarios(usuario, tiempo_total_str, "mejor_tiempo")
-
             stats["mejor_puntaje"] = comparar_stats_usuarios(usuario, puntaje, "mejor_puntaje")
 
+            if gano_partida:
+                stats["mejor_tiempo"] = comparar_stats_usuarios(usuario, tiempo_total_str, "mejor_tiempo")
 
             usuario["partida"] = iniciar_datos_partida()
             usuario_actualizado = usuario
             break
 
-    guardar_datos_usuarios(usuarios_previos)
+    guardar_datos_usuarios(usuarios_previos, path)
 
     return usuario_actualizado
 
@@ -182,8 +185,6 @@ def comparar_stats_usuarios(usuario: dict, valor_a_comparar: str|int, tipo_compa
                 resultado = valor_a_comparar
         else:
             resultado = valor_a_comparar
-
-
 
     else:
 

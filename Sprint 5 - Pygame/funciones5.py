@@ -12,16 +12,16 @@ from botones import *
 def abrir_modal_comodin(estado_juego: dict, ventana: pygame.Surface):
     """Prepara el estado para abrir el modal con botones (se llama cuando se pulsa 'Comodines')."""
     estado_juego["comodin_abierto"] = True
-    # Generar botones y guardarlos en estado_juego para chequeos posteriores
+    
     ancho = 600
     alto = 320
     centro_x = ventana.get_width() // 2
     centro_y = ventana.get_height() // 2
 
-    # crear una fuente para los botones del modal (consistente)
+    
     fuente_btn = pygame.font.SysFont("arial", 22)
 
-    # crear botones centrados horizontalmente
+    
     btn1 = crear_boton(ventana, (180, 50), (centro_x, centro_y - 20), fuente=fuente_btn, texto="1 - Revelar letra", centrado=True)
     btn2 = crear_boton(ventana, (220, 50), (centro_x, centro_y + 40), fuente=fuente_btn, texto="2 - Revelar categoría", centrado=True)
     btn3 = crear_boton(ventana, (160, 50), (centro_x, centro_y + 100), fuente=fuente_btn, texto="3 - Recuperar vidas", centrado=True)
@@ -129,16 +129,17 @@ def manejar_seleccion_comodin(opcion: int, estado: dict, estado_juego: dict):
     Además actualiza el usuario en memoria para mantener consistencia."""
     usuario = estado["usuario"]
     tiempo_actual = pygame.time.get_ticks()
+    path_usuarios = get_path_usuarios()
 
     mensaje = ejecutar_opciones_comodin(usuario, estado_juego, opcion)
 
 
-    usuarios = get_datos_usuarios()
+    usuarios = get_datos_usuarios(path_usuarios)
     if usuario:
         for user in usuarios:
             if user["nombre"] == usuario["nombre"]:
                 estado["usuario"] = user 
-                break #probar si es relevante
+                break 
 
     
     estado_juego["mensaje_comodin"] = mensaje

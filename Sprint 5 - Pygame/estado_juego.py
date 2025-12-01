@@ -7,8 +7,8 @@ from pantalla_estadisticas import *
 from pantalla_juego import *
 from archivos_csv5 import *
 
-def get_estado_juego(ventana : pygame.surface, ancho : int, fuente_base, path) -> dict:
-    palabras = seleccionar_palabras_nivel(path)
+def get_estado_juego(ventana : pygame.surface, ancho : int, fuente_base, path_palabras, path_usuarios) -> dict:
+    palabras = seleccionar_palabras_nivel(path_palabras)
     indice_palabra = 0
     palabra_secreta = palabras[indice_palabra]["palabra"]
 
@@ -19,7 +19,7 @@ def get_estado_juego(ventana : pygame.surface, ancho : int, fuente_base, path) -
     "gano_partida": None,
 
     "estado_login":{
-        "datos_usuarios": get_datos_usuarios(),
+        "datos_usuarios": get_datos_usuarios(path_usuarios),
         "elementos_login": crear_elementos_login(ventana, ancho, fuente_base),
         "mensaje_error": "",
         "duracion_mensaje_miliseg": 0,

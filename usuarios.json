@@ -3,13 +3,13 @@
         "nombre": "marcos",
         "contrasena": "clave55",
         "estadisticas": {
-            "partidas_jugadas": 19,
+            "partidas_jugadas": 25,
             "mejor_puntaje": 400,
             "partidas_ganadas": 0,
-            "partidas_perdidas": 14,
+            "partidas_perdidas": 20,
             "porcentaje_victorias": 0.0,
             "mejor_tiempo": "00:07",
-            "ultimo_tiempo": "59:57"
+            "ultimo_tiempo": "00:07"
         },
         "partida": {
             "comodin_letra": true,

@@ -1,19 +1,20 @@
 import json
 from time import *
 
-PATH = "usuarios.json"
 
-def get_datos_usuarios() -> list:
+def get_datos_usuarios(path) -> list:
     """Lee el archivo json dado y lo guarda en una variable para retornarlo
 
     Returns:
         list: Devuelve una lista con un diccionario por cada usuario que haya 
     """
-    with open(PATH, "r") as archivo_usuarios:
+    with open(path, "r") as archivo_usuarios:
         datos = json.load(archivo_usuarios)
         return datos
 
-
+def get_path_usuarios():
+    path = "usuarios.json"
+    return path
 
 def get_array_dato_sobre_usuario(datos_usuarios : list, busqueda : str) -> list:
     """Busca en todos los datos de usuario dados la busqueda dada y lo devuelve la informacion de esa busqueda por cada usuario en formato array
@@ -35,13 +36,13 @@ def get_array_dato_sobre_usuario(datos_usuarios : list, busqueda : str) -> list:
 
 #def get_array_contrase
 
-def guardar_datos_usuarios(datos : list):
+def guardar_datos_usuarios(datos : list, path):
     """Guarda los datos dados en el json de datos
 
     Args:
         datos (list): datos que se desean guardar en el json
     """
-    with open(PATH, "w") as archivo_usuarios:
+    with open(path, "w") as archivo_usuarios:
         json.dump(datos, archivo_usuarios, indent=4 )
 
 #data = get_datos_usuarios()
@@ -74,7 +75,8 @@ def agregar_usuario(nombre : str, contrasenia : str) -> dict:
     Returns:
         dict: diccionario del usuario recien creado
     """
-    datos_usuarios = get_datos_usuarios()
+    path = get_path_usuarios()
+    datos_usuarios = get_datos_usuarios(path)
     diccionario_nuevo_user = {}
     diccionario_nuevo_user["nombre"] = nombre
     diccionario_nuevo_user["contrasena"] = contrasenia
@@ -82,7 +84,7 @@ def agregar_usuario(nombre : str, contrasenia : str) -> dict:
     diccionario_nuevo_user["partida"] = iniciar_datos_partida()
 
     datos_usuarios.append(diccionario_nuevo_user)
-    guardar_datos_usuarios(datos_usuarios)
+    guardar_datos_usuarios(datos_usuarios, path)
     
     return diccionario_nuevo_user
         
@@ -93,11 +95,12 @@ def registrar_uso_comodin(usuario : dict, comodin_usado : str):
         usuario (dict): usuario al que se quiere cambiar el estado del comodin
         comodin_usado (str): que 
     """
-    usuarios_previos = get_datos_usuarios()
+    path = get_path_usuarios()
+    usuarios_previos = get_datos_usuarios(path)
     for user in usuarios_previos:
         if usuario["nombre"] == user["nombre"]:
             user["partida"][comodin_usado] = False
-    guardar_datos_usuarios(usuarios_previos)
+    guardar_datos_usuarios(usuarios_previos, path)
 
 def iniciar_datos_partida():
     datos_partida_iniciados = {}
@@ -117,7 +120,8 @@ def guardar_datos_partida(usuario_ingresado : dict, puntaje: int, gano_partida: 
         usuario_ingresado (dict): usuario al que se quiere ingresar los datos
         puntaje (int): puntos logrados por el usuario en su partida
     """
-    usuarios_previos = get_datos_usuarios()
+    path = get_path_usuarios()
+    usuarios_previos = get_datos_usuarios(path)
 
     for usuario in usuarios_previos:
         if usuario_ingresado["nombre"] == usuario["nombre"]:
@@ -140,7 +144,7 @@ def guardar_datos_partida(usuario_ingresado : dict, puntaje: int, gano_partida: 
 
             usuario["partida"] = iniciar_datos_partida()
             break
-    guardar_datos_usuarios(usuarios_previos)
+    guardar_datos_usuarios(usuarios_previos, path)
 
 
 #def registrar_usuarios()
