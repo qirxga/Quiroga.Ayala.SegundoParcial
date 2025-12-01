@@ -20,7 +20,8 @@ def dibujar_componente_rectangulo_estadisticas(
     padding_x = 20,
     padding_y = 20
 ):
-    
+    """Dibuja un componente rectangular con texto en la pantalla de estadísticas."""
+
     superficie_render = fuente.render(texto, True, color_fuente) #renderiza el texto
 
     
@@ -48,6 +49,8 @@ def dibujar_componente_rectangulo_estadisticas(
 
 
 def manejar_eventos_estadisticas(event : pygame.event, estado : dict, ventana : pygame.Surface) -> None: 
+    """Maneja los eventos de la pantalla de estadísticas."""
+
     boton_volver = get_boton_volver_flecha(ventana)
 
     if event.type == pygame.MOUSEBUTTONDOWN:
@@ -57,7 +60,8 @@ def manejar_eventos_estadisticas(event : pygame.event, estado : dict, ventana : 
 
 
 def dibujar_componentes_rectangulos_estadisticas(estadisticas: dict, ventana : pygame.Surface, fuente_base : pygame.font.Font, centro_x : int):
-    
+    """Dibuja los componentes rectangulares con las estadísticas del usuario."""
+
     array_textos = [
         f"Partidas jugadas: {estadisticas["partidas_jugadas"]}", 
         f"Mejor puntaje: {estadisticas["mejor_puntaje"]}", 
@@ -77,6 +81,8 @@ def dibujar_componentes_rectangulos_estadisticas(estadisticas: dict, ventana : p
 
 
 def dibujar_pantalla_estadisticas(ventana : pygame.Surface, estado : dict, fuente_base : pygame.font.Font) -> None:
+    """Dibuja la pantalla de estadísticas del usuario."""
+    
     ventana.fill("white")
     usuario = estado["usuario"]
     nombre = usuario["nombre"]

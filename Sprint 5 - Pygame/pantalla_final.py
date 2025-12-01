@@ -3,6 +3,8 @@ from utilidades_pygame import *
 from utlidadades5 import *
 
 def dibujar_pantalla_final(ventana : pygame.surface, ancho_ventana : int, alto_ventana : int, fuente_base : pygame.font.Font, estado : dict, estado_juego : dict, fuente_chica : pygame.font.Font) :
+    """Dibuja la pantalla final del juego."""
+
     centro_x = ancho_ventana // 2
     centro_y = alto_ventana // 2
     ventana.fill(pygame.Color("white"))
@@ -21,6 +23,8 @@ def dibujar_pantalla_final(ventana : pygame.surface, ancho_ventana : int, alto_v
 
 
 def determinar_mensaje_final_y_color(gano: bool) -> tuple:
+    """Determina el mensaje final y su color según si el jugador ganó o perdió."""
+
     tupla_resultado = ()
     if gano:
         mensaje_final = "¡Felicidades! ¡Has ganado la partida!"
@@ -35,6 +39,8 @@ def determinar_mensaje_final_y_color(gano: bool) -> tuple:
 
 
 def manejar_eventos_pantalla_final(event : pygame.event, estado : dict, ventana: pygame.Surface, fuente_base: pygame.font.Font, path_palabras, tiempo_total_str, path_usuarios) -> None:
+    """Maneja los eventos de la pantalla final del juego."""
+    
     boton_volver_texto = get_boton_volver_texto(ventana, fuente_base, 700, 550)
     estado_juego = estado["estado_juego"]
     usuario = estado["usuario"]

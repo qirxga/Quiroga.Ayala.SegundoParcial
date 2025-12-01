@@ -4,6 +4,7 @@ from funciones5 import *
 from botones import *
 
 def crear_elementos_login(ventana, ancho, fuente_base : pygame.font.Font):
+    """Crea los elementos de la pantalla de login."""
     CENTRO_X = ancho // 2 
     POSICION_INPUT_USUARIO_Y = 275
     POSICION_INPUT_PASSWORD_Y = 350
@@ -32,7 +33,7 @@ def crear_elementos_login(ventana, ancho, fuente_base : pygame.font.Font):
 
 
 def manejar_eventos_login(event : pygame.event, estado : dict, estado_login : dict):
-
+    """Maneja los eventos de la pantalla de login."""
 
     elementos_login = estado_login["elementos_login"]
 
@@ -68,6 +69,8 @@ def manejar_eventos_login(event : pygame.event, estado : dict, estado_login : di
 
 
 def actualizar_estado_y_validar_usuario(nombre : str, contrasenia : str, estado_login : dict, estado : dict) -> None:
+    """Actualiza el estado del login y valida el usuario ingresado."""
+
     datos_usuarios = estado_login["datos_usuarios"]
     usuario = validar_datos_login(nombre, contrasenia, datos_usuarios)
 
@@ -84,6 +87,8 @@ def actualizar_estado_y_validar_usuario(nombre : str, contrasenia : str, estado_
 
 
 def dibujar_pantalla_login(ventana : pygame.surface, estado_login : dict, fuente : pygame.font.Font) -> None:
+    """Dibuja la pantalla de login."""
+    
     ventana.fill(get_color_ventana())
 
     POSICION_TITULO_Y = 100

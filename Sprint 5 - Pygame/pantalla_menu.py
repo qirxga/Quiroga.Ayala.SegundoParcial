@@ -12,6 +12,7 @@ from estado_juego import *
 #endregion
 
 def crear_elementos_menu(ventana : pygame.surface, ancho : int, fuente_base) -> dict:
+    """Crea los elementos del menú principal del juego."""
     tamaño_boton_iniciar_juego = (300, 80)
     posicion_boton_iniciar_juego = (ancho // 2, 300)
     tamaño_boton_ver_estadisticas = (300, 80)
@@ -30,6 +31,7 @@ def crear_elementos_menu(ventana : pygame.surface, ancho : int, fuente_base) -> 
 
 
 def dibujar_pantalla_menu(ventana : pygame.surface, estado : dict, fuente_base, estado_menu) -> None:
+    """Dibuja la pantalla del menú principal del juego."""
     ventana.fill(get_color_ventana())
 
     ANCHO = ventana.get_width()
@@ -49,6 +51,7 @@ def dibujar_pantalla_menu(ventana : pygame.surface, estado : dict, fuente_base, 
 
 
 def manejar_eventos_menu(event : pygame.event, estado : dict, estado_menu : dict):
+    """Maneja los eventos del menú principal del juego."""
     elementos_menu = estado_menu["elementos_menu"]
     boton_iniciar_juego = elementos_menu["boton_iniciar_juego"]
     boton_ver_estadisticas = elementos_menu["boton_ver_estadisticas"]

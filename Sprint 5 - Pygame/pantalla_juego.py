@@ -5,11 +5,15 @@ from archivos_json5 import *
 from funciones5 import *
 
 def componente_elemento_overlay(ventana : pygame.surface, posicion_x : int, posicion_y :int , fuente_base , titulo_elemento: str, valor : int) :
-    ""
+    """Dibuja un componente del overlay del juego en la pantalla."""
+
     titulo_elemento +=" : "+ str(valor)
     dibujar_texto(ventana, titulo_elemento, posicion_x, posicion_y, fuente_base, "black")
 
+
 def crear_componentes_overlay(ventana : pygame.surface, ancho, fuente, estado, estado_juego):
+    """Crea y dibuja los componentes del overlay del juego en la pantalla."""
+
     textos_componentes = ["Nivel", "Ronda", "Vidas", "Puntaje"]
     valores_componentes = [estado_juego["nivel_actual"], estado_juego["ronda_actual"], estado_juego["vidas_restantes"], estado["puntaje"]]
 
@@ -23,7 +27,8 @@ def crear_componentes_overlay(ventana : pygame.surface, ancho, fuente, estado, e
 
 
 def crear_elementos_juego(centro : int, fuente_base) -> dict:
-    
+    """Crea los elementos de la pantalla de juego."""
+
     ancho_input = 700
     alto_input = 75
     posicion_y_input = 875
@@ -38,6 +43,8 @@ def crear_elementos_juego(centro : int, fuente_base) -> dict:
 
 
 def manejar_eventos_juego(event : pygame.event, estado : dict, estado_juego : dict, ventana : pygame.surface) -> None:
+    """Maneja los eventos de la pantalla de juego."""
+
     elementos_juego = estado_juego["elementos_juego"]
     input_palabra = elementos_juego["input_palabra"]
     palabra_secreta = estado_juego["palabra_secreta"]
@@ -63,6 +70,8 @@ def manejar_eventos_juego(event : pygame.event, estado : dict, estado_juego : di
 
 
 def crear_identificador_letra(color, posicion_x, posicion_y, ventana):
+    """Crea un identificador visual para una letra con un color específico en una posición dada."""
+
     ANCHO = 50
     ALTO = 50
 
@@ -83,6 +92,8 @@ def crear_identificador_letra(color, posicion_x, posicion_y, ventana):
 
 
 def dibujar_identificador_letra(identificador):
+    """Dibuja el identificador de letra en la pantalla."""
+
     ventana = identificador["ventana"]
     superficie = identificador["superficie"]
     rectangulo = identificador["rectangulo"]
@@ -92,6 +103,7 @@ def dibujar_identificador_letra(identificador):
 
 
 def cambiar_letra_por_identificador_cuadrado(ventana : pygame.surface, letra_actual : str, letra_secreta : str, presente : bool, posicion_x : int, posicion_y : int) -> list:
+    """Cambia una letra por un identificador visual de color basado en su evaluación."""
 
     if letra_actual == letra_secreta:
         color = "green"
@@ -107,6 +119,8 @@ def cambiar_letra_por_identificador_cuadrado(ventana : pygame.surface, letra_act
 
 
 def dibujar_pantalla_juego(ventana : pygame.Surface, estado : dict, fuente_base : pygame.font.Font, fuente_bold : pygame.font.Font, estado_juego : dict = None) -> None:
+    """Dibuja la pantalla de juego."""
+
     ventana.fill("white")
     ancho_ventana = ventana.get_width()
     input_palabra = estado_juego["elementos_juego"]["input_palabra"]
@@ -133,10 +147,8 @@ def dibujar_pantalla_juego(ventana : pygame.Surface, estado : dict, fuente_base 
     dibujar_mensaje_comodin(ventana, estado_juego, fuente_base)
 
 
-
-
-
 def dibujar_resultados_palabras(ventana:pygame.Surface, resultados : list,  fuente_bold : pygame.font.Font) -> None:
+    """Dibuja los resultados de las palabras ingresadas en la pantalla de juego."""
 
     espacio_entre_resultados_y = 60
     posicion_texto_x = 500
@@ -166,6 +178,7 @@ def dibujar_resultados_palabras(ventana:pygame.Surface, resultados : list,  fuen
 
 
 def verificar_collide_points(event_pos, input_palabra, estado, boton_volver, boton_comodin, ventana, estado_juego):
+    """Verifica si un punto de evento colisiona con elementos interactivos y actualiza el estado en consecuencia."""
     
     if input_palabra["rect"].collidepoint(event_pos):
         input_palabra["activo"] = True
@@ -181,6 +194,7 @@ def verificar_collide_points(event_pos, input_palabra, estado, boton_volver, bot
 
 
 def verificar_tecla_presionada(event, input_palabra, estado_juego, estado, tiempo_total_str):
+    """Verifica la tecla presionada y actualiza el estado del juego en consecuencia."""
 
     if event.key != pygame.K_RETURN:
         procesar_tecla_input(input_palabra, event, cadena_menos_ultimo_caracter)
@@ -207,6 +221,8 @@ def verificar_tecla_presionada(event, input_palabra, estado_juego, estado, tiemp
 
 
 def actualizar_estado_base(intento: str, palabra_secreta: str, estado_juego : dict, input_palabra:dict):
+    """Actualiza el estado base del juego con el intento realizado."""
+
     estado_juego["ultimo_intento_palabra"] = intento
     estado_juego["intentos_realizados"] += 1
     if estado_juego["intentos_realizados"] >= estado_juego["max_filas_resultado"]:
@@ -223,6 +239,8 @@ def actualizar_estado_base(intento: str, palabra_secreta: str, estado_juego : di
 
 
 def actualizar_estado_ganador(estado_juego : dict, estado : dict):
+    """Actualiza el estado del juego cuando el jugador gana una ronda."""
+
     estado_juego["ronda_actual"] += 1
     if estado_juego["ronda_actual"] > 3:
         estado_juego["nivel_actual"] += 1
@@ -231,12 +249,17 @@ def actualizar_estado_ganador(estado_juego : dict, estado : dict):
     estado["puntaje"] += 50
     if estado_juego["nivel_actual"] < 4:
         avanzar_a_siguiente_palabra(estado_juego)
-        
+
+
 def actualizar_estado_perdedor(estado_juego : dict):
+    """Actualiza el estado del juego cuando el jugador pierde una ronda."""
+
     estado_juego["vidas_restantes"] -= 1
             
 
+
 def verificar_fin_partida(estado_juego : dict, estado : dict, tiempo_total_str : str) -> str:
+    """Verifica si la partida ha terminado y actualiza el estado en consecuencia."""
     
     if estado_juego["vidas_restantes"] == 0:
         estado["gano_partida"] = False
@@ -262,6 +285,8 @@ def verificar_fin_partida(estado_juego : dict, estado : dict, tiempo_total_str :
 
 
 def dibujar_mensaje_comodin(ventana: pygame.Surface, estado_juego: dict, fuente_base: pygame.font.Font) -> None:
+    """Dibuja el mensaje del comodín en la pantalla si está activo."""
+
     mensaje = estado_juego["mensaje_comodin"]
     if mensaje != "":
         ahora = pygame.time.get_ticks()
@@ -277,6 +302,8 @@ def dibujar_mensaje_comodin(ventana: pygame.Surface, estado_juego: dict, fuente_
 
 
 def actualizar_estado_error_longitud(estado_juego : dict, palabra_secreta : str):
+    """Actualiza el estado del juego cuando la longitud del intento no coincide con la palabra secreta."""
+
     mensaje_error = "La palabra debe tener " + str(len(palabra_secreta)) + " letras."
     estado_juego["mensaje_error"] = mensaje_error
     estado_juego["duracion_mensaje_miliseg"] = pygame.time.get_ticks()
