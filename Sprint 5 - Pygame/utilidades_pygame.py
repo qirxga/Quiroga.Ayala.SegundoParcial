@@ -178,3 +178,36 @@ def get_boton_volver_texto(ventana : pygame.Surface, fuente : pygame.font.Font, 
     boton_volver = crear_boton(ventana, tamaño_boton_volver, posicion_boton_volver, texto="Volver al menu", fuente=fuente, centrado=True)
 
     return boton_volver
+
+
+def get_boton_comodin(ventana: pygame.Surface, fuente: pygame.font.Font) -> dict:
+    """Botón pequeño para abrir el modal de comodines."""
+    tamaño = (180, 45)
+    posicion = (ventana.get_width() - 120, 60)
+
+    boton = crear_boton(ventana, tamaño, posicion, fuente=fuente, texto="Comodines", centrado=True)
+    return boton
+
+
+def dibujar_modal_comodin(ventana: pygame.Surface, estado_juego: dict, fuente: pygame.font.Font):
+    """Dibuja un modal semi-transparente con las opciones de comodines y los botones almacenados en estado_juego."""
+    ancho = 800
+    alto = 400
+    centro_x = ventana.get_width() // 2
+    centro_y = ventana.get_height() // 2
+    posicion_y = centro_y - 120
+
+    modal = pygame.Surface((ancho, alto), pygame.SRCALPHA)
+    modal.fill((30, 30, 30, 200))  
+    rect_modal = modal.get_rect(center=(centro_x, centro_y))
+
+    ventana.blit(modal, rect_modal)
+
+    
+    dibujar_texto(ventana, "Comodines disponibles", centro_x,  posicion_y, fuente, "white")
+
+    
+    botones = estado_juego["botones_comodin"]
+    
+    for btn in botones:
+        dibujar_boton(btn)

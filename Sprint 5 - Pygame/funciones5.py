@@ -3,217 +3,194 @@ from archivos_json5 import *
 from utlidadades5 import *
 from archivos_csv5 import *
 from time import *
+from botones import *
 
 
-#region login
-def iniciar_sesion(data_usuarios : list) -> dict:
-    """Inicia sesión de usuario. Devuelve el nombre de usuario si es exitoso, 'ERROR' en caso contrario."""
-
-    nombre_ingresado, clave_ingresada = solicitar_datos_login() #Datos ingresados por el usuario validados
-    indice = buscar_usuario(nombre_ingresado, data_usuarios) #busca el usuario por su nombre en la lista de nombres
-    contrasenia_usuario = data_usuarios[indice]["contrasena"]
-    usuario =  validar_datos_usuario(indice,  data_usuarios, contrasenia_usuario, nombre_ingresado, clave_ingresada)#inicia el diccionario de usuario
-    
-    return usuario #retorna diccionario de usuario
-
-#endregion
 
 #region comodines
-def mostrar_menu_comodin() -> None:
-    """Muestra el menú de comodines disponible."""
-    mensaje = "=== COMODINES DISPONIBLES === \n1 - Revelar una letra \n2 - Revelar categoría \n3 - Recuperar vidas \n=============================="
 
-    print(mensaje)
+def abrir_modal_comodin(estado_juego: dict, ventana: pygame.Surface):
+    """Prepara el estado para abrir el modal con botones (se llama cuando se pulsa 'Comodines')."""
+    estado_juego["comodin_abierto"] = True
+    # Generar botones y guardarlos en estado_juego para chequeos posteriores
+    ancho = 600
+    alto = 320
+    centro_x = ventana.get_width() // 2
+    centro_y = ventana.get_height() // 2
+
+    # crear una fuente para los botones del modal (consistente)
+    fuente_btn = pygame.font.SysFont("arial", 22)
+
+    # crear botones centrados horizontalmente
+    btn1 = crear_boton(ventana, (180, 50), (centro_x, centro_y - 20), fuente=fuente_btn, texto="1 - Revelar letra", centrado=True)
+    btn2 = crear_boton(ventana, (220, 50), (centro_x, centro_y + 40), fuente=fuente_btn, texto="2 - Revelar categoría", centrado=True)
+    btn3 = crear_boton(ventana, (160, 50), (centro_x, centro_y + 100), fuente=fuente_btn, texto="3 - Recuperar vidas", centrado=True)
+
+    estado_juego["botones_comodin"] = [btn1, btn2, btn3]
 
 
-def pedir_opcion_comodin() -> int:
-    """Solicita al jugador que elija un comodín."""
-    opcion = input("Elige una opción (1-3): ")
-    resultado = 0
+def cerrar_modal_comodin(estado_juego: dict):
+    estado_juego["comodin_abierto"] = False
+    estado_juego["botones_comodin"] = []
 
-    if comparar_cadenas(opcion, "1"):
-        resultado = 1
-    elif comparar_cadenas(opcion, "2"):
-        resultado = 2
-    elif comparar_cadenas(opcion, "3"):
-        resultado = 3
+
+def revelar_letra_pygame(estado_juego: dict) -> str:
+    """Revela una letra no descubierta y devuelve un mensaje listo para mostrar en pantalla."""
+    palabra_secreta = estado_juego["palabra_secreta"]
+    intento_actual = estado_juego["ultimo_intento_palabra"]
+    respuesta_final = ""
+
+    letras_faltantes = get_array_letras_faltantes(intento_actual, palabra_secreta)
+
+    
+    if len(letras_faltantes) == 0:
+        respuesta_final = "Ya descubriste todas las letras posibles."
     else:
-        print("Opción inválida.")
+        indice = randint(0, len(letras_faltantes) - 1)
+        posicion = letras_faltantes[indice]
+        letra = palabra_secreta[posicion]
+        respuesta_final = f"Pista: La letra en la posición {posicion + 1} es '{letra}'."
 
-    return resultado
+    return respuesta_final
 
 
-def revelar_letra(palabra_secreta: str) -> None:
-    """Revela una letra aleatoria que el jugador aún no haya acertado."""
+
+def get_array_letras_faltantes(intento_actual: str, palabra_secreta: str) -> list:
+    """Devuelve un array con los índices de las letras que faltan descubrir."""
     letras_faltantes = []
-    intento_actual = get_ultimo_intento()
 
-    if intento_actual == "":
-        print(palabra_secreta)
-        intento_actual = input("Todavia no ingresaste ninguna palabra, ingresa una para poder usar el comodin: ")
-        intento_actual = validar_largo_palabra(intento_actual, tope=len(palabra_secreta),cantidad_exacta=True, solo_letras=True)
-
-
-    i = 0
-    while i < len(palabra_secreta):
+    for i in range(len(palabra_secreta)):
         if i < len(intento_actual):
             if palabra_secreta[i] != intento_actual[i]:
                 letras_faltantes.append(i)
         else:
             letras_faltantes.append(i)
-        i += 1
 
-    if len(letras_faltantes) > 0:
-        indice = randint(0, len(letras_faltantes) - 1)
-        posicion = letras_faltantes[indice]
-        resultado = ("Pista: La letra en la posición", posicion + 1, "es", palabra_secreta[posicion])
-    else:
-        resultado = ("Ya descubriste todas las letras posibles.")
-
-    print(resultado)
+    return letras_faltantes
 
 
-def revelar_categoria( diccionario: dict) -> None:
-    """Indica a qué categoría pertenece la palabra usando un diccionario cargado desde CSV."""
-    categoria_encontrada = diccionario["categoria"]
-
-    print("Pista: La palabra pertenece a la categoría:", categoria_encontrada)
-
-
-def recuperar_vidas() -> int:
-    """Restaura todas las vidas a su valor máximo."""
-    print("¡Tus vidas han sido restauradas!")
-    return 3
-
-
-##Va en jugar nivel##
-def activar_comodin(vidas: int, indice : int, palabra_secreta : str, lista_palabras : list, usuario : dict) -> int:
-    """Activa el sistema de comodines y devuelve las vidas actualizadas."""
-    mostrar_menu_comodin()
-    opcion = pedir_opcion_comodin()
+def revelar_categoria_pygame(estado_juego: dict) -> str:
+    """Devuelve la categoria de la palabra actual."""
+    palabras = estado_juego["palabras"]
+    indice = estado_juego["indice_palabra"]
+    diccionario_palabra_oculta = palabras[indice]
+    categoria = diccionario_palabra_oculta["categoria"]
     
-    diccionario_palabra = lista_palabras[indice]
+    respuesta_final = f"Pista: La palabra pertenece a la categoría: {categoria}"
 
-    if opcion == 1 and verificar_comodin("comodin_letra", usuario):
-        revelar_letra(palabra_secreta) 
-        registrar_uso_comodin(usuario, "comodin_letra")
-    elif opcion == 2 and verificar_comodin("comodin_categoria", usuario):
-        revelar_categoria(diccionario_palabra) #Listo
-        registrar_uso_comodin(usuario, "comodin_categoria")
-    elif opcion == 3 and verificar_comodin("comodin_vidas", usuario):
-        vidas = recuperar_vidas()#Listo
-        registrar_uso_comodin(usuario, "comodin_vidas")
-    else:
-        print("El comodin seleccionado ya fue utilizado.")
-    return vidas
+    return respuesta_final
+
+def recuperar_vidas_pygame(estado_juego: dict) -> int:
+    """Restaura las vidas al máximo definido (vidas_max)."""
+    vidas_recuperadas = 3
+    estado_juego["vidas_restantes"] += vidas_recuperadas
+
+
+def obtener_modal_rect(ventana: pygame.Surface) -> pygame.Rect:
+    """Calcula el rect del modal si no está proporcionado."""
+
+    centro_x = ventana.get_width() // 2
+    centro_y = ventana.get_height() // 2
+    modal_rect = pygame.Rect(centro_x - 300, centro_y - 160, 600, 320)
     
+    return modal_rect
+
+
+def buscar_boton_clickeado(botones: list, posicion: tuple) -> int:
+    """Busca si se clickeó algún botón y devuelve su número, devuelve 0 si no se clickeo ninguno."""
+    opcion_encontrada = 0
+    i = 0
+    while i < len(botones):
+        boton = botones[i]
+        rect_boton = boton["rectangulo"]
+        if rect_boton and rect_boton.collidepoint(posicion):
+            opcion_encontrada = i + 1
+            i = len(botones)
+        else:
+            i += 1
+
+    return opcion_encontrada
+
+
+def manejar_click_modal_comodin(posicion: tuple, estado: dict, estado_juego: dict, modal_rect: pygame.Rect):
+    """Maneja el click dentro o fuera del modal."""
+    botones = estado_juego["botones_comodin"]
+    
+    if not modal_rect.collidepoint(posicion):
+        cerrar_modal_comodin(estado_juego)
+    else:
+        opcion_encontrada = buscar_boton_clickeado(botones, posicion)
+        if opcion_encontrada:
+            manejar_seleccion_comodin(opcion_encontrada, estado, estado_juego)
+
+
+def manejar_seleccion_comodin(opcion: int, estado: dict, estado_juego: dict):
+    """Aplica la acción del comodín seleccionado, maneja disponibilidad y guarda el uso en archivo.
+    Además actualiza el usuario en memoria para mantener consistencia."""
+    usuario = estado["usuario"]
+    tiempo_actual = pygame.time.get_ticks()
+
+    mensaje = ejecutar_opciones_comodin(usuario, estado_juego, opcion)
+
+
+    usuarios = get_datos_usuarios()
+    if usuario:
+        for user in usuarios:
+            if user["nombre"] == usuario["nombre"]:
+                estado["usuario"] = user 
+                break #probar si es relevante
+
+    
+    estado_juego["mensaje_comodin"] = mensaje
+    estado_juego["duracion_comodin_miliseg"] = tiempo_actual + 2000
+    
+    cerrar_modal_comodin(estado_juego)
+
+
+def ejecutar_opciones_comodin(usuario : dict, estado_juego : dict, opcion : int) -> str:
+    if opcion == 1:
+        if verificar_comodin("comodin_letra", usuario):
+            mensaje = revelar_letra_pygame(estado_juego)
+            registrar_uso_comodin(usuario, "comodin_letra")
+        else:
+            mensaje = "Comodín 'revelar letra' ya usado."
+    elif opcion == 2:
+        if verificar_comodin("comodin_categoria", usuario):
+            mensaje = revelar_categoria_pygame(estado_juego)
+            registrar_uso_comodin(usuario, "comodin_categoria")
+        else:
+            mensaje = "Comodín 'revelar categoría' ya usado."
+    elif opcion == 3:
+        if verificar_comodin("comodin_vidas", usuario):
+            recuperar_vidas_pygame(estado_juego)
+            registrar_uso_comodin(usuario, "comodin_vidas")
+            mensaje = "Vidas restauradas."
+        else:
+            mensaje = "Comodín 'recuperar vidas' ya usado."
+    else:
+        mensaje = "Opción inválida."
+    return mensaje
+
+
+
+def procesar_click_modal_comodin(posicion: tuple, estado: dict, estado_juego: dict, ventana: pygame.Surface, modal_rect: pygame.Rect | None):
+    """Procesa el click del ratón en el modal."""
+    modal_rect = obtener_modal_rect(ventana)
+    manejar_click_modal_comodin(posicion, estado, estado_juego, modal_rect)
+
+
+def manejar_eventos_modal_comodin(event: pygame.event, estado: dict, estado_juego: dict, ventana: pygame.Surface, modal_rect: pygame.Rect | None = None):
+    """Maneja clicks dentro del modal de comodines."""
+    if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+        cerrar_modal_comodin(estado_juego)
+    if event.type == pygame.MOUSEBUTTONDOWN:
+        botones = estado_juego.get("botones_comodin", [])
+        if botones != []:
+            posicion = event.pos
+            procesar_click_modal_comodin(posicion, estado, estado_juego, ventana, modal_rect)
+
+
 #endregion
 
 
 
-#region game
-def seleccionar_palabra(lista_palabras : list, indice : int ) -> str:
-    """Selecciona una categoría y luego una palabra dentro de ella."""
-
-    palabra = lista_palabras[indice]["palabra"] 
-    print(palabra)
-    print(len(palabra))
-
-    return palabra
-
-
-def evaluar_palabra(secreta: str, intento: str) -> str:
-    """Evalúa el intento del jugador comparándolo con la palabra secreta y devuelve una cadena de resultados."""
-    resultado = ""
-    
-    for i in range(len(secreta)):
-        letra_actual = intento[i] 
-        letra_secreta = secreta[i]  
-        presente = ver_si_esta_letra_en_palabra(letra_actual, secreta)
-        resultado += cambiar_letra_por_identificador(letra_actual, letra_secreta, presente)
-
-    return resultado
-
-
-def jugar_ronda(palabra_secreta: str, indice: int, vidas : int, lista_palabras : list, usuario : dict) -> bool | int:
-    """Juega una ronda del juego, solicitando al jugador que ingrese una palabra y evaluándola."""
-    largo_palabra = len(palabra_secreta)
-    ingreso_usuario = input("Ingresa una palabra: ")
-    resultado_ronda = None
-    
-
-    if ingreso_usuario == "comodin":
-        resultado_ronda = activar_comodin(vidas, indice, palabra_secreta, lista_palabras, usuario)   
-    else:
-        intento = validar_largo_palabra(ingreso_usuario, tope=largo_palabra, cantidad_exacta=True, solo_letras=True).lower()
-        resultado = evaluar_palabra(palabra_secreta, intento)
-        print(resultado)
-        resultado_ronda = False
-        if comparar_cadenas(intento, palabra_secreta):
-            resultado_ronda = True
-        else:
-            guardar_ultimo_intento(intento)
-
-    return resultado_ronda
-
-
-
-def mostrar_resultado(finalizo: bool, puntaje: int) -> None: 
-    """Muestra mensaje final según si el jugador ganó o perdió."""
-    if finalizo:
-        print("Felicitaciones, completaste el juego. Puntaje final:", puntaje)
-    else:
-        print("Juego terminado. Puntaje final:", puntaje)
-
-
-
-def jugar_nivel(nivel: int, primera_palabra : str, lista_palabras : list, indice : int, usuario : dict) -> bool: 
-    """Juega un nivel completo del juego, manejando rondas y resultado_ronda."""
-    vidas = 3
-    reiniciar = 0
-    completado = False
-    ronda = 0
-    tiempo_al_iniciar = time()
-
-    while ronda < 3:
-        print("Nivel:", nivel, " | Ronda:", ronda + 1, " | Vidas:", vidas)
-        resultado_ronda = jugar_ronda(primera_palabra, indice, vidas, lista_palabras, usuario )
-        
-        if type(resultado_ronda) == bool:
-            if resultado_ronda:
-                ronda += 1
-                if ronda < 3:
-                    indice += 1
-                    primera_palabra = seleccionar_palabra(lista_palabras, indice)
-            else:
-                vidas -= 1
-                if vidas == 0:
-                    reiniciar += 1
-                    vidas = 3
-                    ronda = 0
-        else:
-            vidas = resultado_ronda
-            
-
-        if reiniciar == 3:
-            ronda = 3
-
-    if reiniciar < 3:
-        completado = True
-        indice += 2
-    
-    tiempo_final = time()
-    tiempo_partida = tiempo_final - tiempo_al_iniciar
-
-    conjunto_nivel = (completado, tiempo_partida)
-
-    return conjunto_nivel
-
-
-
-
-
-
-
-
-#endregion

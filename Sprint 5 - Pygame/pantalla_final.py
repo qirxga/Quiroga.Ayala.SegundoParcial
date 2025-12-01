@@ -13,16 +13,25 @@ def dibujar_pantalla_final(ventana : pygame.surface, ancho_ventana : int, alto_v
     posicion_puntaje_y = centro_y - 50
     posicion_mensaje_final_y = centro_y - 100
 
-    if gano:
-        mensaje_final = "¡Felicidades! ¡Has ganado la partida!"
-        color_mensaje = "green"
-    else:
-        mensaje_final = "Lo siento, has perdido la partida."
-        color_mensaje = "red"
+    mensaje_final, color_mensaje = determinar_mensaje_final_y_color(gano)
 
     dibujar_texto(ventana, mensaje_final, centro_x, posicion_mensaje_final_y, fuente_base, color_mensaje)
     dibujar_texto(ventana, mensaje_puntaje, centro_x, posicion_puntaje_y, fuente_chica, "black")
     dibujar_boton(boton_volver_texto)
+
+
+def determinar_mensaje_final_y_color(gano: bool) -> tuple:
+    tupla_resultado = ()
+    if gano:
+        mensaje_final = "¡Felicidades! ¡Has ganado la partida!"
+        color_mensaje = "green"
+        tupla_resultado = (mensaje_final, color_mensaje)
+    else:
+        mensaje_final = "Lo siento, has perdido la partida."
+        color_mensaje = "red"
+        tupla_resultado = (mensaje_final, color_mensaje)
+    
+    return tupla_resultado
 
 
 def manejar_eventos_pantalla_final(event : pygame.event, estado : dict, ventana: pygame.Surface, fuente_base: pygame.font.Font, path, tiempo_total_str) -> None:

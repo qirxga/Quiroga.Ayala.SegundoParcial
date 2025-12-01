@@ -2,6 +2,7 @@ import pygame
 from utilidades_pygame import *
 from utlidadades5 import *
 from archivos_json5 import *
+from funciones5 import *
 
 def componente_elemento_overlay(ventana : pygame.surface, posicion_x : int, posicion_y :int , fuente_base , titulo_elemento: str, valor : int) :
     ""
@@ -43,71 +44,21 @@ def manejar_eventos_juego(event : pygame.event, estado : dict, estado_juego : di
     boton_volver = get_boton_volver_flecha(ventana)
     tiempo_total_str = ""
 
-    if event.type == pygame.MOUSEBUTTONDOWN:
-        if input_palabra["rect"].collidepoint(event.pos):
-            input_palabra["activo"] = True
-        else:
-            input_palabra["activo"] = False
+    boton_comodin = get_boton_comodin(ventana, None)
 
-        if boton_volver["rectangulo"].collidepoint(event.pos):
-            estado["pantalla"] = "menu"
+    if estado_juego["comodin_abierto"]:
+        manejar_eventos_modal_comodin(event, estado, estado_juego, ventana)
 
-    if event.type == pygame.KEYDOWN:
+    else:
 
-        if event.key != pygame.K_RETURN:
-            procesar_tecla_input(input_palabra, event, cadena_menos_ultimo_caracter)
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            verificar_collide_points(event.pos, input_palabra, estado, boton_volver, boton_comodin, ventana, estado_juego)
 
-        if input_palabra["activo"] and event.key == pygame.K_RETURN:
-            intento = input_palabra["texto"]
+        if event.type == pygame.KEYDOWN:
 
-            if len(intento) == len(palabra_secreta):
-                estado_juego["intentos_realizados"] += 1
-                if estado_juego["intentos_realizados"] >= estado_juego["max_filas_resultado"]:
-                    resetear_tablero(estado_juego)
-                colores = evaluar_palabra_colores(intento, palabra_secreta)
-                diccionario_resultado = {
-                    "palabra": intento,
-                    "colores": colores
-                    }
-                
-                estado_juego["resultados"].append(diccionario_resultado)
-                input_palabra["texto"] = ""
+            tiempo_total_str = verificar_tecla_presionada(event, input_palabra, estado_juego, estado, tiempo_total_str)
+        
 
-                if intento.lower() == palabra_secreta:
-                    estado_juego["ronda_actual"] += 1
-                    if estado_juego["ronda_actual"] > 3:
-                        estado_juego["nivel_actual"] += 1
-                        estado_juego["ronda_actual"] = 1
-
-                    estado["puntaje"] += 50
-                    if estado_juego["nivel_actual"] < 4:
-                        avanzar_a_siguiente_palabra(estado_juego)
-                else:
-                    estado_juego["vidas_restantes"] -= 1
-            
-                if estado_juego["vidas_restantes"] == 0:
-                    estado["gano_partida"] = False
-                    estado["pantalla"] = "pantalla_final"
-                    tiempo_fin = pygame.time.get_ticks() // 1000
-                    duracion = tiempo_fin - estado_juego["tiempo_inicio_partida"]
-
-                    tiempo_total_str = formatear_tiempo_a_str(duracion)
-                    estado_juego["tiempos_partidas"].append(tiempo_total_str)
-
-                elif estado_juego["nivel_actual"] > 3:
-                    estado["gano_partida"] = True
-                    estado["pantalla"] = "pantalla_final"
-                    tiempo_fin = pygame.time.get_ticks() // 1000
-                    duracion = tiempo_fin - estado_juego["tiempo_inicio_partida"]
-
-                    tiempo_total_str = formatear_tiempo_a_str(duracion)
-                    estado_juego["tiempos_partidas"].append(tiempo_total_str)
-
-            else:
-                mensaje_error = "La palabra debe tener " + str(len(palabra_secreta)) + " letras."
-                estado_juego["mensaje_error"] = mensaje_error
-                estado_juego["duracion_mensaje_miliseg"] = pygame.time.get_ticks()
-    
     return tiempo_total_str
 
 
@@ -155,40 +106,6 @@ def cambiar_letra_por_identificador_cuadrado(ventana : pygame.surface, letra_act
     return cuadrado
 
 
-def evaluar_palabra_pygame(ventana : pygame.surface, palabra : str, palabra_secreta : str, posicion_y : int) -> list:
-    lista_cuadrados = []
-    posicion_x_inicial = 700
-    desplazamiento_x = 65
-
-    for i in range(len(palabra)):
-        letra_actual = palabra[i]
-        letra_secreta = palabra_secreta[i]
-        presente = ver_si_esta_letra_en_palabra(letra_actual, palabra_secreta)
-
-        cuadrado = cambiar_letra_por_identificador_cuadrado(ventana, letra_actual, letra_secreta, presente, posicion_x_inicial, posicion_y)
-        lista_cuadrados.append(cuadrado)
-
-        posicion_x_inicial += desplazamiento_x
-
-    return lista_cuadrados
-
-
-def dibujar_resultado(ventana : pygame.surface, palabra : str, palabra_secreta : str, fuente, posicion_y : int) -> None:
-    posicion_texto_x = 500
-    posicion_flecha_X = 625
-    texto_flecha_2 = "→"
-    intento_usuario_mayusculas = palabra.upper()
-
-    dibujar_texto(ventana, intento_usuario_mayusculas, posicion_texto_x, posicion_y, fuente, "black")
-
-    dibujar_texto(ventana, texto_flecha_2, posicion_flecha_X, posicion_y, fuente, "black")
-    
-    lista_cuadrados = evaluar_palabra_pygame(ventana, palabra, palabra_secreta, posicion_y)
-
-    for cuadrado in lista_cuadrados:
-        dibujar_identificador_letra(cuadrado)
-
-
 def dibujar_pantalla_juego(ventana : pygame.Surface, estado : dict, fuente_base : pygame.font.Font, fuente_bold : pygame.font.Font, estado_juego : dict = None) -> None:
     ventana.fill("white")
     ancho_ventana = ventana.get_width()
@@ -196,14 +113,38 @@ def dibujar_pantalla_juego(ventana : pygame.Surface, estado : dict, fuente_base 
     resultados = estado_juego["resultados"]
     boton_volver = get_boton_volver_flecha(ventana)
 
-    posicion_inicial_y = 250
+    boton_comodin = get_boton_comodin(ventana, fuente_base)
+    posicion_y_mensaje_error = 850
+
+    dibujar_resultados_palabras(ventana, resultados, fuente_bold)
+
+    dibujar_input(ventana, input_palabra, True)
+
+    crear_mensaje_error(ventana, estado_juego, ancho_ventana // 2, posicion_y_mensaje_error, fuente_base)
+
+    crear_componentes_overlay(ventana, ancho_ventana, fuente_base, estado, estado_juego)
+    
+    dibujar_boton(boton_volver)
+    dibujar_boton(boton_comodin)
+    if estado_juego["comodin_abierto"]:
+        dibujar_modal_comodin(ventana, estado_juego, fuente_base)
+
+
+    dibujar_mensaje_comodin(ventana, estado_juego, fuente_base)
+
+
+
+
+
+def dibujar_resultados_palabras(ventana:pygame.Surface, resultados : list,  fuente_bold : pygame.font.Font) -> None:
+
     espacio_entre_resultados_y = 60
     posicion_texto_x = 500
     posicion_flecha_X = 625
     desplazamiento_en_x_entre_cuadrados = 65
     posicion_inicial_cuadrados_x = 700
-    posicion_y_mensaje_error = 850
-
+    posicion_inicial_y = 250
+    
     for i in range(len(resultados)):
 
         intento = resultados[i]
@@ -222,10 +163,121 @@ def dibujar_pantalla_juego(ventana : pygame.Surface, estado : dict, fuente_base 
             dibujar_identificador_letra(cuadrado)
             cuadrado_x += desplazamiento_en_x_entre_cuadrados
 
-    dibujar_input(ventana, input_palabra, True)
 
-    crear_mensaje_error(ventana, estado_juego, ancho_ventana // 2, posicion_y_mensaje_error, fuente_base)
 
-    crear_componentes_overlay(ventana, ancho_ventana, fuente_base, estado, estado_juego)
+def verificar_collide_points(event_pos, input_palabra, estado, boton_volver, boton_comodin, ventana, estado_juego):
     
-    dibujar_boton(boton_volver)
+    if input_palabra["rect"].collidepoint(event_pos):
+        input_palabra["activo"] = True
+    else:
+        input_palabra["activo"] = False
+
+    if boton_volver["rectangulo"].collidepoint(event_pos):
+        estado["pantalla"] = "menu"
+
+    if boton_comodin["rectangulo"].collidepoint(event_pos):
+        abrir_modal_comodin(estado_juego, ventana)
+
+
+
+def verificar_tecla_presionada(event, input_palabra, estado_juego, estado, tiempo_total_str):
+
+    if event.key != pygame.K_RETURN:
+        procesar_tecla_input(input_palabra, event, cadena_menos_ultimo_caracter)
+
+    if input_palabra["activo"] and event.key == pygame.K_RETURN:
+        intento = input_palabra["texto"]
+
+        if len(intento) == len(estado_juego["palabra_secreta"]):
+            actualizar_estado_base(intento, estado_juego["palabra_secreta"], estado_juego, input_palabra)
+                    
+            if intento.lower() == estado_juego["palabra_secreta"]:
+                actualizar_estado_ganador(estado_juego, estado)
+            else:
+                actualizar_estado_perdedor(estado_juego)
+
+
+            tiempo_total_str = verificar_fin_partida(estado_juego, estado, tiempo_total_str)
+
+        else:
+            actualizar_estado_error_longitud(estado_juego, estado_juego["palabra_secreta"])
+        
+        return tiempo_total_str
+
+
+
+def actualizar_estado_base(intento: str, palabra_secreta: str, estado_juego : dict, input_palabra:dict):
+    estado_juego["ultimo_intento_palabra"] = intento
+    estado_juego["intentos_realizados"] += 1
+    if estado_juego["intentos_realizados"] >= estado_juego["max_filas_resultado"]:
+        resetear_tablero(estado_juego)
+    colores = evaluar_palabra_colores(intento, palabra_secreta)
+    diccionario_resultado = {
+        "palabra": intento,
+        "colores": colores
+    }
+                    
+    estado_juego["resultados"].append(diccionario_resultado)
+    input_palabra["texto"] = ""
+
+
+
+def actualizar_estado_ganador(estado_juego : dict, estado : dict):
+    estado_juego["ronda_actual"] += 1
+    if estado_juego["ronda_actual"] > 3:
+        estado_juego["nivel_actual"] += 1
+        estado_juego["ronda_actual"] = 1
+
+    estado["puntaje"] += 50
+    if estado_juego["nivel_actual"] < 4:
+        avanzar_a_siguiente_palabra(estado_juego)
+        
+def actualizar_estado_perdedor(estado_juego : dict):
+    estado_juego["vidas_restantes"] -= 1
+            
+
+def verificar_fin_partida(estado_juego : dict, estado : dict, tiempo_total_str : str) -> str:
+    
+    if estado_juego["vidas_restantes"] == 0:
+        estado["gano_partida"] = False
+        estado["pantalla"] = "pantalla_final"
+        tiempo_fin = pygame.time.get_ticks() // 10000
+        duracion = tiempo_fin - estado_juego["tiempo_inicio_partida"]
+
+        tiempo_total_str = formatear_tiempo_a_str(duracion)
+        estado_juego["tiempos_partidas"].append(tiempo_total_str)
+
+    elif estado_juego["nivel_actual"] > 3:
+        estado["gano_partida"] = True
+        estado["pantalla"] = "pantalla_final"
+        tiempo_fin = pygame.time.get_ticks() // 10000
+        duracion = tiempo_fin - estado_juego["tiempo_inicio_partida"]
+
+        tiempo_total_str = formatear_tiempo_a_str(duracion)
+        estado_juego["tiempos_partidas"].append(tiempo_total_str)
+    
+    return tiempo_total_str
+    
+
+
+
+def dibujar_mensaje_comodin(ventana: pygame.Surface, estado_juego: dict, fuente_base: pygame.font.Font) -> None:
+    mensaje = estado_juego["mensaje_comodin"]
+    if mensaje != "":
+        ahora = pygame.time.get_ticks()
+        inicio = estado_juego["duracion_comodin_miliseg"]
+        if ahora - inicio < 2000:  # 2 segundos visible
+            ancho_ventana = ventana.get_width()
+            x_centro = ancho_ventana // 2
+            y_mensaje = 150
+            dibujar_texto(ventana, mensaje, x_centro, y_mensaje, fuente_base, "darkgreen")
+        else:
+            estado_juego["mensaje_comodin"] = ""
+            estado_juego["duracion_comodin_miliseg"] = 0
+
+
+def actualizar_estado_error_longitud(estado_juego : dict, palabra_secreta : str):
+    mensaje_error = "La palabra debe tener " + str(len(palabra_secreta)) + " letras."
+    estado_juego["mensaje_error"] = mensaje_error
+    estado_juego["duracion_mensaje_miliseg"] = pygame.time.get_ticks()
+

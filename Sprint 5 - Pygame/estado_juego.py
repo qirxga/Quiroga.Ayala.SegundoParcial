@@ -11,26 +11,29 @@ def get_estado_juego(ventana : pygame.surface, ancho : int, fuente_base, path) -
     palabras = seleccionar_palabras_nivel(path)
     indice_palabra = 0
     palabra_secreta = palabras[indice_palabra]["palabra"]
-    #longitud_palabra = len(palabra_secreta)
 
     estado = {
     "pantalla": "login",
     "usuario": None,
     "puntaje": 0,
     "gano_partida": None,
+
     "estado_login":{
         "datos_usuarios": get_datos_usuarios(),
         "elementos_login": crear_elementos_login(ventana, ancho, fuente_base),
         "mensaje_error": "",
         "duracion_mensaje_miliseg": 0,
     },
+
     "estado_menu":{
         "elementos_menu": crear_elementos_menu(ventana, ancho, fuente_base),
     },
+
     "estado_juego": {
         "elementos_juego": crear_elementos_juego(ancho // 2, fuente_base),
         "nivel_actual": 1,
         "ronda_actual": 1,
+        "vidas_maximas" : 9,
         "vidas_restantes": 9,
         "palabras": palabras,
         "indice_palabra": indice_palabra,
@@ -43,7 +46,12 @@ def get_estado_juego(ventana : pygame.surface, ancho : int, fuente_base, path) -
         "mensaje_error": "",
         "duracion_mensaje_miliseg": 0,
         "tiempo_inicio_partida": 0.0,
-        "tiempos_partidas": []
+        "tiempos_partidas": [],
+        "comodin_abierto": False,
+        "botones_comodin": [],
+        "mensaje_comodin": "",
+        "duracion_comodin_miliseg": 0,
+        "ultimo_intento_palabra": ""
     }
     }
     return estado

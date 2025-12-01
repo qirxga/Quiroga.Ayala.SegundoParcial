@@ -13,6 +13,9 @@ def crear_boton(ventana : pygame.surface, dimensiones : tuple, posiciones : tupl
         imagen_escalada = pygame.transform.scale(imagen_boton, dimensiones)
         boton["superficie"] = imagen_escalada
     else:
+        if fuente == None:
+            fuente = pygame.font.SysFont("arial", 24)
+            
         superficie_texto = fuente.render(texto, True, color_fuente)
 
         texto_ancho = superficie_texto.get_width()

@@ -33,7 +33,7 @@ def crear_elementos_login(ventana, ancho, fuente_base : pygame.font.Font):
 
 def manejar_eventos_login(event : pygame.event, estado : dict, estado_login : dict):
 
-    #usuario = None
+
     elementos_login = estado_login["elementos_login"]
 
     inputs = elementos_login["inputs"]
@@ -50,6 +50,7 @@ def manejar_eventos_login(event : pygame.event, estado : dict, estado_login : di
             else:
                 input_caja["activo"] = False
         if not alguno_activo:
+
             for caja in inputs:
                 caja["activo"] = False
 
@@ -57,20 +58,28 @@ def manejar_eventos_login(event : pygame.event, estado : dict, estado_login : di
 
             nombre = inputs[0]["texto"]
             password = inputs[1]["texto"]
-            usuario = validar_datos_login(nombre, password, estado_login["datos_usuarios"])
-
-            if usuario == {}: 
-                estado_login["mensaje_error"] = "Usuario o contraseña incorrectos."
-                estado_login["duracion_mensaje_miliseg"] = pygame.time.get_ticks()
-            else: 
-                estado["usuario"] = usuario
-                estado["pantalla"] = "menu"
+            actualizar_estado_y_validar_usuario(nombre, password, estado_login, estado)
 
     if event.type == pygame.KEYDOWN:
         for input_caja in inputs:
             procesar_tecla_input(input_caja, event, cadena_menos_ultimo_caracter)
     
-    #return usuario
+    
+
+
+def actualizar_estado_y_validar_usuario(nombre : str, contrasenia : str, estado_login : dict, estado : dict) -> None:
+    datos_usuarios = estado_login["datos_usuarios"]
+    usuario = validar_datos_login(nombre, contrasenia, datos_usuarios)
+
+    if usuario == {}: 
+        estado_login["mensaje_error"] = "Usuario o contraseña incorrectos."
+        estado_login["duracion_mensaje_miliseg"] = pygame.time.get_ticks()
+    else: 
+        estado["usuario"] = usuario
+        estado["pantalla"] = "menu"
+
+
+
 
 
 

@@ -61,18 +61,13 @@ while running:
             alguno_activo = False
         if estado["pantalla"] == "login":
             manejar_eventos_login(event, estado, estado_login)
-            print(estado["usuario"])
         elif estado["pantalla"] == "menu":
-            print(estado["usuario"])
             manejar_eventos_menu(event, estado, estado_menu)
         elif estado["pantalla"] == "estadisticas":
             manejar_eventos_estadisticas(event, estado, ventana)
         elif estado["pantalla"] == "juego":
             tiempo_total_str = manejar_eventos_juego(event, estado, estado_juego, ventana)
-            print(tiempo_total_str)
         elif estado["pantalla"] == "pantalla_final":
-            print(tiempo_total_str)
-            print(estado["usuario"])
             manejar_eventos_pantalla_final(event, estado, ventana, fuente_base, path_palabras, tiempo_total_str)
 
     
