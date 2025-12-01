@@ -33,6 +33,7 @@ fuente_base = get_fuente_base()
 fuente_base_bold = get_fuente_base_bold()
 fuente_chica = get_fuente_overlay()
 fuente_titulo = get_fuente_titulo()
+
 path_palabras = "palabras.csv"
 path_usuarios = get_path_usuarios()
 
@@ -59,8 +60,7 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
-        if event.type == pygame.MOUSEBUTTONDOWN:
-            alguno_activo = False
+        
         if estado["pantalla"] == "login":
             manejar_eventos_login(event, estado, estado_login)
         elif estado["pantalla"] == "menu":

@@ -110,19 +110,13 @@ def dibujar_pantalla_login(ventana : pygame.surface, estado_login : dict, fuente
     for input in inputs:
         dibujar_input(ventana, input)
 
-    #manejar_tiempo(ventana, estado_login, centro_x, POSICION_MENSAJE_ERROR_Y, fuente)
+    
     crear_mensaje_error(ventana, estado_login, centro_x, POSICION_MENSAJE_ERROR_Y, fuente)
 
     dibujar_boton(boton_iniciar)
 
 
 
-#def manejar_tiempo(ventana : pygame.surface, estado_login : dict, centro_x, posicion_y, fuente):
-#    tiempo_ahora = pygame.time.get_ticks()
-#    if estado_login["mensaje_error"] != "" and tiempo_ahora < estado_login["duracion_mensaje_miliseg"]:
-#        dibujar_texto(ventana, estado_login["mensaje_error"], centro_x, posicion_y, fuente, "red")
-#    elif tiempo_ahora >= estado_login["duracion_mensaje_miliseg"]:
-#        estado_login["mensaje_error"] = ""
 
 
 
