@@ -67,7 +67,7 @@ def dibujar_componentes_rectangulos_estadisticas(estadisticas: dict, ventana : p
         f"Mejor puntaje: {estadisticas["mejor_puntaje"]}", 
         f"Partidas ganadas: {estadisticas["partidas_ganadas"]}", 
         f"Partidas perdidas: {estadisticas["partidas_perdidas"]}", 
-        f"Porcentaje victorias: {estadisticas["porcentaje_victorias"]}%", 
+        f"Porcentaje victorias: {round(estadisticas["porcentaje_victorias"], 2 )}%", 
         f"Mejor tiempo: {estadisticas["mejor_tiempo"]}"
     ]
     
@@ -80,7 +80,7 @@ def dibujar_componentes_rectangulos_estadisticas(estadisticas: dict, ventana : p
 
 
 
-def dibujar_pantalla_estadisticas(ventana : pygame.Surface, estado : dict, fuente_base : pygame.font.Font) -> None:
+def dibujar_pantalla_estadisticas(ventana : pygame.Surface, estado : dict, fuente_base : pygame.font.Font, fuente_titulo : pygame.font.Font) -> None:
     """Dibuja la pantalla de estadísticas del usuario."""
     
     ventana.fill("white")
@@ -92,7 +92,7 @@ def dibujar_pantalla_estadisticas(ventana : pygame.Surface, estado : dict, fuent
     boton_volver = get_boton_volver_flecha(ventana)
 
     dibujar_boton(boton_volver)
-    dibujar_texto(ventana, f"Estadísticas de {nombre}", centro_x, 100, get_fuente_titulo(), "black")
+    dibujar_texto(ventana, f"Estadísticas de {nombre}", centro_x, 100, fuente_titulo, "black")
     dibujar_componentes_rectangulos_estadisticas(estadisticas, ventana, fuente_base, centro_x)
     
 

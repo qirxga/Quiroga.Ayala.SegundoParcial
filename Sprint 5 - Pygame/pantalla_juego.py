@@ -47,9 +47,7 @@ def manejar_eventos_juego(event : pygame.event, estado : dict, estado_juego : di
 
     elementos_juego = estado_juego["elementos_juego"]
     input_palabra = elementos_juego["input_palabra"]
-    palabra_secreta = estado_juego["palabra_secreta"]
     boton_volver = get_boton_volver_flecha(ventana)
-    tiempo_total_str = ""
 
     boton_comodin = get_boton_comodin(ventana, None)
 
@@ -63,10 +61,7 @@ def manejar_eventos_juego(event : pygame.event, estado : dict, estado_juego : di
 
         if event.type == pygame.KEYDOWN:
 
-            tiempo_total_str = verificar_tecla_presionada(event, input_palabra, estado_juego, estado, tiempo_total_str)
-        
-
-    return tiempo_total_str
+            estado["tiempo_total_de_juego_str"] = verificar_tecla_presionada(event, input_palabra, estado_juego, estado, estado["tiempo_total_de_juego_str"])
 
 
 def crear_identificador_letra(color, posicion_x, posicion_y, ventana):

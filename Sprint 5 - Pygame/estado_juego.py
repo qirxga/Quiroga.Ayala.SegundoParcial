@@ -17,9 +17,11 @@ def get_estado_juego(ventana : pygame.surface, ancho : int, fuente_base, path_pa
     "usuario": None,
     "puntaje": 0,
     "gano_partida": None,
+    "tiempo_total_de_juego_str": "",
 
     "estado_login":{
         "datos_usuarios": get_datos_usuarios(path_usuarios),
+        #corregir guardar_diccionario_en_funcion != llamar una funcion en diccionario
         "elementos_login": crear_elementos_login(ventana, ancho, fuente_base),
         "mensaje_error": "",
         "duracion_mensaje_miliseg": 0,
