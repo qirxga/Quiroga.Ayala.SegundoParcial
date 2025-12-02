@@ -16,6 +16,7 @@ from pantalla_final import *
 from musica import *
 from funciones_main import *
 from funciones_main import *
+from colores import *
 #endregion
 
 #region juego
@@ -34,6 +35,7 @@ path_palabras = get_path_palabras()
 path_usuarios = get_path_usuarios()
 
 estado_fuentes = get_estado_fuentes()
+estado_colores = get_estado_colores()
 estado = get_estado_juego(ventana, ANCHO, estado_fuentes["base"], path_palabras, path_usuarios)
 
 estado_login = estado["estado_login"]
@@ -43,12 +45,9 @@ estado_juego = estado["estado_juego"]
 setear_caption("Wordle")
 
 estado_audio = crear_estado_audio()
-cargar_musica(estado_audio)
+#cargar_musica(estado_audio)
 
 running = True
-
-
-
 
 
 tiempo = pygame.time.get_ticks()
@@ -60,7 +59,7 @@ while running:
         manejar_eventos_main(event, ventana, estado, estado_login, estado_menu, estado_juego, estado_fuentes["base"], path_palabras, path_usuarios)
         
     manejar_musica(estado, estado_audio)
-    manejar_dibujar_juego(ventana, estado, estado_login, estado_menu, estado_juego, estado_fuentes["base"], estado_fuentes["base_bold"], estado_fuentes["titulo"], estado_fuentes["chica_bold"], ANCHO, ALTO)
+    manejar_dibujar_juego(ventana, estado, estado_login, estado_menu, estado_juego, estado_fuentes["base"], estado_fuentes["base_bold"], estado_fuentes["titulo"], estado_fuentes["chica_bold"], ANCHO, ALTO, estado_colores)
     
 
     pygame.display.flip()

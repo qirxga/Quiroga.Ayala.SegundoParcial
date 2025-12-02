@@ -1,5 +1,4 @@
 import pygame
-import sys
 
 
 def setear_dimensiones_ventana(ancho : int, alto : int):
@@ -11,11 +10,6 @@ def setear_caption(caption : str):
     """Setea el caption de la ventana de pygame."""
     pygame.display.set_caption(caption)
 
-def get_color_ventana():
-    """Devuelve el color de fondo de la ventana."""
-    COLOR_VENTANA = (205,205,205)
-    
-    return COLOR_VENTANA
 
 def get_fuente(nombre_de_la_fuente : str, tamanio : int, bold : bool = False):
     """Devuelve una fuente personalizada."""
@@ -25,10 +19,10 @@ def get_fuente(nombre_de_la_fuente : str, tamanio : int, bold : bool = False):
 
 def get_estado_fuentes() -> dict:
     """Devuelve un diccionario con las fuentes utilizadas en el juego."""
-    fuente_base = get_fuente("arial", 40)
-    fuente_base_bold = get_fuente("arial", 32, bold=True)
-    fuente_titulo = get_fuente("arial", 54, bold=True)
-    fuente_chica_bold = get_fuente("arial", 25, bold=True)
+    fuente_base = get_fuente("Inter_24pt-Regular.ttf", 50)
+    fuente_base_bold = get_fuente("Inter_24pt-Regular.ttf", 50, bold=True)
+    fuente_titulo = get_fuente("Montserrat-Bold.ttf", 85)
+    fuente_chica_bold = get_fuente("Inter_24pt-Regular.ttf", 40, bold=True)
 
     estado_fuentes = {
         "base": fuente_base,

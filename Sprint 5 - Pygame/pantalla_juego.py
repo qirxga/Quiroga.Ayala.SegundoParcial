@@ -3,6 +3,7 @@ from utilidades_pygame import *
 from utlidadades5 import *
 from archivos_json5 import *
 from funciones5 import *
+from colores import *
 
 def componente_elemento_overlay(ventana : pygame.surface, posicion_x : int, posicion_y :int , fuente_base , titulo_elemento: str, valor : int) :
     """Dibuja un componente del overlay del juego en la pantalla."""
@@ -113,10 +114,12 @@ def cambiar_letra_por_identificador_cuadrado(ventana : pygame.surface, letra_act
     return cuadrado
 
 
-def dibujar_pantalla_juego(ventana : pygame.Surface, estado : dict, fuente_base : pygame.font.Font, fuente_bold : pygame.font.Font, estado_juego : dict = None) -> None:
+def dibujar_pantalla_juego(ventana : pygame.Surface, estado : dict, fuente_base : pygame.font.Font, fuente_bold : pygame.font.Font, estado_juego : dict, estado_colores : dict) -> None:
     """Dibuja la pantalla de juego."""
+    
+    colorear_ventana(ventana, estado_colores)
+    color_texto = estado_colores["texto"]
 
-    ventana.fill("white")
     ancho_ventana = ventana.get_width()
     input_palabra = estado_juego["elementos_juego"]["input_palabra"]
     resultados = estado_juego["resultados"]
