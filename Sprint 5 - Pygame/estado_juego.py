@@ -11,6 +11,8 @@ def get_estado_juego(ventana : pygame.surface, ancho : int, fuente_base, path_pa
     palabras = seleccionar_palabras_nivel(path_palabras)
     indice_palabra = 0
     palabra_secreta = palabras[indice_palabra]["palabra"]
+    
+
 
     estado = {
     "pantalla": "login",

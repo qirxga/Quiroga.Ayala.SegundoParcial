@@ -15,6 +15,7 @@ from pantalla_juego import *
 from pantalla_final import *
 from musica import *
 from funciones_main import *
+from funciones_main import *
 #endregion
 
 #region juego
@@ -47,6 +48,9 @@ cargar_musica(estado_audio)
 running = True
 
 
+
+
+
 tiempo = pygame.time.get_ticks()
 
 while running:
@@ -62,6 +66,7 @@ while running:
     pygame.display.flip()
 
 pygame.quit()
+
 
 #endregion
 

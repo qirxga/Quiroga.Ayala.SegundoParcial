@@ -30,11 +30,11 @@ def get_estado_fuentes() -> dict:
     fuente_titulo = get_fuente("arial", 54, bold=True)
     fuente_chica_bold = get_fuente("arial", 25, bold=True)
 
-    fuentes = {
+    estado_fuentes = {
         "base": fuente_base,
         "base_bold": fuente_base_bold,
         "titulo": fuente_titulo,
-        "chica_bold": fuente_chica_bold,
+        "chica_bold": fuente_chica_bold
     }
 
-    return fuentes
+    return estado_fuentes
