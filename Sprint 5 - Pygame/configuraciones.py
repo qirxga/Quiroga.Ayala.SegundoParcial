@@ -27,7 +27,7 @@ def get_fuente_base_bold():
     """Devuelve la fuente base en negrita para textos."""
     fuente = pygame.font.SysFont("arial", 32, bold=True)
 
-    return 
+    return fuente
 
 def get_fuente_titulo():
     """Devuelve la fuente para títulos."""

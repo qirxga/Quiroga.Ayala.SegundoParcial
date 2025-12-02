@@ -7,14 +7,14 @@ from botones import *
 def validar_datos_login(nombre_ingresado: str, clave_ingresada: str, data_usuarios: list):
     """Valida los datos ingresados por el usuario para iniciar sesion o crear uno nuevo"""
     usuario_valido = None
-
+    path = get_path_usuarios()
     for usuario in data_usuarios:
         if usuario["nombre"] == nombre_ingresado:
             usuario_valido = usuario
             break
 
     if usuario_valido == None:
-        usuario_valido = agregar_usuario(nombre_ingresado, clave_ingresada)
+        usuario_valido = agregar_usuario(nombre_ingresado, clave_ingresada, path)
     
 
     if usuario_valido["contrasena"] != clave_ingresada:

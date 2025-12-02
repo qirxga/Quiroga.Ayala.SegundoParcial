@@ -177,13 +177,13 @@ def ejecutar_opciones_comodin(usuario : dict, estado_juego : dict, opcion : int)
     return mensaje
 
 
-
+#2
 def procesar_click_modal_comodin(posicion: tuple, estado: dict, estado_juego: dict, ventana: pygame.Surface, modal_rect: pygame.Rect | None):
     """Procesa el click del ratón en el modal."""
     modal_rect = obtener_modal_rect(ventana)
     manejar_click_modal_comodin(posicion, estado, estado_juego, modal_rect)
 
-
+#1
 def manejar_eventos_modal_comodin(event: pygame.event, estado: dict, estado_juego: dict, ventana: pygame.Surface, modal_rect: pygame.Rect | None = None):
     """Maneja clicks dentro del modal de comodines."""
     if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:

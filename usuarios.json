@@ -3,13 +3,13 @@
         "nombre": "marcos",
         "contrasena": "clave55",
         "estadisticas": {
-            "partidas_jugadas": 25,
-            "mejor_puntaje": 400,
-            "partidas_ganadas": 0,
-            "partidas_perdidas": 20,
-            "porcentaje_victorias": 0.0,
+            "partidas_jugadas": 29,
+            "mejor_puntaje": 450,
+            "partidas_ganadas": 1,
+            "partidas_perdidas": 23,
+            "porcentaje_victorias": 3.4482758620689653,
             "mejor_tiempo": "00:07",
-            "ultimo_tiempo": "00:07"
+            "ultimo_tiempo": null
         },
         "partida": {
             "comodin_letra": true,
@@ -124,6 +124,25 @@
             "porcentaje_victorias": 0.0,
             "mejor_tiempo": "",
             "ultimo_tiempo": "00:14"
+        },
+        "partida": {
+            "comodin_letra": true,
+            "comodin_categoria": true,
+            "comodin_vidas": true,
+            "ultima_palabra_erronea": ""
+        }
+    },
+    {
+        "nombre": "lame",
+        "contrasena": "lame",
+        "estadisticas": {
+            "partidas_jugadas": 1,
+            "mejor_puntaje": 0,
+            "partidas_ganadas": 0,
+            "partidas_perdidas": 1,
+            "porcentaje_victorias": 0.0,
+            "ultimo_tiempo": "00:07",
+            "mejor_tiempo": ""
         },
         "partida": {
             "comodin_letra": true,

@@ -12,6 +12,8 @@ def get_datos_usuarios(path) -> list:
     with open(path, "r") as archivo_usuarios:
         datos = json.load(archivo_usuarios)
         return datos
+    
+    
 def get_path_usuarios() -> str:
     path = "usuarios.json"
     return path
@@ -67,7 +69,7 @@ def iniciar_estadisticas()-> dict:
 
 
 
-def agregar_usuario(nombre : str, contrasenia : str) -> dict:
+def agregar_usuario(nombre : str, contrasenia : str, path) -> dict:
     """Agrega un usuario al json de usuarios agregando los datos iniciados aparte de los dados
 
     Args:
@@ -76,7 +78,7 @@ def agregar_usuario(nombre : str, contrasenia : str) -> dict:
     Returns:
         dict: diccionario del usuario recien creado
     """
-    datos_usuarios = get_datos_usuarios()
+    datos_usuarios = get_datos_usuarios(path)
     diccionario_nuevo_user = {}
     diccionario_nuevo_user["nombre"] = nombre
     diccionario_nuevo_user["contrasena"] = contrasenia
@@ -84,7 +86,7 @@ def agregar_usuario(nombre : str, contrasenia : str) -> dict:
     diccionario_nuevo_user["partida"] = iniciar_datos_partida()
 
     datos_usuarios.append(diccionario_nuevo_user)
-    guardar_datos_usuarios(datos_usuarios)
+    guardar_datos_usuarios(datos_usuarios, path)
     
     return diccionario_nuevo_user
         

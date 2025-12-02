@@ -67,7 +67,7 @@ def dibujar_componentes_rectangulos_estadisticas(estadisticas: dict, ventana : p
         f"Mejor puntaje: {estadisticas["mejor_puntaje"]}", 
         f"Partidas ganadas: {estadisticas["partidas_ganadas"]}", 
         f"Partidas perdidas: {estadisticas["partidas_perdidas"]}", 
-        f"Porcentaje victorias: {estadisticas["porcentaje_victorias"]}%", 
+        f"Porcentaje victorias: {round(estadisticas["porcentaje_victorias"], 2 )}%", 
         f"Mejor tiempo: {estadisticas["mejor_tiempo"]}"
     ]
     
