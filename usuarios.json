@@ -3,13 +3,13 @@
         "nombre": "marcos",
         "contrasena": "clave55",
         "estadisticas": {
-            "partidas_jugadas": 29,
+            "partidas_jugadas": 49,
             "mejor_puntaje": 450,
-            "partidas_ganadas": 1,
-            "partidas_perdidas": 23,
-            "porcentaje_victorias": 3.4482758620689653,
+            "partidas_ganadas": 6,
+            "partidas_perdidas": 38,
+            "porcentaje_victorias": 12.244897959183673,
             "mejor_tiempo": "00:07",
-            "ultimo_tiempo": ""
+            "ultimo_tiempo": "00:08"
         },
         "partida": {
             "comodin_letra": true,
@@ -98,13 +98,13 @@
         "nombre": "sol",
         "contrasena": "bini22",
         "estadisticas": {
-            "partidas_jugadas": 0,
-            "mejor_puntaje": 0,
-            "partidas_ganadas": 0,
-            "partidas_perdidas": 0,
-            "porcentaje_victorias": 0.0,
-            "mejor_tiempo": "10:30",
-            "ultimo_tiempo": ""
+            "partidas_jugadas": 5,
+            "mejor_puntaje": 450,
+            "partidas_ganadas": 1,
+            "partidas_perdidas": 4,
+            "porcentaje_victorias": 20.0,
+            "mejor_tiempo": "02:42",
+            "ultimo_tiempo": "00:10"
         },
         "partida": {
             "comodin_letra": true,
@@ -162,6 +162,44 @@
             "porcentaje_victorias": 50.0,
             "ultimo_tiempo": "00:15",
             "mejor_tiempo": "00:09"
+        },
+        "partida": {
+            "comodin_letra": true,
+            "comodin_categoria": true,
+            "comodin_vidas": true,
+            "ultima_palabra_erronea": ""
+        }
+    },
+    {
+        "nombre": "pesto",
+        "contrasena": "pesto11",
+        "estadisticas": {
+            "partidas_jugadas": 2,
+            "mejor_puntaje": 450,
+            "partidas_ganadas": 1,
+            "partidas_perdidas": 1,
+            "porcentaje_victorias": 50.0,
+            "ultimo_tiempo": "00:14",
+            "mejor_tiempo": "00:14"
+        },
+        "partida": {
+            "comodin_letra": true,
+            "comodin_categoria": true,
+            "comodin_vidas": true,
+            "ultima_palabra_erronea": ""
+        }
+    },
+    {
+        "nombre": "",
+        "contrasena": "",
+        "estadisticas": {
+            "partidas_jugadas": 0,
+            "mejor_puntaje": 0,
+            "partidas_ganadas": 0,
+            "partidas_perdidas": 0,
+            "porcentaje_victorias": 0.0,
+            "ultimo_tiempo": "",
+            "mejor_tiempo": ""
         },
         "partida": {
             "comodin_letra": true,

@@ -9,22 +9,20 @@ from botones import *
 
 #region comodines
 
-def abrir_modal_comodin(estado_juego: dict, ventana: pygame.Surface):
+def abrir_modal_comodin(estado_juego: dict, ventana: pygame.Surface, fuente_base):
     """Prepara el estado para abrir el modal con botones (se llama cuando se pulsa 'Comodines')."""
     estado_juego["comodin_abierto"] = True
     
-    ancho = 600
-    alto = 320
     centro_x = ventana.get_width() // 2
     centro_y = ventana.get_height() // 2
 
     
-    fuente_btn = pygame.font.SysFont("arial", 22)
+    
 
     
-    btn1 = crear_boton(ventana, (180, 50), (centro_x, centro_y - 20), fuente=fuente_btn, texto="1 - Revelar letra", centrado=True)
-    btn2 = crear_boton(ventana, (220, 50), (centro_x, centro_y + 40), fuente=fuente_btn, texto="2 - Revelar categoría", centrado=True)
-    btn3 = crear_boton(ventana, (160, 50), (centro_x, centro_y + 100), fuente=fuente_btn, texto="3 - Recuperar vidas", centrado=True)
+    btn1 = crear_boton(ventana, (250, 75), (centro_x, centro_y - 20), fuente=fuente_base, texto="1 - Revelar letra", centrado=True)
+    btn2 = crear_boton(ventana, (250, 75), (centro_x, centro_y + 60), fuente=fuente_base, texto="2 - Revelar categoría", centrado=True)
+    btn3 = crear_boton(ventana, (250, 75), (centro_x, centro_y + 140), fuente=fuente_base, texto="3 - Recuperar vidas", centrado=True)
 
     estado_juego["botones_comodin"] = [btn1, btn2, btn3]
 
@@ -189,7 +187,7 @@ def manejar_eventos_modal_comodin(event: pygame.event, estado: dict, estado_jueg
     if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
         cerrar_modal_comodin(estado_juego)
     if event.type == pygame.MOUSEBUTTONDOWN:
-        botones = estado_juego.get("botones_comodin", [])
+        botones = estado_juego["botones_comodin"]
         if botones != []:
             posicion = event.pos
             procesar_click_modal_comodin(posicion, estado, estado_juego, ventana, modal_rect)

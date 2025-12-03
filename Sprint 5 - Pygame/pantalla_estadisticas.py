@@ -33,7 +33,10 @@ def dibujar_componente_rectangulo_estadisticas(
 
     
     superficie_componente = pygame.Surface((ancho_total, alto_total)) #crea la superficie del componente
-    superficie_componente.fill(color_fondo) #le da el color de fondo
+
+    rect = superficie_componente.get_rect()
+    pygame.draw.rect(superficie_componente, color_fondo, rect, border_radius=15)
+
 
     rect_texto = superficie_render.get_rect(midleft = (20, alto_total // 2)) #crea el rect del texto con 20 de margin en X y centrado en Y
 
@@ -45,7 +48,7 @@ def dibujar_componente_rectangulo_estadisticas(
     
     surface.blit(superficie_componente, rect_final) #dibuja la superficie del componente en la surface dada
 
-    pygame.draw.rect(surface, "black", rect_final, 2) #dibuja el borde del rectangulo del componente
+    pygame.draw.rect(surface, "black", rect_final, 2, border_radius=15) #dibuja el borde del rectangulo del componente
 
 
 
@@ -60,7 +63,7 @@ def manejar_eventos_estadisticas(event : pygame.event, estado : dict, ventana : 
 
 
 
-def dibujar_componentes_rectangulos_estadisticas(estadisticas: dict, ventana : pygame.Surface, fuente_base : pygame.font.Font, centro_x : int):
+def dibujar_componentes_rectangulos_estadisticas(estadisticas: dict, ventana : pygame.Surface, fuente_base : pygame.font.Font, centro_x : int, color_texto : pygame.font.Font):
     """Dibuja los componentes rectangulares con las estadísticas del usuario."""
 
     array_textos = [
@@ -75,7 +78,7 @@ def dibujar_componentes_rectangulos_estadisticas(estadisticas: dict, ventana : p
     i = 0
     posicion_y = 250
     while i < 6:
-        dibujar_componente_rectangulo_estadisticas(ventana, array_textos[i], centro_x, posicion_y, fuente_base, "black", "white")
+        dibujar_componente_rectangulo_estadisticas(ventana, array_textos[i], centro_x, posicion_y, fuente_base, color_texto, "white")
         posicion_y += 100
         i += 1
 
@@ -86,6 +89,7 @@ def dibujar_pantalla_estadisticas(ventana : pygame.Surface, estado : dict, fuent
 
     colorear_ventana(ventana, estado_colores)
     color_texto = estado_colores["texto"]
+    color_titulo = estado_colores["primario"]
 
     usuario = estado["usuario"]
     nombre = usuario["nombre"]
@@ -95,8 +99,8 @@ def dibujar_pantalla_estadisticas(ventana : pygame.Surface, estado : dict, fuent
     boton_volver = get_boton_volver_flecha(ventana)
 
     dibujar_boton(boton_volver)
-    dibujar_texto(ventana, f"Estadísticas de {nombre}", centro_x, 100, fuente_titulo, color_texto)
-    dibujar_componentes_rectangulos_estadisticas(estadisticas, ventana, fuente_base, centro_x)
+    dibujar_texto(ventana, f"Estadísticas de {nombre}", centro_x, 100, fuente_titulo, color_titulo)
+    dibujar_componentes_rectangulos_estadisticas(estadisticas, ventana, fuente_base, centro_x, color_texto)
     
 
 

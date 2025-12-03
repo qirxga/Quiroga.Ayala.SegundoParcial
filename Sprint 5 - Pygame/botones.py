@@ -23,8 +23,14 @@ def crear_boton(ventana : pygame.surface, dimensiones : tuple, posiciones : tupl
         texto_alto = superficie_texto.get_height()
         ancho_total = texto_ancho + padding_x * 2
         alto_total = texto_alto + padding_y * 2
-        superficie_boton = pygame.Surface((ancho_total, alto_total))
-        superficie_boton.fill(color_fondo)
+
+        superficie_boton = pygame.Surface((ancho_total, alto_total), pygame.SRCALPHA)
+
+        rect = superficie_boton.get_rect()
+        pygame.draw.rect(superficie_boton, color_fondo, rect, border_radius=15)
+
+        #superficie_boton.fill(color_fondo)
+
         rect_texto = superficie_texto.get_rect(center=(ancho_total // 2, alto_total // 2))
         superficie_boton.blit(superficie_texto, rect_texto)
 
@@ -42,6 +48,6 @@ def crear_boton(ventana : pygame.surface, dimensiones : tuple, posiciones : tupl
 
 def dibujar_boton(boton : dict):
     """Dibuja el botón en la ventana."""
-    ventana = boton["ventana"]
+    ventana : pygame.Surface = boton["ventana"]
     ventana.blit(boton["superficie"], boton["rectangulo"])
-    pygame.draw.rect(ventana, "black", boton["rectangulo"], 3)
+    pygame.draw.rect(ventana, "black", boton["rectangulo"], 3, border_radius=15)

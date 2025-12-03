@@ -19,7 +19,7 @@ def get_fuente(nombre_de_la_fuente : str, tamanio : int, bold : bool = False):
 
 def get_estado_fuentes() -> dict:
     """Devuelve un diccionario con las fuentes utilizadas en el juego."""
-    fuente_base = get_fuente("Inter_24pt-Regular.ttf", 50)
+    fuente_base = get_fuente("Inter_24pt-Regular.ttf", 45)
     fuente_base_bold = get_fuente("Inter_24pt-Regular.ttf", 50, bold=True)
     fuente_titulo = get_fuente("Montserrat-Bold.ttf", 85)
     fuente_chica_bold = get_fuente("Inter_24pt-Regular.ttf", 40, bold=True)

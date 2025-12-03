@@ -8,6 +8,7 @@ def validar_datos_login(nombre_ingresado: str, clave_ingresada: str, data_usuari
     """Valida los datos ingresados por el usuario para iniciar sesion o crear uno nuevo"""
     usuario_valido = None
     path = get_path_usuarios()
+    
     for usuario in data_usuarios:
         if usuario["nombre"] == nombre_ingresado:
             usuario_valido = usuario
@@ -86,22 +87,22 @@ def dibujar_input(surface: pygame.Surface, input: dict, es_input_juego : bool = 
     """Dibuja el input en la surface dada."""
     rect = input["rect"]
 
-    pygame.draw.rect(surface, input["color_fondo"], rect)
+    pygame.draw.rect(surface, input["color_fondo"], rect, border_radius=15)
 
     color_borde = input["color_borde_inactivo"] 
     if input["activo"]:
         color_borde = input["color_borde_activo"]
     
     #else input["color_borde_inactivo"]
-    pygame.draw.rect(surface, color_borde, rect, 2)
+    pygame.draw.rect(surface, color_borde, rect, 3, border_radius=15)
 
     texto_mostrar = input["texto"]
 
     superficie_texto = input["fuente"].render(texto_mostrar, True, input["color_texto"])
     if es_input_juego:
-        surface.blit(superficie_texto, (rect.x * 1.8, rect.y + 15))
+        surface.blit(superficie_texto, (rect.x * 1.8, rect.y + 20))
     else:
-        surface.blit(superficie_texto, (rect.x + 5, rect.y + 5))
+        surface.blit(superficie_texto, (rect.x + 10, rect.y + 10))
 
 
 def crear_mensaje_error(ventana: pygame.surface, estado_variable: dict, centro_x: int, posicion_y: int, fuente_base: pygame.font.Font):
@@ -172,7 +173,7 @@ def evaluar_palabra_colores(palabra : str, palabra_secreta : str) -> list:
 
 def get_boton_volver_flecha(ventana : pygame.Surface) -> dict:
     """Devuelve el boton con la imagen de flecha para volver."""
-    tamaño_boton_volver = (100, 50)
+    tamaño_boton_volver = (75, 75)
     posicion_boton_volver = (100, 100)
     path_imagen = get_path_image_volver()
     boton_volver = crear_boton(ventana, tamaño_boton_volver, posicion_boton_volver, path_image=path_imagen, centrado=True)
@@ -198,7 +199,7 @@ def get_boton_comodin(ventana: pygame.Surface, fuente: pygame.font.Font) -> dict
     return boton
 
 
-def dibujar_modal_comodin(ventana: pygame.Surface, estado_juego: dict, fuente: pygame.font.Font):
+def dibujar_modal_comodin(ventana: pygame.Surface, estado_juego: dict, fuente_base: pygame.font.Font):
     """Dibuja un modal semi-transparente con las opciones de comodines y los botones almacenados en estado_juego."""
     ancho = 800
     alto = 400
@@ -213,7 +214,7 @@ def dibujar_modal_comodin(ventana: pygame.Surface, estado_juego: dict, fuente: p
     ventana.blit(modal, rect_modal)
 
     
-    dibujar_texto(ventana, "Comodines disponibles", centro_x,  posicion_y, fuente, "white")
+    dibujar_texto(ventana, "Comodines disponibles", centro_x,  posicion_y, fuente_base, "white")
 
     
     botones = estado_juego["botones_comodin"]

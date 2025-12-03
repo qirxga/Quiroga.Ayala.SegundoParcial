@@ -24,7 +24,7 @@ pygame.init()
 
 
 setear_caption("Wordle")
-
+poner_icono_juego()
 
 ANCHO = 1400
 ALTO = 1000
@@ -36,25 +36,21 @@ path_usuarios = get_path_usuarios()
 
 estado_fuentes = get_estado_fuentes()
 estado_colores = get_estado_colores()
-estado = get_estado_juego(ventana, ANCHO, estado_fuentes["base"], path_palabras, path_usuarios)
+
+estado = get_estado_juego(ventana, ANCHO, estado_fuentes["base"], path_palabras, path_usuarios, estado_colores)
 
 estado_login = estado["estado_login"]
 estado_menu = estado["estado_menu"]
 estado_juego = estado["estado_juego"]
 
-setear_caption("Wordle")
 
-estado_audio = crear_estado_audio()
-#cargar_musica(estado_audio)
+
+estado_audio = definir_e_iniciar_musica()
 
 running = True
 
-
-tiempo = pygame.time.get_ticks()
-
 while running:
     for event in pygame.event.get():
-
         running = manejar_cierre_juego(event)
         manejar_eventos_main(event, ventana, estado, estado_login, estado_menu, estado_juego, estado_fuentes["base"], path_palabras, path_usuarios)
         
@@ -65,6 +61,7 @@ while running:
     pygame.display.flip()
 
 pygame.quit()
+
 
 
 #endregion

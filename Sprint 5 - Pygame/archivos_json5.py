@@ -157,8 +157,12 @@ def guardar_datos_partida(usuario_ingresado : dict, puntaje: int, gano_partida: 
 
 
 def formatear_tiempo_a_str(tiempo_segundos: float) -> str:
+
+
     """Formatea un tiempo en segundos a formato 'MM:SS'."""
     tiempo = strftime("%M:%S", gmtime(tiempo_segundos))
+
+
 
     return tiempo
 
@@ -169,6 +173,9 @@ def parcear_tiempo_a_segundos(tiempo_str: str) -> int:
     segundos = int(partes[1])
     total_segundos = minutos * 60 + segundos
     return total_segundos
+
+
+
 
 def comparar_stats_usuarios(usuario: dict, valor_a_comparar: str|int, tipo_comparacion: str):
     """Compara las estadisticas de un usuario con un valor dado, devolviendo el mejor segun el tipo de comparacion"""

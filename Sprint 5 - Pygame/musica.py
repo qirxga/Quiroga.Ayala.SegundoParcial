@@ -36,4 +36,7 @@ def crear_estado_audio():
     estado_audio = [False, False]
     return estado_audio
 
-
+def definir_e_iniciar_musica():
+    estado_audio = crear_estado_audio()
+    cargar_musica(estado_audio)
+    return estado_audio

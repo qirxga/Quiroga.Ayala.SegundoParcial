@@ -5,14 +5,14 @@ from archivos_json5 import *
 from funciones5 import *
 from colores import *
 
-def componente_elemento_overlay(ventana : pygame.surface, posicion_x : int, posicion_y :int , fuente_base , titulo_elemento: str, valor : int) :
+def componente_elemento_overlay(ventana : pygame.surface, posicion_x : int, posicion_y :int , fuente_base , titulo_elemento: str, valor : int, color_texto) :
     """Dibuja un componente del overlay del juego en la pantalla."""
 
     titulo_elemento +=" : "+ str(valor)
-    dibujar_texto(ventana, titulo_elemento, posicion_x, posicion_y, fuente_base, "black")
+    dibujar_texto(ventana, titulo_elemento, posicion_x, posicion_y, fuente_base, color_texto)
 
 
-def crear_componentes_overlay(ventana : pygame.surface, ancho, fuente, estado, estado_juego):
+def crear_componentes_overlay(ventana : pygame.surface, ancho : int, fuente_base: pygame.font.Font, estado : dict, estado_juego : dict, color_texto : pygame.color.Color):
     """Crea y dibuja los componentes del overlay del juego en la pantalla."""
 
     textos_componentes = ["Nivel", "Ronda", "Vidas", "Puntaje"]
@@ -22,19 +22,23 @@ def crear_componentes_overlay(ventana : pygame.surface, ancho, fuente, estado, e
     posicion_y = 50
     i = 0
     while i < len(textos_componentes):
-        componente_elemento_overlay(ventana,  primer_posicion_x, posicion_y, fuente, textos_componentes[i], valores_componentes[i])
-        primer_posicion_x += 150
+        componente_elemento_overlay(ventana,  primer_posicion_x, posicion_y, fuente_base, textos_componentes[i], valores_componentes[i], color_texto)
+        primer_posicion_x += 165
         i += 1
 
 
-def crear_elementos_juego(centro : int, fuente_base) -> dict:
+def crear_elementos_juego(centro : int, fuente_base: pygame.font.Font, estado_colores) -> dict:
     """Crea los elementos de la pantalla de juego."""
 
     ancho_input = 700
     alto_input = 75
-    posicion_y_input = 875
+    posicion_y_input = 850
+    posicion_input_x = centro - 350
+    color_input_fondo = estado_colores["input_fondo"]
+    color_input_borde_activo=  estado_colores["input_activo"]
+    color_input_borde_inactivo = estado_colores["input_borde"]
 
-    input_palabra = crear_input(centro - 350 , posicion_y_input, ancho_input, alto_input, fuente_base, max_len=7)
+    input_palabra = crear_input(posicion_input_x , posicion_y_input, ancho_input, alto_input, fuente_base, max_len=7, color_borde_inactivo=color_input_borde_inactivo, color_borde_activo=color_input_borde_activo, color_fondo=color_input_fondo)
 
     elementos_juego = {
         "input_palabra": input_palabra
@@ -43,7 +47,7 @@ def crear_elementos_juego(centro : int, fuente_base) -> dict:
     return elementos_juego
 
 
-def manejar_eventos_juego(event : pygame.event, estado : dict, estado_juego : dict, ventana : pygame.surface) -> None:
+def manejar_eventos_juego(event : pygame.event, estado : dict, estado_juego : dict, ventana : pygame.surface, fuente_base) -> None:
     """Maneja los eventos de la pantalla de juego."""
 
     elementos_juego = estado_juego["elementos_juego"]
@@ -58,7 +62,7 @@ def manejar_eventos_juego(event : pygame.event, estado : dict, estado_juego : di
     else:
 
         if event.type == pygame.MOUSEBUTTONDOWN:
-            verificar_collide_points(event.pos, input_palabra, estado, boton_volver, boton_comodin, ventana, estado_juego)
+            verificar_collide_points(event.pos, input_palabra, estado, boton_volver, boton_comodin, ventana, estado_juego, fuente_base)
 
         if event.type == pygame.KEYDOWN:
 
@@ -114,30 +118,44 @@ def cambiar_letra_por_identificador_cuadrado(ventana : pygame.surface, letra_act
     return cuadrado
 
 
-def dibujar_pantalla_juego(ventana : pygame.Surface, estado : dict, fuente_base : pygame.font.Font, fuente_bold : pygame.font.Font, estado_juego : dict, estado_colores : dict) -> None:
+def formatear_tiempo(ms: int) -> str:
+    segundos = ms // 1000
+    minutos = segundos // 60
+    segundos_restantes = segundos % 60
+
+    return f"{minutos:02d}:{segundos_restantes:02d}"
+
+
+def dibujar_pantalla_juego(ventana : pygame.Surface, estado : dict, fuente_base : pygame.font.Font, estado_juego : dict, estado_colores : dict) -> None:
     """Dibuja la pantalla de juego."""
     
     colorear_ventana(ventana, estado_colores)
     color_texto = estado_colores["texto"]
 
+    
     ancho_ventana = ventana.get_width()
     input_palabra = estado_juego["elementos_juego"]["input_palabra"]
     resultados = estado_juego["resultados"]
     boton_volver = get_boton_volver_flecha(ventana)
 
     boton_comodin = get_boton_comodin(ventana, fuente_base)
-    posicion_y_mensaje_error = 850
+    posicion_y_mensaje_error = 965
 
-    dibujar_resultados_palabras(ventana, resultados, fuente_bold)
+    posicion_x_instrucciones = 150
+    posicion_y_instrucciones = 775
+
+    dibujar_boton(boton_volver)
+    crear_componentes_overlay(ventana, ancho_ventana, fuente_base, estado, estado_juego, color_texto)
+    dibujar_boton(boton_comodin)
+
+    dibujar_resultados_palabras(ventana, resultados, fuente_base, color_texto)
+
+    dibujar_imagen_instrucciones(ventana, posicion_x_instrucciones, posicion_y_instrucciones)
 
     dibujar_input(ventana, input_palabra, True)
 
     crear_mensaje_error(ventana, estado_juego, ancho_ventana // 2, posicion_y_mensaje_error, fuente_base)
 
-    crear_componentes_overlay(ventana, ancho_ventana, fuente_base, estado, estado_juego)
-    
-    dibujar_boton(boton_volver)
-    dibujar_boton(boton_comodin)
     if estado_juego["comodin_abierto"]:
         dibujar_modal_comodin(ventana, estado_juego, fuente_base)
 
@@ -145,7 +163,7 @@ def dibujar_pantalla_juego(ventana : pygame.Surface, estado : dict, fuente_base 
     dibujar_mensaje_comodin(ventana, estado_juego, fuente_base)
 
 
-def dibujar_resultados_palabras(ventana:pygame.Surface, resultados : list,  fuente_bold : pygame.font.Font) -> None:
+def dibujar_resultados_palabras(ventana:pygame.Surface, resultados : list,  fuente_bold : pygame.font.Font, color_texto) -> None:
     """Dibuja los resultados de las palabras ingresadas en la pantalla de juego."""
 
     espacio_entre_resultados_y = 60
@@ -163,8 +181,9 @@ def dibujar_resultados_palabras(ventana:pygame.Surface, resultados : list,  fuen
         colores = intento["colores"]
         posicion_y = posicion_inicial_y + (espacio_entre_resultados_y * i)
 
-        dibujar_texto(ventana, palabra_mayuscula, posicion_texto_x, posicion_y, fuente_bold, "black")
-        dibujar_texto(ventana, "→", posicion_flecha_X, posicion_y, fuente_bold, "black")
+        dibujar_texto(ventana, palabra_mayuscula, posicion_texto_x, posicion_y, fuente_bold,color_texto)
+        dibujar_flecha_resultados(ventana, posicion_flecha_X, posicion_y)
+        
 
         cuadrado_x = posicion_inicial_cuadrados_x
 
@@ -173,9 +192,16 @@ def dibujar_resultados_palabras(ventana:pygame.Surface, resultados : list,  fuen
             dibujar_identificador_letra(cuadrado)
             cuadrado_x += desplazamiento_en_x_entre_cuadrados
 
+def dibujar_flecha_resultados(ventana, posicion_x, posicion_y):
+        
+        fuente_bold = pygame.font.SysFont("arial", 50, bold=True)
+
+        dibujar_texto(ventana, "→", posicion_x, posicion_y, fuente_bold, "black")
 
 
-def verificar_collide_points(event_pos, input_palabra, estado, boton_volver, boton_comodin, ventana, estado_juego):
+
+
+def verificar_collide_points(event_pos, input_palabra, estado, boton_volver, boton_comodin, ventana, estado_juego, fuente_base):
     """Verifica si un punto de evento colisiona con elementos interactivos y actualiza el estado en consecuencia."""
     
     if input_palabra["rect"].collidepoint(event_pos):
@@ -187,7 +213,7 @@ def verificar_collide_points(event_pos, input_palabra, estado, boton_volver, bot
         estado["pantalla"] = "menu"
 
     if boton_comodin["rectangulo"].collidepoint(event_pos):
-        abrir_modal_comodin(estado_juego, ventana)
+        abrir_modal_comodin(estado_juego, ventana, fuente_base)
 
 
 
@@ -306,3 +332,11 @@ def actualizar_estado_error_longitud(estado_juego : dict, palabra_secreta : str)
     estado_juego["mensaje_error"] = mensaje_error
     estado_juego["duracion_mensaje_miliseg"] = pygame.time.get_ticks()
 
+def dibujar_imagen_instrucciones(ventana : pygame.Surface, posicion_x : int, posicion_y : int):
+    imagen_instrucciones = pygame.image.load("imagen_instrucciones.png")
+    ancho = ventana.get_width()
+    alto = ventana.get_height()
+    tupla_dimensaiones = (ancho,alto)
+
+    #imagen_instrucciones = pygame.transform.scale(imagen_instrucciones, tupla_dimensaiones)
+    ventana.blit(imagen_instrucciones, (posicion_x, posicion_y))
