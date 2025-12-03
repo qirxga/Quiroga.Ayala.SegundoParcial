@@ -7,6 +7,7 @@ from archivos_csv5 import *
 from archivos_json5 import *
 from botones import *
 from estado_juego import *
+from colores import *
 
 
 def dibujar_componente_rectangulo_estadisticas(
@@ -80,10 +81,12 @@ def dibujar_componentes_rectangulos_estadisticas(estadisticas: dict, ventana : p
 
 
 
-def dibujar_pantalla_estadisticas(ventana : pygame.Surface, estado : dict, fuente_base : pygame.font.Font, fuente_titulo : pygame.font.Font) -> None:
+def dibujar_pantalla_estadisticas(ventana : pygame.Surface, estado : dict, fuente_base : pygame.font.Font, fuente_titulo : pygame.font.Font, estado_colores : dict) -> None:
     """Dibuja la pantalla de estadísticas del usuario."""
-    
-    ventana.fill("white")
+
+    colorear_ventana(ventana, estado_colores)
+    color_texto = estado_colores["texto"]
+
     usuario = estado["usuario"]
     nombre = usuario["nombre"]
     estadisticas = usuario["estadisticas"]
@@ -92,7 +95,7 @@ def dibujar_pantalla_estadisticas(ventana : pygame.Surface, estado : dict, fuent
     boton_volver = get_boton_volver_flecha(ventana)
 
     dibujar_boton(boton_volver)
-    dibujar_texto(ventana, f"Estadísticas de {nombre}", centro_x, 100, fuente_titulo, "black")
+    dibujar_texto(ventana, f"Estadísticas de {nombre}", centro_x, 100, fuente_titulo, color_texto)
     dibujar_componentes_rectangulos_estadisticas(estadisticas, ventana, fuente_base, centro_x)
     
 

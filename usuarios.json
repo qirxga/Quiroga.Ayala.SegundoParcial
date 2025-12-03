@@ -9,7 +9,7 @@
             "partidas_perdidas": 23,
             "porcentaje_victorias": 3.4482758620689653,
             "mejor_tiempo": "00:07",
-            "ultimo_tiempo": ""        
+            "ultimo_tiempo": ""
         },
         "partida": {
             "comodin_letra": true,
@@ -79,13 +79,13 @@
         "nombre": "alan",
         "contrasena": "alan2201",
         "estadisticas": {
-            "partidas_jugadas": 3,
-            "mejor_puntaje": 300,
-            "partidas_ganadas": 0,
+            "partidas_jugadas": 4,
+            "mejor_puntaje": 450,
+            "partidas_ganadas": 1,
             "partidas_perdidas": 1,
-            "porcentaje_victorias": 0.0,
-            "mejor_tiempo": "47:10",
-            "ultimo_tiempo": "47:10"
+            "porcentaje_victorias": 25.0,
+            "mejor_tiempo": "00:22",
+            "ultimo_tiempo": "00:22"
         },
         "partida": {
             "comodin_letra": true,
@@ -155,12 +155,12 @@
         "nombre": "pepito",
         "contrasena": "pepito9",
         "estadisticas": {
-            "partidas_jugadas": 6,
+            "partidas_jugadas": 8,
             "mejor_puntaje": 450,
-            "partidas_ganadas": 3,
-            "partidas_perdidas": 3,
+            "partidas_ganadas": 4,
+            "partidas_perdidas": 4,
             "porcentaje_victorias": 50.0,
-            "ultimo_tiempo": "00:29",
+            "ultimo_tiempo": "00:15",
             "mejor_tiempo": "00:09"
         },
         "partida": {

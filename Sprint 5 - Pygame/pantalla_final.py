@@ -1,13 +1,17 @@
 import pygame
 from utilidades_pygame import *
 from utlidadades5 import *
+from colores import *
 
-def dibujar_pantalla_final(ventana : pygame.surface, ancho_ventana : int, alto_ventana : int, fuente_base : pygame.font.Font, estado : dict, estado_juego : dict, fuente_chica : pygame.font.Font) :
+def dibujar_pantalla_final(ventana : pygame.surface, ancho_ventana : int, alto_ventana : int, fuente_base : pygame.font.Font, estado : dict, estado_juego : dict, fuente_chica : pygame.font.Font, estado_colores : dict) :
     """Dibuja la pantalla final del juego."""
 
     centro_x = ancho_ventana // 2
     centro_y = alto_ventana // 2
-    ventana.fill(pygame.Color("white"))
+    
+    colorear_ventana(ventana, estado_colores)
+    color_texto = estado_colores["texto"]
+
     puntaje = estado["puntaje"]
     gano = estado["gano_partida"]
     mensaje_puntaje = f"Tu puntaje final es: {puntaje}"
@@ -18,7 +22,7 @@ def dibujar_pantalla_final(ventana : pygame.surface, ancho_ventana : int, alto_v
     mensaje_final, color_mensaje = determinar_mensaje_final_y_color(gano)
 
     dibujar_texto(ventana, mensaje_final, centro_x, posicion_mensaje_final_y, fuente_base, color_mensaje)
-    dibujar_texto(ventana, mensaje_puntaje, centro_x, posicion_puntaje_y, fuente_chica, "black")
+    dibujar_texto(ventana, mensaje_puntaje, centro_x, posicion_puntaje_y, fuente_chica, color_texto)
     dibujar_boton(boton_volver_texto)
 
 

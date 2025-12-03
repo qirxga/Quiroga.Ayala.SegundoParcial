@@ -2,6 +2,7 @@ from configuraciones import *
 from utilidades_pygame import *
 from funciones5 import *
 from botones import *
+from colores import *
 
 def crear_elementos_login(ventana, ancho, fuente_base : pygame.font.Font):
     """Crea los elementos de la pantalla de login."""
@@ -82,14 +83,15 @@ def actualizar_estado_y_validar_usuario(nombre : str, contrasenia : str, estado_
         estado["pantalla"] = "menu"
 
 
-
-
-
-
-def dibujar_pantalla_login(ventana : pygame.surface, estado_login : dict, fuente : pygame.font.Font) -> None:
+def dibujar_pantalla_login(ventana : pygame.surface, estado_login : dict, fuente : pygame.font.Font, estado_colores : dict, fuente_titulo : pygame.font.Font) -> None:
     """Dibuja la pantalla de login."""
-    
-    ventana.fill(get_color_ventana())
+
+    color_primario = estado_colores["primario"]
+    color_secundario = estado_colores["secundario"]
+
+    colorear_ventana(ventana, estado_colores)
+    color_texto = estado_colores["texto"]
+
 
     POSICION_TITULO_Y = 100
     POSICION_SUBTITULO_Y = 175
@@ -107,10 +109,10 @@ def dibujar_pantalla_login(ventana : pygame.surface, estado_login : dict, fuente
     boton_iniciar = elementos_login["boton_iniciar"]
 
 
-    dibujar_texto(ventana, "WORDLE", centro_x, POSICION_TITULO_Y, fuente, "black")
-    dibujar_texto(ventana, "Inicia sesión para continuar", centro_x, POSICION_SUBTITULO_Y, fuente, "black")
-    dibujar_texto(ventana, "Usuario:", POSICION_LABELS_X, POSICION_LABEL_USUARIO_Y, fuente, "black")
-    dibujar_texto(ventana, "Contraseña:", POSICION_LABELS_X, POSICION_LABEL_PASSWORD_Y, fuente, "black")
+    dibujar_texto(ventana, "WORDLE", centro_x, POSICION_TITULO_Y, fuente_titulo, color_primario)
+    dibujar_texto(ventana, "Inicia sesión para continuar", centro_x, POSICION_SUBTITULO_Y, fuente, color_secundario)
+    dibujar_texto(ventana, "Usuario:", POSICION_LABELS_X, POSICION_LABEL_USUARIO_Y, fuente, color_texto)
+    dibujar_texto(ventana, "Contraseña:", POSICION_LABELS_X, POSICION_LABEL_PASSWORD_Y, fuente, color_texto)
 
     for input in inputs:
         dibujar_input(ventana, input)

@@ -35,3 +35,5 @@ def crear_estado_audio():
     """Crea el diccionario de estado de audio."""
     estado_audio = [False, False]
     return estado_audio
+
+
