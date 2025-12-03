@@ -43,7 +43,7 @@ estado_juego = estado["estado_juego"]
 setear_caption("Wordle")
 
 estado_audio = crear_estado_audio()
-cargar_musica(estado_audio)
+#cargar_musica(estado_audio)
 
 running = True
 
