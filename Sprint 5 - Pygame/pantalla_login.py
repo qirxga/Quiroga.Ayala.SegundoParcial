@@ -4,7 +4,7 @@ from funciones5 import *
 from botones import *
 from colores import *
 
-def crear_elementos_login(ventana, ancho, fuente_base : pygame.font.Font):
+def crear_elementos_login(ventana, ancho, fuente_base : pygame.font.Font, estado_colores):
     """Crea los elementos de la pantalla de login."""
     CENTRO_X = ancho // 2 
     POSICION_INPUT_USUARIO_Y = 275
@@ -14,9 +14,14 @@ def crear_elementos_login(ventana, ancho, fuente_base : pygame.font.Font):
     TAMAÑO_INPUT_ALTO = 50
     TAMAÑO_BOTON_INICIAR_SESION = (200, 60)
     POSICION_BOTON_INICIAR_SESION = (CENTRO_X, 600)
+    color_input_fondo = estado_colores["input_fondo"]
+    color_input_borde_activo=  estado_colores["input_activo"]
+    color_input_borde_inactivo = estado_colores["input_borde"]
 
-    input_usuario = crear_input(POSICION_INPUTS_X, POSICION_INPUT_USUARIO_Y, TAMAÑO_INPUT_ANCHO, TAMAÑO_INPUT_ALTO, fuente_base, max_len=8)
-    input_password = crear_input(POSICION_INPUTS_X, POSICION_INPUT_PASSWORD_Y, TAMAÑO_INPUT_ANCHO, TAMAÑO_INPUT_ALTO, fuente_base, max_len=8)
+    input_usuario = crear_input(POSICION_INPUTS_X, POSICION_INPUT_USUARIO_Y, TAMAÑO_INPUT_ANCHO, TAMAÑO_INPUT_ALTO, fuente_base, max_len=8, color_borde_inactivo=color_input_borde_inactivo, color_borde_activo=color_input_borde_activo, color_fondo=color_input_fondo)
+    
+    input_password = crear_input(POSICION_INPUTS_X, POSICION_INPUT_PASSWORD_Y, TAMAÑO_INPUT_ANCHO, TAMAÑO_INPUT_ALTO, fuente_base, max_len=8,  color_borde_inactivo=color_input_borde_inactivo, color_borde_activo=color_input_borde_activo, color_fondo=color_input_fondo)
+
     inputs = [input_usuario, input_password]
 
     boton_iniciar = crear_boton(ventana, TAMAÑO_BOTON_INICIAR_SESION, POSICION_BOTON_INICIAR_SESION, fuente_base, "Iniciar sesión", centrado=True)

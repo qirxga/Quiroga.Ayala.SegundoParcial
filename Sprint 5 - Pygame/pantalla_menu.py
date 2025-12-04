@@ -30,11 +30,12 @@ def crear_elementos_menu(ventana : pygame.surface, ancho : int, fuente_base) -> 
 
 
 
-def dibujar_pantalla_menu(ventana : pygame.surface, estado : dict, fuente_base, estado_menu, estado_colores) -> None:
+def dibujar_pantalla_menu(ventana : pygame.surface, estado : dict, fuente_base, estado_menu, estado_colores, fuente_titulo) -> None:
     """Dibuja la pantalla del menú principal del juego."""
     
     colorear_ventana(ventana, estado_colores)
 
+    color_titulo = estado_colores["primario"]
     color_texto = estado_colores["texto"]
 
     ANCHO = ventana.get_width()
@@ -48,7 +49,7 @@ def dibujar_pantalla_menu(ventana : pygame.surface, estado : dict, fuente_base, 
     dibujar_boton(boton_iniciar)
     dibujar_boton(boton_ver_stats)
 
-    dibujar_texto(ventana, f"¡Bienvenido, {nombre}!", CENTRO_X, POSICION_TITULO_Y, fuente_base, color_texto)
+    dibujar_texto(ventana, f"¡Bienvenido, {nombre}!", CENTRO_X, POSICION_TITULO_Y, fuente_titulo, color_titulo)
     dibujar_texto(ventana, "Selecciona una opcion", CENTRO_X, POSICION_SUBTITULO_Y, fuente_base, color_texto)
 
 

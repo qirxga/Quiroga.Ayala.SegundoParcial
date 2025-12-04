@@ -7,15 +7,17 @@ from pantalla_estadisticas import *
 from pantalla_juego import *
 from archivos_csv5 import *
 
-def get_estado_juego(ventana : pygame.surface, ancho : int, fuente_base, path_palabras, path_usuarios) -> dict:
+def get_estado_juego(ventana : pygame.surface, ancho : int, fuente_base, path_palabras, path_usuarios, estado_colores) -> dict:
+    """Inicializa y devuelve el estado inicial del juego."""
+    
     palabras = seleccionar_palabras_nivel(path_palabras)
     indice_palabra = 0
     palabra_secreta = palabras[indice_palabra]["palabra"]
     datos_usuarios = get_datos_usuarios(path_usuarios)
-    elementos_login = crear_elementos_login(ventana, ancho, fuente_base)
+    elementos_login = crear_elementos_login(ventana, ancho, fuente_base, estado_colores)
     elementos_menu = crear_elementos_menu(ventana, ancho, fuente_base)
-    elementos_juego = crear_elementos_juego(ancho // 2, fuente_base)
-
+    elementos_juego = crear_elementos_juego(ancho // 2, fuente_base, estado_colores)
+    tiempo_juego = pygame.time.get_ticks()
 
     estado = {
     "pantalla": "login",

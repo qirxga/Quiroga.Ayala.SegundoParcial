@@ -12,20 +12,14 @@ def get_estado_colores():
     # Estados Wordle
     COLOR_CORRECTO = (67, 160, 71)
     COLOR_PRESENTE = (251, 192, 45)
-    COLOR_INCORRECTO = (189, 189, 189)
+    COLOR_INCORRECTO = (255, 56, 56)
 
     # UI / Inputs / Botones
     COLOR_INPUT_FONDO = (255, 255, 255)
     COLOR_INPUT_BORDE = (150, 150, 150)
     COLOR_INPUT_ACTIVO = COLOR_PRIMARIO
 
-    COLOR_BOTON_FONDO = COLOR_PRIMARIO
-    COLOR_BOTON_TEXTO = (255, 255, 255)
-    COLOR_BOTON_HOVER = COLOR_SECUNDARIO
-
-    # Modal / Overlay
-    COLOR_MODAL_FONDO = (250, 250, 250)
-    COLOR_MODAL_BORDE = (60, 60, 60)
+    
 
     colores = {
         "fondo": COLOR_FONDO,
@@ -37,12 +31,8 @@ def get_estado_colores():
         "incorrecto": COLOR_INCORRECTO,
         "input_fondo": COLOR_INPUT_FONDO,
         "input_borde": COLOR_INPUT_BORDE,
-        "input_activo": COLOR_INPUT_ACTIVO,
-        "boton_fondo": COLOR_BOTON_FONDO,
-        "boton_texto": COLOR_BOTON_TEXTO,
-        "boton_hover": COLOR_BOTON_HOVER,
-        "modal_fondo": COLOR_MODAL_FONDO,
-        "modal_borde": COLOR_MODAL_BORDE,
+        "input_activo": COLOR_INPUT_ACTIVO
+        
     }
 
     return colores
