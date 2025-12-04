@@ -34,12 +34,9 @@ def manejar_musica(estado: dict, estado_audio: dict):
 def crear_estado_audio():
     """Crea el diccionario de estado de audio."""
     estado_audio = [False, False]
-    
     return estado_audio
 
 def definir_e_iniciar_musica():
-    """Define e inicia la música del juego."""
     estado_audio = crear_estado_audio()
     cargar_musica(estado_audio)
-
     return estado_audio

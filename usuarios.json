@@ -79,13 +79,13 @@
         "nombre": "alan",
         "contrasena": "alan2201",
         "estadisticas": {
-            "partidas_jugadas": 8,
+            "partidas_jugadas": 4,
             "mejor_puntaje": 450,
-            "partidas_ganadas": 3,
-            "partidas_perdidas": 3,
-            "porcentaje_victorias": 37.5,
-            "mejor_tiempo": "00:17",
-            "ultimo_tiempo": "00:14"
+            "partidas_ganadas": 1,
+            "partidas_perdidas": 1,
+            "porcentaje_victorias": 25.0,
+            "mejor_tiempo": "00:22",
+            "ultimo_tiempo": "00:22"
         },
         "partida": {
             "comodin_letra": true,
@@ -200,25 +200,6 @@
             "porcentaje_victorias": 0.0,
             "ultimo_tiempo": "",
             "mejor_tiempo": ""
-        },
-        "partida": {
-            "comodin_letra": true,
-            "comodin_categoria": true,
-            "comodin_vidas": true,
-            "ultima_palabra_erronea": ""
-        }
-    },
-    {
-        "nombre": "benny",
-        "contrasena": "benette",
-        "estadisticas": {
-            "partidas_jugadas": 2,
-            "mejor_puntaje": 450,
-            "partidas_ganadas": 1,
-            "partidas_perdidas": 1,
-            "porcentaje_victorias": 50.0,
-            "ultimo_tiempo": "00:13",
-            "mejor_tiempo": "00:31"
         },
         "partida": {
             "comodin_letra": true,

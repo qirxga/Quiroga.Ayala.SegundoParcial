@@ -11,12 +11,15 @@ def manejar_dibujar_juego(ventana : pygame.Surface, estado  : dict, estado_login
         dibujar_pantalla_login(ventana, estado_login, fuente_base, estado_colores, fuente_titulo)
     elif estado["pantalla"] == "menu":
         dibujar_pantalla_menu(ventana, estado, fuente_base, estado_menu, estado_colores, fuente_titulo)
+        dibujar_pantalla_menu(ventana, estado, fuente_base, estado_menu, estado_colores, fuente_titulo)
     elif estado["pantalla"] == "estadisticas":
         dibujar_pantalla_estadisticas(ventana, estado, fuente_base, fuente_titulo, estado_colores)
     elif estado["pantalla"] == "juego":
         dibujar_pantalla_juego(ventana, estado, fuente_base, estado_juego, estado_colores)
+        dibujar_pantalla_juego(ventana, estado, fuente_base, estado_juego, estado_colores)
         print(estado_juego["palabra_secreta"])
     elif estado["pantalla"] == "pantalla_final":
+        dibujar_pantalla_final(ventana, ANCHO, ALTO, fuente_titulo, estado, estado_juego, fuente_base, estado_colores)
         dibujar_pantalla_final(ventana, ANCHO, ALTO, fuente_titulo, estado, estado_juego, fuente_base, estado_colores)
 
 def manejar_eventos_main(event : pygame.event, ventana : pygame.Surface, estado : dict, estado_login : dict, estado_menu : dict, estado_juego : dict, fuente_base : pygame.font.Font, path_palabras : str, path_usuarios : str):
@@ -28,6 +31,7 @@ def manejar_eventos_main(event : pygame.event, ventana : pygame.Surface, estado 
     elif estado["pantalla"] == "estadisticas":
         manejar_eventos_estadisticas(event, estado, ventana)
     elif estado["pantalla"] == "juego":
+        manejar_eventos_juego(event, estado, estado_juego, ventana, fuente_base)
         manejar_eventos_juego(event, estado, estado_juego, ventana, fuente_base)
     elif estado["pantalla"] == "pantalla_final":
         manejar_eventos_pantalla_final(event, estado, ventana, fuente_base, path_palabras, path_usuarios)
