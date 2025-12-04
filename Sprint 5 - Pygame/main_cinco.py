@@ -65,5 +65,3 @@ pygame.quit()
 
 
 #endregion
-
-

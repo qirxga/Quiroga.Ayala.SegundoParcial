@@ -66,6 +66,7 @@ def seleccionar_palabras_nivel(path : str) -> list:
 
 
 def get_path_palabras():
+    """Devuelve el path del archivo csv de palabras"""
     path = "palabras.csv"
     
     return path

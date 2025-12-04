@@ -101,10 +101,4 @@ def dibujar_pantalla_estadisticas(ventana : pygame.Surface, estado : dict, fuent
     dibujar_boton(boton_volver)
     dibujar_texto(ventana, f"Estadísticas de {nombre}", centro_x, 100, fuente_titulo, color_titulo)
     dibujar_componentes_rectangulos_estadisticas(estadisticas, ventana, fuente_base, centro_x, color_texto)
-    
-
-
-
-
-
 

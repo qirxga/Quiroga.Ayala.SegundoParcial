@@ -35,9 +35,6 @@ def crear_elementos_login(ventana, ancho, fuente_base : pygame.font.Font, estado
     return elementos_login
 
 
-
-
-
 def manejar_eventos_login(event : pygame.event, estado : dict, estado_login : dict):
     """Maneja los eventos de la pantalla de login."""
 
@@ -70,8 +67,6 @@ def manejar_eventos_login(event : pygame.event, estado : dict, estado_login : di
     if event.type == pygame.KEYDOWN:
         for input_caja in inputs:
             procesar_tecla_input(input_caja, event, cadena_menos_ultimo_caracter)
-    
-    
 
 
 def actualizar_estado_y_validar_usuario(nombre : str, contrasenia : str, estado_login : dict, estado : dict) -> None:
@@ -126,34 +121,3 @@ def dibujar_pantalla_login(ventana : pygame.surface, estado_login : dict, fuente
     crear_mensaje_error(ventana, estado_login, centro_x, POSICION_MENSAJE_ERROR_Y, fuente)
 
     dibujar_boton(boton_iniciar)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

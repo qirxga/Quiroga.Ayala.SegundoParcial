@@ -119,6 +119,7 @@ def cambiar_letra_por_identificador_cuadrado(ventana : pygame.surface, letra_act
 
 
 def formatear_tiempo(ms: int) -> str:
+    """Formatea un tiempo en milisegundos a una cadena en formato MM:SS."""
     segundos = ms // 1000
     minutos = segundos // 60
     segundos_restantes = segundos % 60
@@ -193,7 +194,7 @@ def dibujar_resultados_palabras(ventana:pygame.Surface, resultados : list,  fuen
             cuadrado_x += desplazamiento_en_x_entre_cuadrados
 
 def dibujar_flecha_resultados(ventana, posicion_x, posicion_y):
-        
+        """Dibuja una flecha entre el intento y el resultado."""
         fuente_bold = pygame.font.SysFont("arial", 50, bold=True)
 
         dibujar_texto(ventana, "→", posicion_x, posicion_y, fuente_bold, "black")
@@ -332,11 +333,9 @@ def actualizar_estado_error_longitud(estado_juego : dict, palabra_secreta : str)
     estado_juego["mensaje_error"] = mensaje_error
     estado_juego["duracion_mensaje_miliseg"] = pygame.time.get_ticks()
 
-def dibujar_imagen_instrucciones(ventana : pygame.Surface, posicion_x : int, posicion_y : int):
-    imagen_instrucciones = pygame.image.load("imagen_instrucciones.png")
-    ancho = ventana.get_width()
-    alto = ventana.get_height()
-    tupla_dimensaiones = (ancho,alto)
 
-    #imagen_instrucciones = pygame.transform.scale(imagen_instrucciones, tupla_dimensaiones)
+def dibujar_imagen_instrucciones(ventana : pygame.Surface, posicion_x : int, posicion_y : int):
+    """Dibuja la imagen de instrucciones en la pantalla de juego."""
+    imagen_instrucciones = pygame.image.load("imagen_instrucciones.png")
+    
     ventana.blit(imagen_instrucciones, (posicion_x, posicion_y))

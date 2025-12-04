@@ -88,9 +88,9 @@
             "ultimo_tiempo": "00:22"
         },
         "partida": {
-            "comodin_letra": true,
-            "comodin_categoria": true,
-            "comodin_vidas": true,
+            "comodin_letra": false,
+            "comodin_categoria": false,
+            "comodin_vidas": false,
             "ultima_palabra_erronea": ""
         }
     },

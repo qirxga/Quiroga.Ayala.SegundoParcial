@@ -16,10 +16,6 @@ def abrir_modal_comodin(estado_juego: dict, ventana: pygame.Surface, fuente_base
     centro_x = ventana.get_width() // 2
     centro_y = ventana.get_height() // 2
 
-    
-    
-
-    
     btn1 = crear_boton(ventana, (250, 75), (centro_x, centro_y - 20), fuente=fuente_base, texto="1 - Revelar letra", centrado=True)
     btn2 = crear_boton(ventana, (250, 75), (centro_x, centro_y + 60), fuente=fuente_base, texto="2 - Revelar categoría", centrado=True)
     btn3 = crear_boton(ventana, (250, 75), (centro_x, centro_y + 140), fuente=fuente_base, texto="3 - Recuperar vidas", centrado=True)
@@ -194,6 +190,3 @@ def manejar_eventos_modal_comodin(event: pygame.event, estado: dict, estado_jueg
 
 
 #endregion
-
-
-
